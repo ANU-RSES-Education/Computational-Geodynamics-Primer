@@ -540,5 +540,9 @@ are considered. -->
 
 ## Stresses
 
-**Note** Derivatives of the shape functions are commonly not defined at the node points and consequently it is not possible to compute stresses etc at the nodal points. They are defined on the interiors of the elements and must be extrapolated to the nodes using some form of best fit procedure.
+**Note** Derivatives of the shape functions are not defined at the nodal points because derivatives are discontinuous there, so stresses and strain rates cannot be computed at the nodes directly; they are defined in the interiors of the elements. There are strategies that we can use to re-construct the stress field and strain-rate field after the fact.
+
+:::{important} Coming soon
+Reconstructing nodal stress and strain-rate fields from the element values (for example, by projection onto the shape functions or by patch recovery) will be added here.
+:::
 
