@@ -1,0 +1,1 @@
+import{a}from"/Computational-Geodynamics-Primer/book/build/_shared/chunk-CPC5XKYF.js";import"/Computational-Geodynamics-Primer/book/build/_shared/chunk-IZYYG5VI.js";import"/Computational-Geodynamics-Primer/book/build/_shared/chunk-QAB7VALF.js";import"/Computational-Geodynamics-Primer/book/build/_shared/chunk-RAQ24GF6.js";export default a();

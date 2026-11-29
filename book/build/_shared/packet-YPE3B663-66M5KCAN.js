@@ -1,0 +1,1 @@
+import{a as e,b as r}from"/Computational-Geodynamics-Primer/book/build/_shared/chunk-IMEQYZY3.js";import"/Computational-Geodynamics-Primer/book/build/_shared/chunk-GEZIJWLJ.js";import"/Computational-Geodynamics-Primer/book/build/_shared/chunk-RAQ24GF6.js";export{e as PacketModule,r as createPacketServices};
