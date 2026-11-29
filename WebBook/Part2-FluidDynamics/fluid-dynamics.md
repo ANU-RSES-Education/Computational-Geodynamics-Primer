@@ -19,3 +19,5 @@ then specialises them to the slow, viscous flows that matter for the Earth.
 - [Applications of Stokes flow](stokes-flow-applications.md) works through
   Rayleigh–Taylor instability, post-glacial rebound, phase changes, surface
   observables, folding and gravity currents.
+- [Viscoelastic flow](viscoelastic-flow.md) (coming soon) combines
+  elastic and viscous behaviour in a Maxwell material.

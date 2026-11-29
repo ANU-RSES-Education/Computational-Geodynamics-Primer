@@ -7,6 +7,6 @@ This section contains material being migrated and reorganized from the legacy co
 - Numerical Methods chapters
 - Python tutorials (to be modernized)
 
-## From ICFM
+## Fluid mechanics
 - Exercises and solutions
 - Additional fluid mechanics theory

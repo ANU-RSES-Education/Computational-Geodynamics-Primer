@@ -272,10 +272,10 @@ York, 1982.
 :::{warning} Under Review
 :class: dropdown
 
-This exercises section was newly added and adapted from MTH3360 Fluid Mechanics course materials. The exercises have been modified to include geodynamic applications and use the book's notation conventions, but may need further refinement for pedagogical flow and difficulty progression.
+This exercises section is new draft material. The exercises include geodynamic applications and use the book's notation conventions, but may need further refinement for pedagogical flow and difficulty progression.
 
 **Changes made:**
-- Adapted 8 exercises from ICFM Chapter 2 (Equations of Motion)
+- 8 exercises on the equations of motion
 - Added 2 new exercises on Boussinesq approximation and Reynolds number for geodynamic scenarios
 - Converted LaTeX notation to Quarto format with global math macros
 - Added detailed solutions to 5 exercises in collapsible callout blocks

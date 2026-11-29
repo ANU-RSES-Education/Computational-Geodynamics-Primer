@@ -7,10 +7,9 @@ authors: [lm]
 :::{warning} Under Review
 :class: dropdown
 
-This entire chapter is newly added content adapted from ICFM Chapter 5 (One-Dimensional Viscous Flows). The analytical solutions are well-established in fluid mechanics, but their presentation here needs review for appropriate geodynamic context and computational implementation guidance.
+This chapter is new draft material. The analytical solutions are well-established in fluid mechanics, but their presentation here needs review for appropriate geodynamic context and computational implementation guidance.
 
 **Changes made:**
-- Extracted and converted ICFM Chapter 5 content (~400 lines of LaTeX)
 - Added comprehensive introduction explaining purpose of benchmarks
 - Reformulated all solutions using global math macros
 - Created 6 main sections: Couette, Poiseuille, Pipe flow, Mixed flows, Time-dependent, Hele-Shaw
@@ -41,11 +40,6 @@ This chapter presents a collection of analytical solutions for viscous flows, fo
 - **Poiseuille flow**: Pressure-driven flow, relevant to channel flows and magma transport
 - **Pipe flow**: Axisymmetric geometry, applicable to cylindrical conduits
 - **Oscillating boundaries**: Time-dependent flows with diffusion
-
-:::{note} Material adapted from MTH3360 Fluid Mechanics
-
-The problems in this chapter are adapted from the *MTH3360 Incompressible Fluid Mechanics* course materials (Monash University, 2010-2013). These classical fluid mechanics problems provide excellent benchmarks for computational geodynamics codes.
-:::
 
 ## One-Dimensional Flows
 
@@ -499,9 +493,8 @@ In the following chapters, we will use these benchmark problems to validate more
 
 ## References
 
-The material in this chapter is adapted from:
+Further reading:
 
-- **MTH3360 Incompressible Fluid Mechanics**, Louis Moresi, Monash University, 2010-2013
 - @batchelor1967: *An Introduction to Fluid Dynamics*
 - @acheson1990: *Elementary Fluid Dynamics*
 

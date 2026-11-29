@@ -7,10 +7,9 @@ authors: [lm]
 :::{warning} Under Review
 :class: dropdown
 
-This entire chapter is newly added content adapted from ICFM Chapter 3 (Steady Inviscid Flows). While inviscid flow theory is foundational to fluid mechanics, its direct relevance to highly viscous geodynamic flows needs further justification and integration with subsequent chapters on viscous flows.
+This chapter is new draft material. While inviscid flow theory is foundational to fluid mechanics, its direct relevance to highly viscous geodynamic flows needs further justification and integration with subsequent chapters on viscous flows.
 
 **Changes made:**
-- Converted ~355 lines of LaTeX from ICFM to Quarto format
 - Added geodynamic applications throughout (magma ascent, dynamic pressure on lithosphere, core flow)
 - Reformulated all equations using global math macros ($\DIV$, $\GRAD$, $\uv$)
 - Added 10 exercises with 7 worked solutions
@@ -36,11 +35,6 @@ Inviscid flow theory provides fundamental insights into fluid motion by examinin
 3. **Limiting Cases**: Provide benchmarks for understanding viscous flows
 4. **Large-Scale Circulation**: Core dynamics and atmospheric flows can be approximated as inviscid away from boundaries
 5. **Mathematical Foundation**: Potential flow theory is a cornerstone of analytical fluid mechanics
-
-:::{note} Material adapted from MTH3360 Fluid Mechanics
-
-This chapter is adapted from *MTH3360 Incompressible Fluid Mechanics* course materials (Monash University, 2010-2013), modified to emphasize connections to geodynamics.
-:::
 
 ## Bernoulli's Equation
 
@@ -508,8 +502,7 @@ In the next chapter, we examine **vortex motion** and the dynamics of vorticity,
 
 ## References
 
-The material in this chapter is adapted from:
+Further reading:
 
-- **MTH3360 Incompressible Fluid Mechanics**, Louis Moresi, Monash University, 2010-2013
 - @batchelor1967: *An Introduction to Fluid Dynamics* - comprehensive treatment of potential flow
 - @acheson1990: *Elementary Fluid Dynamics* - accessible introduction with applications
