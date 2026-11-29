@@ -11,6 +11,9 @@
     <loc>http://localhost:3000/conservation-laws</loc>
   </url>
   <url>
+    <loc>http://localhost:3000/solid-mechanics</loc>
+  </url>
+  <url>
     <loc>http://localhost:3000/fluid-dynamics</loc>
   </url>
   <url>
@@ -24,6 +27,9 @@
   </url>
   <url>
     <loc>http://localhost:3000/stokes-flow-applications</loc>
+  </url>
+  <url>
+    <loc>http://localhost:3000/viscoelastic-flow</loc>
   </url>
   <url>
     <loc>http://localhost:3000/geodynamics</loc>
