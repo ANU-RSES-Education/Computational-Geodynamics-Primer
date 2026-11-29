@@ -2,7 +2,7 @@
 authors = ["Louis Moresi <louis.moresi@anu.edu.au>"]
 channels = ["conda-forge"]
 name = "Zero-2-Pyrogrammer-for-Earth-Sciences"
-platforms = ["osx-arm64"]
+platforms = ["osx-arm64", "linux-64"]
 version = "0.1.0"
 
 [dependencies]
