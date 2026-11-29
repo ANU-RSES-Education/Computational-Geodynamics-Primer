@@ -68,20 +68,9 @@ The computational techniques needed to solve the mathematical equations describi
 ### Part V: Computational Exercises
 Practical examples and benchmarks demonstrating the concepts throughout the book.
 
-## Credits
+## Contributors
 
-Developed at the Research School of Earth Sciences, The Australian National University.
-
-```{image} Images/ANU-logo.png
-:alt: The Australian National University
-:width: 170px
-:align: center
-:class: dark:hidden
-```
-
-```{image} Images/ANU-logo-dark.png
-:alt: The Australian National University
-:width: 170px
-:align: center
-:class: hidden dark:block
-```
+- Louis Moresi, The Australian National University
+  ([ORCID 0000-0003-3685-174X](https://orcid.org/0000-0003-3685-174X))
+- Catherine M. Cooper, Washington State University
+  ([ORCID 0000-0002-1846-0254](https://orcid.org/0000-0002-1846-0254))

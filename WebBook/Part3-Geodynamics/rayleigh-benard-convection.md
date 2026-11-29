@@ -1,5 +1,6 @@
 ---
 authors: [lm, cc]
+numbering: {enumerator: "9.%s", title: {enabled: true, enumerator: "9"}}
 ---
 
 (sec-rayleigh-benard)=

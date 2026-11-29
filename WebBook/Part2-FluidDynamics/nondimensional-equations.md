@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "5.%s", title: {enabled: true, enumerator: "5"}}
 ---
 
 # Non-dimensional equations & dimensionless numbers

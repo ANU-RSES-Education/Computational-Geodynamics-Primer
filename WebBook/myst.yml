@@ -31,12 +31,14 @@ project:
     - file: Part1-Fundamentals/fundamentals.md
       children:
         - file: Part1-Fundamentals/conservation-laws.md
+        - file: Part1-Fundamentals/solid-mechanics.md
     - file: Part2-FluidDynamics/fluid-dynamics.md
       children:
         - file: Part2-FluidDynamics/navier-stokes.md
         - file: Part2-FluidDynamics/inviscid-flows.md
         - file: Part2-FluidDynamics/nondimensional-equations.md
         - file: Part2-FluidDynamics/stokes-flow-applications.md
+        - file: Part2-FluidDynamics/viscoelastic-flow.md
     - file: Part3-Geodynamics/geodynamics.md
       children:
         - file: Part3-Geodynamics/stress-and-faulting.md

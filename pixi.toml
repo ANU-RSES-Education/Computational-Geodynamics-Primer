@@ -24,6 +24,7 @@ jupytext = ">=1.16"
 
 [tasks]
 figures = "python -I WebBook/Images/Diagrams/src/build_figures.py"
-start = { cmd = "myst start", cwd = "WebBook" }
-build = { cmd = "myst build --html", cwd = "WebBook" }
-build-exam = { cmd = "python -I scripts/build_exam.py", cwd = "WebBook" }
+number-chapters = { cmd = "python -I scripts/number_chapters.py", cwd = "WebBook" }
+start = { cmd = "myst start", cwd = "WebBook", depends-on = ["number-chapters"] }
+build = { cmd = "myst build --html", cwd = "WebBook", depends-on = ["number-chapters"] }
+build-exam = { cmd = "python -I scripts/build_exam.py", cwd = "WebBook", depends-on = ["number-chapters"] }

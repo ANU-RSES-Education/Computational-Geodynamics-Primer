@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "13.%s", title: {enabled: true, enumerator: "13"}}
 ---
 
 (sec-fem-practice)=
@@ -241,14 +242,14 @@ Although we have now nominally made our problem finite by expressing everything 
 ::::{figure}
 :label: fig-domain-decomp
 ```{image} ../Images/Diagrams/fem-domain-mapping.svg
-:alt: A rounded domain with a wavy boundary Gamma, divided into six four-sided elements whose straight edges meet the boundary only at their corners, leaving thin slivers between mesh and boundary. A small square with axes xi and eta at the upper right has a curved arrow labelled x of xi, eta pointing to one shaded element.
+:alt: A smooth, egg-shaped domain Omega bounded by the curve Gamma. Nodes are placed on Gamma and inside the domain, dividing it into twelve four-sided elements labelled Omega 1 to Omega 12, in three rows of four. Element edges are straight and meet Gamma only at the boundary nodes, leaving thin slivers between the mesh and the boundary. A small square with axes xi and eta at the upper right has a curved arrow labelled x of xi, eta pointing to the shaded element Omega 6.
 :class: dark:hidden
 ```
 ```{image} ../Images/Diagrams/fem-domain-mapping-dark.svg
-:alt: A rounded domain with a wavy boundary Gamma, divided into six four-sided elements whose straight edges meet the boundary only at their corners, leaving thin slivers between mesh and boundary. A small square with axes xi and eta at the upper right has a curved arrow labelled x of xi, eta pointing to one shaded element.
+:alt: A smooth, egg-shaped domain Omega bounded by the curve Gamma. Nodes are placed on Gamma and inside the domain, dividing it into twelve four-sided elements labelled Omega 1 to Omega 12, in three rows of four. Element edges are straight and meet Gamma only at the boundary nodes, leaving thin slivers between the mesh and the boundary. A small square with axes xi and eta at the upper right has a curved arrow labelled x of xi, eta pointing to the shaded element Omega 6.
 :class: hidden dark:block
 ```
-Splitting an arbitrary domain into patches is trivial in an integral formulation. Additionally, the irregular shape of the individual subdomains is easy to handle with standard changes of variables (Jacobians). Here six elements $\Omega^1 \ldots \Omega^6$ with straight edges approximate a domain $\Omega$ with curved boundary $\Gamma$; each element is the image of a reference square in $(\xi, \eta)$ under a mapping $\mathbf{x}(\xi, \eta)$.
+Splitting an arbitrary domain into patches is trivial in an integral formulation. Additionally, the irregular shape of the individual subdomains is easy to handle with standard changes of variables (Jacobians). Here the domain $\Omega$, with smooth boundary $\Gamma$, is discretised by placing nodes on $\Gamma$ and in the interior; the twelve elements $\Omega^1 \ldots \Omega^{12}$ have straight edges, so the mesh meets $\Gamma$ only at the boundary nodes. Each element is the image of a reference square in $(\xi, \eta)$ under a mapping $\mathbf{x}(\xi, \eta)$.
 ::::
 
 
@@ -539,5 +540,9 @@ are considered. -->
 
 ## Stresses
 
-**Note** Derivatives of the shape functions are commonly not defined at the node points and consequently it is not possible to compute stresses etc at the nodal points. They are defined on the interiors of the elements and must be extrapolated to the nodes using some form of best fit procedure.
+**Note** Derivatives of the shape functions are not defined at the nodal points because derivatives are discontinuous there, so stresses and strain rates cannot be computed at the nodes directly; they are defined in the interiors of the elements. There are strategies that we can use to re-construct the stress field and strain-rate field after the fact.
+
+:::{important} Coming soon
+Reconstructing nodal stress and strain-rate fields from the element values (for example, by projection onto the shape functions or by patch recovery) will be added here.
+:::
 
