@@ -59,6 +59,10 @@ MyST publishes `Part4-NumericalMethods/fem-introduction.md` at
   `fem-introduction`, `fem-practice`, `solvers`) are cited from outside the
   book. Do not rename them.
 - A new page is invisible until it is added to `toc` in `WebBook/myst.yml`.
+- Chapters (children of a Part in `toc`) are numbered in TOC order, and their
+  figures, equations and tables read N.k. `scripts/number_chapters.py` writes
+  the `numbering:` line in each chapter's frontmatter; `pixi run build`,
+  `start` and `build-exam` run it first, so never edit that line by hand.
 
 ## Writing MyST
 

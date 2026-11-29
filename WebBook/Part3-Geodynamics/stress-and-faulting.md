@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "8.%s", title: {enabled: true, enumerator: "8"}}
 ---
 
 (sec-stress-and-faulting)=

@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "2.%s", title: {enabled: true, enumerator: "2"}}
 ---
 
 (sec-solid-mechanics)=

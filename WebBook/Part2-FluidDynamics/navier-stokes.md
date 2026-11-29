@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "3.%s", title: {enabled: true, enumerator: "3"}}
 ---
 
 # Navier-Stokes Equation

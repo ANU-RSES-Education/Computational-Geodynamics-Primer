@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "4.%s", title: {enabled: true, enumerator: "4"}}
 ---
 
 # Steady Inviscid Flows

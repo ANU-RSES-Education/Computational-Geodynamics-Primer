@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "6.%s", title: {enabled: true, enumerator: "6"}}
 ---
 
 # Applications of Stokes Flow

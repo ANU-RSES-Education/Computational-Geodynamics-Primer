@@ -1,5 +1,6 @@
 ---
 authors: [lm]
+numbering: {enumerator: "1.%s", title: {enabled: true, enumerator: "1"}}
 ---
 
 # Conservation Laws
