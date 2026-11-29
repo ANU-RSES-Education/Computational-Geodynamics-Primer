@@ -14,7 +14,7 @@ project:
         - The Australian National University
     - id: cc
       name: Catherine M. Cooper
-      # orcid: to be supplied by Catherine (never guessed or copied from a search)
+      orcid: 0000-0002-1846-0254
       affiliations:
         - Washington State University
   github: https://github.com/ANU-RSES-Education/Computational-Geodynamics-Primer
