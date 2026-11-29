@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Dynamics of the Lithosphere
 
 Elastic flexure 

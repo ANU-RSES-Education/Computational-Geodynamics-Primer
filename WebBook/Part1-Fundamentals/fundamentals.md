@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Mathematical Fundamentals
 
 The equations in this book express a small number of physical principles:

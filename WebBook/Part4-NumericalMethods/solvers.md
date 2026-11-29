@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-solvers)=
 # Methods for Solving Numerical Problems
 

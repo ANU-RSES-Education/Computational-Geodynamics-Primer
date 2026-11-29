@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-fem-practice)=
 # Practical Finite Elements
 

@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-stress-and-faulting)=
 # Stress, Faults and the Mohr Circle
 

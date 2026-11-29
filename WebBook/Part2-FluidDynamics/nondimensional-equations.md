@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Non-dimensional equations & dimensionless numbers
 
 Before too long it would be a good idea to get a feeling for the flavour

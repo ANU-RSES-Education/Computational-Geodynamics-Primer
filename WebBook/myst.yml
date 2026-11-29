@@ -7,10 +7,12 @@ project:
     An open textbook on the physics of the Earth's interior and the numerical
     methods used to model it.
   authors:
-    - name: Louis Moresi
+    - id: lm
+      name: Louis Moresi
       affiliations:
         - The Australian National University
-    - name: Catherine M. Cooper
+    - id: cc
+      name: Catherine M. Cooper
       affiliations:
         - Washington State University
   github: https://github.com/ANU-RSES-Education/Computational-Geodynamics-Primer

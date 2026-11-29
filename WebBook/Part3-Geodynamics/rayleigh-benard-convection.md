@@ -1,3 +1,7 @@
+---
+authors: [lm, cc]
+---
+
 (sec-rayleigh-benard)=
 # Rayleigh–Bénard Convection
 

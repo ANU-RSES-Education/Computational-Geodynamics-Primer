@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-fem-introduction)=
 # Introduction to the Finite Element Method
 

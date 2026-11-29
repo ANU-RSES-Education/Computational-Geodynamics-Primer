@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Fluid Dynamics
 
 Over geological time the mantle flows as a very viscous fluid. This part

@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-numerical-methods)=
 # Numerical Methods
 

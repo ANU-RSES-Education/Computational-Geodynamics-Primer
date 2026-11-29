@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Steady Inviscid Flows
 
 :::{warning} Under Review

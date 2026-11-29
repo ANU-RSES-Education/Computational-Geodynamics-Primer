@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-time-integration)=
 # Numerical Modeling in Solid Earth Dynamics
 

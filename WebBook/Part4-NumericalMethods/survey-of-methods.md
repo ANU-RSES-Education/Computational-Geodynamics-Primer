@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-survey-of-methods)=
 # Survey of numerical methods
 

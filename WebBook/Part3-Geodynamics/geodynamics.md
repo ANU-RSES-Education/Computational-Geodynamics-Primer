@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Geodynamics Applications
 
 This part applies the fluid and solid mechanics of the earlier parts to the

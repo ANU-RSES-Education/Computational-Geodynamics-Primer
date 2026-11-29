@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 # Computational Exercises
 
 *Content to be added from migration*

@@ -1,3 +1,7 @@
+---
+authors: [lm]
+---
+
 (sec-solutions)=
 # Solutions to Selected Problems
 
