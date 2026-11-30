@@ -33,7 +33,7 @@
 
 /* two columns: text and figure */
 .reveal .cols { display: flex; gap: 1.2em; align-items: center; }
-.reveal .cols > * { flex: 1; }
+.reveal .cols > * { flex: 1; min-width: 0; }
 
 /* quiet text: sources, pointers to the book */
 .reveal .aside { font-family: var(--r-heading-font); font-size: 0.6em; color: #5d6a74; }

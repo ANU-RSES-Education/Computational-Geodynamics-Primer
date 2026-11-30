@@ -7,180 +7,332 @@ slides:
 
 # The finite element method
 
-<p class="subtitle">A first look, in fifteen minutes</p>
+<p class="subtitle">What happens to your equations inside the package</p>
 
 Louis Moresi
 
-<p class="aside">Computational Geodynamics Primer, chapters 12–14 ·
-press <b>S</b> for speaker notes, <b>O</b> for an overview</p>
+<p class="aside">Computational Geodynamics Primer, chapters 10–14 ·
+press <b>S</b> for speaker notes, <b>O</b> for an overview, <b>↓</b> for optional detail</p>
 
 Note:
-This talk is the short version of chapters 12 to 14 of the Primer. The notes
-under each slide (press S) are the commentary that goes with it, so the deck
-can be read on its own or used by someone else to give the same talk.
-Fifteen minutes is about one minute a slide.
+This talk is for people who run models with a package and want to know what
+the package does with the equations they give it. The notes under each slide
+(press S) are the commentary, so the deck can be read on its own or given by
+someone else. The main line is about fourteen slides; slides with more detail
+sit below some of them (press the down arrow) and can be skipped.
 
 <--o-->
 
-## What are we trying to compute?
+## What do we want to solve?
 
-A field — temperature, displacement, velocity — that satisfies a differential
-equation inside a body, with conditions on its boundary.
+Equations for how things change: in time, in space, or both.
 
-- The body has an awkward shape
-- The material properties change from place to place
-- So there is no formula for the answer: we want numbers we can trust
-
-Our test problem: steady conduction in a bar, heated uniformly at rate $f$,
-insulated at one end and held at zero at the other.
+Radioactive decay: one number, changing in time
 
 $$
-\frac{d^2 u}{dx^2} + f = 0, \qquad 0 < x < 1, \qquad
-\frac{du}{dx}(0) = 0, \qquad u(1) = 0
+\frac{dN}{dt} = -\lambda N
 $$
+
+Heat conduction: a temperature field, changing in space and time
+
+$$
+\frac{\partial T}{\partial t} = \kappa \frac{\partial^2 T}{\partial x^2}
+$$
+
+A package takes equations like these, with a geometry, material properties and
+boundary conditions, and returns numbers.
 
 Note:
-Everything we do today works on this one-dimensional problem, which we can also
-solve exactly: u = (1 − x²)/2 when f = 1. Having the exact answer lets us see
-how good the approximation is. The point of the method, though, is the
-problems we cannot solve exactly, such as conduction or flow in a subducting
-slab, where the geometry and the material properties are complicated.
+The first is an ordinary differential equation (one variable, time); the
+second a partial differential equation (derivatives in space and time). We
+know the solutions of both in simple cases, which is why we use them here.
+Everything in a geodynamics package (mantle convection, lithosphere
+deformation, groundwater) is built from the same pieces.
 
 <--o-->
 
-## Three ideas
-
-1. Ask the equation an **integral** question instead of a pointwise one
-2. Build the answer from **simple local pieces**
-3. Each piece talks only to its **neighbours**, so the equations form a
-   sparse matrix problem
-
-$$
-\mathbf{K}\,\mathbf{d} = \mathbf{F}
-$$
-
-Note:
-These three ideas are the whole method. The rest is book-keeping: which piece
-belongs where, and how to do the integrals. We take them in order.
-
-<--o-->
-
-## Idea 1: an integral question
+## Flow runs down gradients
 
 <div class="cols">
 <div>
 
-Which curve joining two points is shortest?
+Heat flows from hot to cold, down the temperature gradient:
 
-The straight line is the one curve whose length increases **whatever** small
-change we make to it.
+$$
+q = -k \frac{\partial T}{\partial x}
+$$
 
-That statement is an integral over the curve, and the conditions at its
-ends come with it.
+Where the flow converges, it heats; where it diverges, it cools. So the flow
+**erases the gradient** that drives it.
+
+Most of the PDEs we solve are this balance: a flux, set by a gradient through
+a material property, and conservation.
 
 </div>
-<div style="flex: 0 0 540px">
+<div style="flex: 0 0 470px">
 
-<img class="fig" src="figures/fem-shortest-path.svg" style="width: 540px" alt="Two points joined by a straight line and three dashed curved paths between the same points.">
+<img class="fig" src="figures/half-space-cooling.svg" style="width: 470px" alt="Temperature against depth below a cooled surface at four times; the cooled layer thickens and the temperature gradient at the surface weakens with time.">
 
 </div>
 </div>
-
-<p class="aside">Chapter 12: the variational calculus</p>
 
 Note:
-This is the variational idea. Rather than asking what the curve does at each
-point, we compare whole curves using a single number, the length, and ask which
-one is unchanged to first order by any small variation. The same idea, applied
-to energy, gives the equations of mechanics. We use the idea, not the
-derivation: chapter 12 works through it.
+Fourier's law plus conservation of energy gives the heat equation on the
+previous slide. The figure is a half space whose surface is suddenly cooled:
+the cold diffuses downward, the profiles spread out and the gradient at the
+surface weakens, as the square root of time. Groundwater (Darcy's law: flow
+down the pressure gradient) and viscous flow (stress proportional to
+velocity gradients) have the same structure, with a different material
+property: conductivity, permeability, viscosity. These are constitutive laws,
+measured in the laboratory.
+
+<--o-->
+
+## Balances compete
+
+<div class="cols">
+<div style="flex: 0 0 690px">
+
+<img class="fig" src="figures/earth-processes.svg" style="width: 690px" alt="A wedge of the Earth showing cold lithosphere and a subducting slab, a hot plume rising from the base of the mantle, and circulating mantle flow.">
+
+</div>
+<div>
+
+Different quantities balance in different directions, at different rates:
+
+- buoyancy drives flow, viscosity resists it
+- flow carries heat, diffusion spreads it
+
+The result can overshoot, oscillate, or organise itself into plates, slabs and
+plumes that no single equation describes.
+
+</div>
+</div>
+
+Note:
+Mantle convection is several of these balances at once. Hot material rises,
+cold sinks, viscosity slows both, and heat diffuses out of the plumes and into
+the slabs while the flow carries it around. None of the equations mentions a
+plume or a subducting plate: they emerge. This is why we compute: the
+behaviour of the coupled equations is not obvious from the equations
+themselves.
+
+<--o-->
+
+## Computers keep finite samples
+
+<div class="cols">
+<div>
+
+The equations are written for a continuum: a value at every point.
+
+A computer holds a finite list of numbers, so we
+
+- choose a set of points (nodes)
+- compute the answer at the nodes
+- interpolate in between
+
+</div>
+<div style="flex: 0 0 520px">
+
+<img class="fig" src="figures/fem-1d-basis.svg" style="width: 520px" alt="A smooth curve and its piecewise-linear interpolant through six nodes; the interpolant as a sum of scaled triangles; two neighbouring unit triangles.">
+
+</div>
+</div>
+
+Note:
+(a) is the idea: a smooth field (dashed) is replaced by its values at the
+nodes, joined by straight lines. (b) and (c) show the same broken line as a sum
+of triangles, one per node, each scaled by the nodal value; we come back to
+that in the finite element part. Every numerical method makes this choice of
+samples; methods differ in what they do between the samples.
+
+<--o-->
+
+## Stopping before the limit
+
+<div class="cols">
+<div>
+
+Calculus defines the derivative as a limit:
+
+$$
+\frac{dT}{dx} = \lim_{h \to 0} \frac{T(x + h) - T(x)}{h}
+$$
+
+A numerical method never takes the limit. It keeps $h$ finite, and the
+error shrinks as $h$ does.
+
+</div>
+<div style="flex: 0 0 520px">
+
+<img class="fig" src="figures/fd-secant.svg" style="width: 520px" alt="A curve with its tangent at x and the chord from x to x plus h; the chord's slope approximates the tangent's.">
+
+</div>
+</div>
+
+Note:
+The fundamental theorem of calculus and the definition of the derivative both
+go from finite differences to infinitesimals. A finite-difference method
+simply stops before that last step: the slope of the chord stands in for the
+slope of the tangent. The error is of order h for this one-sided difference
+and of order h squared for a centred one. Halve the spacing and the error
+halves, or quarters.
+
+<--o-->
+
+## A finite-difference example
+
+<div class="cols">
+<div>
+
+Replace $dN/dt$ by a difference over a time step $\Delta t$:
+
+$$
+\frac{N_{n+1} - N_n}{\Delta t} = -\lambda N_n
+$$
+
+so each step multiplies by the same factor:
+
+$$
+N_{n+1} = (1 - \lambda \Delta t)\, N_n
+$$
+
+- small steps follow the decay
+- large steps overshoot and oscillate
+- beyond $\lambda \Delta t = 2$ the answer grows without bound
+
+</div>
+<div style="flex: 0 0 520px">
+
+<img class="fig" src="figures/fd-decay.svg" style="width: 520px" alt="Radioactive decay: the exact exponential (dashed), small time steps that follow it, and large time steps that jump below zero and oscillate.">
+
+</div>
+</div>
+
+<p class="aside">Chapter 10: time integration</p>
+
+Note:
+Each step multiplies N by the same factor, 1 − λΔt. For a small step the
+factor is a little less than one and the steps follow the exponential. For
+λΔt between 1 and 2 the factor is negative: the answer changes sign every
+step, an overshoot the physics never does. Beyond 2 it grows. The equation is
+fine; the method is not, for that step. This is the time-step limit every
+package enforces, and an example of a numerical overshoot.
+
+<--o-->
+
+## Finite differences in space
+
+Steady heat in a bar, heated uniformly, insulated at $x = 0$, held at zero at $x = 1$:
+
+$$
+\frac{d^2 u}{dx^2} + f = 0
+\qquad\longrightarrow\qquad
+\frac{u_{i+1} - 2u_i + u_{i-1}}{h^2} + f = 0
+$$
+
+One equation per node, so for four unknowns ($h = \tfrac14$, $f = 1$):
+
+$$
+4 \begin{bmatrix}
+ 2 & -2 &  0 &  0 \\
+-1 &  2 & -1 &  0 \\
+ 0 & -1 &  2 & -1 \\
+ 0 &  0 & -1 &  2
+\end{bmatrix}
+\begin{bmatrix} u_0 \\ u_1 \\ u_2 \\ u_3 \end{bmatrix}
+=
+\begin{bmatrix} 1/4 \\ 1/4 \\ 1/4 \\ 1/4 \end{bmatrix}
+$$
+
+Note:
+The second derivative is replaced by the centred difference of three
+neighbouring values, and the equation is written at each node. I have
+multiplied through by −h to tidy the numbers. The first row is the insulated
+end: a mirror-image point outside the bar makes the slope zero there. The
+last node's value is fixed at zero, so it is not an unknown. Each equation
+involves only a node and its neighbours, so the matrix is mostly zeros.
 
 <--o-->
 
 ## The weak form
 
-Multiply the equation by any function $w$ that is zero where $u$ is fixed
-($x = 1$), integrate over the bar, and integrate by parts:
-
-$$
-\int_0^1 w \left( \frac{d^2 u}{dx^2} + f \right) dx = 0
-\quad\Longrightarrow\quad
-\int_0^1 \frac{dw}{dx}\,\frac{du}{dx}\, dx = \int_0^1 w\, f \, dx
-$$
-
-- Only **first** derivatives remain, so $u$ can have kinks
-- The insulated end, $du/dx = 0$ at $x = 0$, is built into the equation
-- The fixed end, $u(1) = 0$, goes into the choice of functions
-
-Note:
-The boundary term from integrating by parts is w du/dx evaluated at the two
-ends. It vanishes at x = 1 because w does, and at x = 0 because the end is
-insulated. With a heat flux h through that end it would leave a term w(0)h on
-the right: flux conditions appear in the weak form by themselves, which is why
-they are called natural. The fixed value is called an essential condition.
-Lowering the derivatives from two to one is what lets us build u from
-straight-line pieces.
-
-<--o-->
-
-## Idea 2: simple local pieces
-
 <div class="cols">
 <div>
 
-Divide the bar into elements and write
+Finite elements ask a different question. Instead of the equation at each
+point, ask that it hold **on average**, weighted by any smooth function $w$:
 
 $$
-u^h(x) = \sum_A d_A \, N_A(x)
+\int_0^1 \frac{dw}{dx}\,\frac{du}{dx}\, dx = \int_0^1 w\, f \, dx
 $$
 
-$N_A$ is one at node $A$, zero at every other node, and linear in between.
-
-The unknowns $d_A$ are the values of $u^h$ at the nodes.
-
-</div>
-<div style="flex: 0 0 640px">
-
-<img class="fig" src="figures/fem-1d-basis.svg" style="width: 640px" alt="A smooth curve and its piecewise-linear interpolant; the interpolant as a sum of scaled triangles; two neighbouring unit triangles N_A and N_B.">
+- only first derivatives: $u$ can be built from straight pieces
+- the insulated end is built in; nothing extra to impose
 
 </div>
+<div style="flex: 0 0 400px">
+
+<img class="fig" src="figures/fem-shortest-path.svg" style="width: 400px" alt="Two points joined by a straight line and three dashed curved paths between the same points.">
+
 </div>
+</div>
+
+<p class="aside">Chapter 12: the calculus of variations</p>
 
 Note:
-The figure shows the same piecewise-linear function three ways: (a) as a
-broken line through the nodal values, (b) as a sum of triangles, one per node,
-each scaled by its nodal value, and (c) two of the triangles, the shape
-functions N_A and N_B, which overlap only over the element they share. That
-overlap is the third idea.
+The idea comes from the calculus of variations: which curve between two
+points is shortest? The straight line is the one whose length increases
+whatever small change we make to it. That is a statement about an integral
+over the whole curve, not about each point, and the conditions at the ends
+come with it. The weak form is the same kind of statement: multiply the
+equation by w, integrate, and integrate by parts. The boundary term is zero
+at the insulated end, which is why that condition needs no special
+treatment.
 
 <--o-->
 
-## From the weak form to a matrix
+## Finite elements
 
-Use the shape functions as the test functions too: $w = N_A$, one node at a
-time (Galerkin's method). Each node gives one equation,
-
-$$
-\sum_B \underbrace{\left( \int_0^1 \frac{dN_A}{dx}\,\frac{dN_B}{dx}\, dx \right)}_{K_{AB}} d_B
-= \underbrace{\int_0^1 N_A\, f \, dx}_{F_A}
-$$
-
-so all of them together are
+Build $u$ from the pieces, $u^h = \sum_A d_A N_A(x)$, and use the same pieces as
+the weights, $w = N_A$. Each node gives one equation:
 
 $$
-\mathbf{K}\,\mathbf{d} = \mathbf{F}
+\sum_B \left( \int_0^1 \frac{dN_A}{dx}\,\frac{dN_B}{dx}\, dx \right) d_B
+= \int_0^1 N_A\, f \, dx
 $$
+
+For the bar, with the same four nodes:
+
+$$
+4 \begin{bmatrix}
+ 1 & -1 &  0 &  0 \\
+-1 &  2 & -1 &  0 \\
+ 0 & -1 &  2 & -1 \\
+ 0 &  0 & -1 &  2
+\end{bmatrix}
+\mathbf d
+=
+\begin{bmatrix} 1/8 \\ 1/4 \\ 1/4 \\ 1/4 \end{bmatrix}
+$$
+
+The same matrix as finite differences (the first row is halved).
 
 Note:
-The weak form had to hold for every w. With a finite set of shape functions we
-can only ask it to hold for each of them, and that gives exactly as many
-equations as unknown nodal values. K is called the stiffness matrix, for a
-reason we see on the next slide. K_AB is zero unless nodes A and B share an
-element, because otherwise N_A and N_B never overlap.
+N_A are the triangles from the sampling slide: one at node A, zero at every
+other node. The integral of the product of two of them is zero unless the two
+nodes share an element, so again each equation involves only neighbours.
+For a uniform 1D grid the finite element and finite difference equations are
+the same; the first row is half of the finite-difference row, with half the
+heating, because the end node owns only half an element. The methods part
+company in two and three dimensions, on irregular meshes, and where material
+properties jump. Below (down arrow): the element matrices add up like
+springs.
 
-<--o-->
+<--v-->
 
-## Idea 3: elements are like springs
+## Elements add up like springs
 
 <img class="fig" src="figures/fem-spring-carts.svg" style="width: 680px" alt="Three carts joined by springs to each other and to a wall; below, a single spring between two nodes with end forces.">
 
@@ -220,97 +372,79 @@ network in full.
 
 <--o-->
 
-## Assembling four elements
-
-Nodes at $x = 0, \tfrac14, \tfrac12, \tfrac34$ (the value at $x = 1$ is fixed),
-$h = \tfrac14$, $f = 1$:
-
-$$
-4 \begin{bmatrix}
- 1 & -1 &  0 &  0 \\
--1 &  2 & -1 &  0 \\
- 0 & -1 &  2 & -1 \\
- 0 &  0 & -1 &  2
-\end{bmatrix}
-\begin{bmatrix} d_0 \\ d_1 \\ d_2 \\ d_3 \end{bmatrix}
-=
-\begin{bmatrix} 1/8 \\ 1/4 \\ 1/4 \\ 1/4 \end{bmatrix}
-$$
-
-Most entries are zero: each node is coupled only to its neighbours.
-
-Note:
-Each interior node belongs to two elements, so it collects 1/h from each: the
-2 on the diagonal. Node 0 belongs to one element only. The right-hand side is
-the heating shared out over each node's shape function: f h for an interior
-node, half that at the end. The node at x = 1 is not an unknown, and because
-its value is zero it adds nothing to F. In 2D and 3D the matrix has millions of
-rows but still only a handful of non-zeros in each, and that sparsity is what
-makes large models affordable.
-
-<--o-->
-
-## The answer
+## A finite problem is linear algebra
 
 <div class="cols">
-<div style="flex: 0 0 600px">
-
-<img class="fig" src="figures/fem-1d-example.svg" style="width: 600px" alt="The exact parabola u equals one minus x squared over two, dashed, and the four-element finite element solution, a broken line through five nodes that lie on the parabola.">
-
-</div>
 <div>
 
-$\mathbf{d} = (0.5,\ 0.469,\ 0.375,\ 0.219)$
+Either way we arrive at
 
-- The nodal values are exact (special to 1D)
-- Between nodes, $u^h$ is the chord
-- Halve $h$ and the error falls by four
+$$
+\mathbf K \, \mathbf d = \mathbf F
+$$
+
+Solving it is factorising a matrix, or multiplying matrices and vectors many
+times. This is where a model spends most of its time.
+
+$\mathbf d = (0.5,\ 0.469,\ 0.375,\ 0.219)$: exact at the nodes, straight
+in between.
+
+</div>
+<div style="flex: 0 0 470px">
+
+<img class="fig" src="figures/fem-1d-example.svg" style="width: 470px" alt="The exact parabola, dashed, and the four-element solution, a broken line through five nodes that lie on the parabola.">
 
 </div>
 </div>
+
+<p class="aside">Chapter 14: solvers</p>
 
 Note:
-The figure was computed by assembling and solving exactly the system on the
-previous slide. For this equation in one dimension the nodal values happen to
-be exact; in general they are not, but the error still shrinks as h². The
-largest gap between the chord and the parabola is h²/8 here, so 1/128 with
-four elements.
+For four unknowns we factorise the matrix directly, as in school algebra.
+A 3D mantle model has millions of unknowns but only a few dozen non-zeros in
+each row; factorising would fill in the zeros and run out of memory, so
+large models are solved iteratively, by repeated matrix–vector products
+(conjugate gradients, multigrid). When a package reports that a solve did not
+converge, this is the step. The figure was computed by solving exactly this
+system; in 1D, for this equation, the nodal values are exact.
 
 <--o-->
 
-## Real domains
+## Finite elements and finite differences in practice
 
 <div class="cols">
-<div style="flex: 0 0 660px">
+<div class="smaller">
 
-<img class="fig" src="figures/fem-domain-mapping.svg" style="width: 660px" alt="A smooth egg-shaped domain divided into twelve four-sided elements; a reference square maps onto one of them.">
-
-</div>
-<div>
-
-- Mesh the domain into elements of any shape
-- Each element is the image of a reference square
-- Integrals over the square are done with a few well-placed points (Gauss
-  quadrature)
-- Shape functions in 2D are products of the 1D ones
+| | Finite differences | Finite elements |
+|---|---|---|
+| Geometry | regular grids | any mesh, curved boundaries |
+| Flux conditions | extra points outside | built into the weak form |
+| Material jumps | careful averaging | element by element |
+| Programming | simple | more book-keeping |
+| Examples | LaMEM, StagYY | Underworld, ASPECT, CitcomS |
 
 </div>
+<div style="flex: 0 0 380px">
+
+<img class="fig" src="figures/fem-domain-mapping.svg" style="width: 380px" alt="A smooth egg-shaped domain divided into twelve four-sided elements; a reference square maps onto one of them.">
+
+</div>
 </div>
 
-<p class="aside">Chapter 13: shape functions, element matrices, numerical integration</p>
+<p class="aside">Chapter 11: a survey of methods · Chapter 13: practical finite elements</p>
 
 Note:
-Because the weak form is an integral, splitting the domain into elements just
-splits the integral into a sum. The elements can be distorted, as long as each
-one is a smooth mapping of a reference square; the change of variables brings
-in the Jacobian of the mapping, and the integrals on the square are done
-exactly with Gauss quadrature. The mesh follows the boundary only at the
-nodes: the thin slivers between the straight element edges and the curved
-boundary are the error in the geometry.
+Finite differences are quick to write and efficient on regular grids, and
+several mantle convection codes use them (StagYY is strictly a finite volume
+code, a close relative). Finite elements cost more book-keeping, but the mesh
+can follow any shape (each element is a mapped copy of a reference square),
+flux conditions come for free, and a jump in viscosity can sit on an element
+boundary. The book-keeping is exactly what a package does for you. Both
+methods improve as the mesh is refined; neither is exact.
 
 <--o-->
 
-## One template for many equations
+## What you give a package
 
 <div class="cols">
 <div style="flex: 0 0 380px">
@@ -364,7 +498,7 @@ material. A sign to watch: here F points down the gradient (the heat flow is
 −F), while chapter 1 writes the outward flux, with the opposite sign.
 Underworld describes every one of its solvers this way.
 
-<--o-->
+<--v-->
 
 ## The weak form of the template
 
@@ -390,7 +524,7 @@ once, for the template, not again for each equation. In Underworld, and in
 PETSc underneath it, the terms that multiply w and the terms that multiply
 its gradient are the two functions a solver is given.
 
-<--o-->
+<--v-->
 
 ## Gradients and material: $\mathbf B^{\mathsf T} \mathbf D \mathbf B$
 
@@ -449,38 +583,22 @@ course has this shape, and only B and D change.
 
 <--o-->
 
-## The recipe
-
-1. Write the weak form of the equations
-2. Mesh the domain into elements
-3. Compute each element matrix, by quadrature on the reference element
-4. Assemble $\mathbf{K}$ and $\mathbf{F}$
-5. Impose the fixed values
-6. Solve $\mathbf{K}\,\mathbf{d} = \mathbf{F}$ (chapter 14)
-7. Compute fluxes and stresses inside the elements
-
-Note:
-Step 7: derivatives of the shape functions jump across element boundaries, so
-fluxes and stresses are defined inside the elements, not at the nodes.
-Recovering smooth nodal fields from them is a further step, described in
-chapter 13. Step 6 is its own subject: for large problems the matrix is solved
-iteratively, which is chapter 14.
-
-<--o-->
-
 ## To take away
 
-- The weak form: an integral statement, with the flux conditions built in
-- Shape functions: the answer is a sum of local pieces
-- Assembly: elements add up, like springs, into a sparse $\mathbf{K}\,\mathbf{d} = \mathbf{F}$
-- One template, $\dot{\mathbf u} - \nabla \cdot \mathbf F - \mathbf h = 0$: for every equation only $\mathbf B$ and $\mathbf D$ change
+- PDEs balance fluxes against gradients; the material properties set the balance
+- Computers keep samples: values at nodes, interpolated in between
+- Finite differences replace derivatives by differences; finite elements ask
+  the equation to hold on average (the weak form)
+- Both end as $\mathbf K\,\mathbf d = \mathbf F$, and solving that is most of the work
 
 Read on in the Primer:
+[10 Time integration](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/time-integration) ·
 [12 Introduction to the finite element method](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-introduction) ·
 [13 Practical finite elements](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-practice) ·
 [14 Solvers](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/solvers)
 
 Note:
-A good exercise: redo the assembly with two elements instead of four, check
-that the nodal values are still exact, and compare the largest error between
-the nodes with the four-element result.
+A good exercise: redo the four-node example with two nodes, by finite
+differences and by finite elements, and compare with the exact parabola.
+Another: find the largest time step for the decay equation that does not
+oscillate.
