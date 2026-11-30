@@ -20,7 +20,8 @@ needed. Never call a globally installed `myst`, `typst` or `python` instead.
 ```bash
 pixi install          # once
 pixi run start        # live preview at http://localhost:3000
-pixi run build        # static site in WebBook/_build/html
+pixi run build        # static site in WebBook/_build/html (book, then slides)
+pixi run slides       # teaching decks only, into Slides/_build
 pixi run figures      # rebuild every figure from Images/Diagrams/src/
 ```
 
@@ -45,6 +46,7 @@ WebBook/
   DraftMaterial/            migrated drafts waiting to be placed
   Images/Diagrams/          figures; sources in Images/Diagrams/src/
   GoverningDocuments/       writing, markup and accessibility guides (not built)
+Slides/                     teaching decks (MkSlides / reveal.js), published at book/slides/NAME/
 EatYourWords/               legacy source material (read-only; see below)
 jupyterlite/                JupyterLite site (separate workflow)
 ```
@@ -81,10 +83,26 @@ MyST publishes `Part4-NumericalMethods/fem-introduction.md` at
   `eqnarray`, `\intertext` or `\textcolor[rgb]`: use `aligned`/`array`,
   `\text{…}` and named colours.
 
+## Slides
+
+Teaching decks that go with the chapters, built with MkSlides (reveal.js), as
+in EMSC3002. mystmd has no slide output.
+
+- Every `Slides/NAME.md` is a deck, published at `book/slides/NAME/`; link to
+  it from its chapter. Settings and separators (`<--o-->` next slide,
+  `Note:` speaker notes) are in `Slides/mkslides.yml`.
+- Figures are the book's, referenced as `figures/NAME.svg`;
+  `scripts/build_slides.py` copies them in, so never copy figures into Slides/.
+- Write maths as ordinary LaTeX: the build escapes it so that reveal's markdown
+  pass leaves it intact. No MyST directives, roles or macros in decks.
+- The speaker notes carry the explanation, so the deck works as a teaching aid
+  on its own.
+
 ## Figures
 
-Figures follow the Underworld line-diagram house style (underworld3:
-`docs/developer/guides/uw-line-diagrams.md`). Tokens are in
+Figures follow the Underworld line-diagram house style
+([uw-line-diagrams.md](https://github.com/underworldcode/underworld3/blob/development/docs/developer/guides/uw-line-diagrams.md),
+in underworld3), including its light/blueprint pair for dark mode. Tokens are in
 `WebBook/Images/Diagrams/src/primerfig.typ`; use them rather than restyling.
 
 - Line weight and dash carry the meaning, so every figure must read in

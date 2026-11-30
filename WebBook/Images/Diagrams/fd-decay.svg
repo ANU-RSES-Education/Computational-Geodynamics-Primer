@@ -1,0 +1,530 @@
+<svg class="typst-doc" viewBox="0 0 249.50795544721953 219.13824803149606" width="249.50795544721953pt" height="219.13824803149606pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
+    <path class="typst-shape" fill="#ffffff" fill-rule="nonzero" d="M 0 0 L 0 219.13824 L 249.50795 219.13824 L 249.50795 0 Z "/>
+    <g>
+        <g transform="translate(2.8346456692913384 2.8346456692913384)">
+            <g class="typst-group">
+                <g>
+                    <g transform="translate(19.057876707062004 142.03588582677162)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 215.038 0 "/>
+                    </g>
+                    <g transform="translate(233.7789472550935 141.18549212598424)">
+                        <path class="typst-shape" fill="#1f2a33" fill-rule="nonzero" stroke="#1f2a33" stroke-width="0.5000000000000001" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.2677166 0.8503937 L 0 1.7007874 L 0.56692916 0.8503937 L 0 0 L 2.2677166 0.8503937 Z "/>
+                    </g>
+                    <g transform="translate(19.057876707062004 7.785287713684584)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 205.68367 L 0 0 "/>
+                    </g>
+                    <g transform="translate(18.207483006274604 5.834500318110205)">
+                        <path class="typst-shape" fill="#1f2a33" fill-rule="nonzero" stroke="#1f2a33" stroke-width="0.5000000000000001" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0.8503937 0 L 1.7007874 2.2677166 L 0.8503937 1.7007874 L 0 2.2677166 L 0.8503937 0 Z "/>
+                    </g>
+                    <g transform="translate(236.75866410863685 139.42588582677163)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 7.08 0 L 7.08 5.22 L 0 5.22 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(236.75866410391245 139.4258858267716)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.1225)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g96C1A5930FD6A87F7CE7E352930A8A75" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                            <g transform="translate(4.3725 5.1225)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g48D89659617019FAA1C271E7242E2566" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(15.649126707062004 0)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 6.8175 0 L 6.8175 5.1225 L 0 5.1225 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(15.649126707062003 -0.00000000472441632971493)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.1225)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g72D6A3180BAF015B1BF7D2B12670069F" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.223231037770667 201.56344488188972)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "/>
+                    </g>
+                    <g transform="translate(0 198.80221441313972)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 14.805908 0 L 14.805908 5.522461 L 0 5.522461 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(-0.000000008673722066047536 198.8022144094488)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g853F5D5FD91DF835896E42AD44D730A8" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                    <use xlink:href="#g670C59D7D24EE0628D85872516454065" x="4.3798828125" fill="#1f2a33" fill-rule="nonzero"/>
+                                                    <use xlink:href="#g600FE6C5253D6A5B4280CD21767D9A8A" x="8.551025390625" fill="#1f2a33" fill-rule="nonzero"/>
+                                                    <use xlink:href="#gA55A5798B00FF7F7B96AE064D95CC2E0" x="10.634765625" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.223231037770667 82.50832677165351)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "/>
+                    </g>
+                    <g transform="translate(4.3798828124999964 79.74709630290351)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 10.426025 0 L 10.426025 5.522461 L 0 5.522461 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(4.379882810174701 79.74709629921257)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g670C59D7D24EE0628D85872516454065" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                    <use xlink:href="#g600FE6C5253D6A5B4280CD21767D9A8A" x="4.171142578125" fill="#1f2a33" fill-rule="nonzero"/>
+                                                    <use xlink:href="#gA55A5798B00FF7F7B96AE064D95CC2E0" x="6.2548828125" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.223231037770667 22.98076771653541)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "/>
+                    </g>
+                    <g transform="translate(10.634765624999996 20.290948380597918)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 4.1711426 0 L 4.1711426 5.3796387 L 0.0000000000000012588356 5.3796387 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(10.63476562429872 20.290948374803126)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#gE2842C694A5A2C0F33DF4179DDF6C940" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(87.08937277005414 142.03588582677162)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "/>
+                    </g>
+                    <g transform="translate(85.00380148099164 146.28785433070863)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 4.1711426 0 L 4.1711426 5.3796387 L 0 5.3796387 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(85.00380148029035 146.28785432491384)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g1B12CE6AF407799621FEB168A2009711" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(155.12086883304627 142.03588582677162)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "/>
+                    </g>
+                    <g transform="translate(153.03529754398377 146.28785433070863)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 4.1711426 0 L 4.1711426 5.3796387 L 0 5.3796387 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(153.0352975432825 146.28785432491384)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g3C6C7E2E1F9B0A24E955461DDAA6143F" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(223.1523648960384 142.03588582677162)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "/>
+                    </g>
+                    <g transform="translate(221.06679360697586 146.28785433070863)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 4.1711426 0 L 4.1711426 5.5151367 L 0 5.5151367 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(221.06679360627462 146.2878543247293)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.379638671875)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g2FC136AF401D1ECA05F44B31B2CEECE3" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.057876707062004 22.98076771653541)">
+                        <path class="typst-shape" fill="none" stroke="#1f2a33" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dashoffset="0" stroke-dasharray="3 3" d="M 0 0 L 1.7007874 5.8063865 L 3.4015749 11.329593 L 5.102362 16.583427 L 6.8031497 21.581032 L 8.503937 26.334898 L 10.204724 30.856916 L 11.905512 35.158394 L 13.606299 39.250088 L 15.307087 43.142223 L 17.007874 46.84454 L 18.708662 50.36629 L 20.409449 53.716286 L 22.110237 56.902897 L 23.811024 59.934097 L 25.51181 62.817463 L 27.212599 65.5602 L 28.913385 68.16918 L 30.614174 70.65092 L 32.31496 73.01162 L 34.015747 75.25719 L 35.716534 77.393234 L 37.417324 79.42511 L 39.11811 81.35789 L 40.818897 83.1964 L 42.519684 84.94526 L 44.220474 86.60881 L 45.92126 88.19124 L 47.622047 89.69649 L 49.322834 91.12833 L 51.02362 92.49033 L 52.72441 93.78591 L 54.425198 95.0183 L 56.125984 96.19059 L 57.82677 97.30571 L 59.527557 98.36644 L 61.228348 99.37544 L 62.929134 100.33523 L 64.62992 101.24821 L 66.33071 102.11666 L 68.031494 102.94276 L 69.732285 103.72857 L 71.43307 104.47605 L 73.13386 105.18708 L 74.83465 105.863434 L 76.53543 106.5068 L 78.23622 107.11879 L 79.937004 107.70093 L 81.637794 108.254684 L 83.338585 108.781425 L 85.03937 109.28248 L 86.74016 109.759094 L 88.44095 110.21247 L 90.14173 110.64373 L 91.84252 111.053955 L 93.543304 111.444176 L 95.244095 111.81537 L 96.944885 112.16846 L 98.64567 112.504326 L 100.34646 112.82381 L 102.04724 113.127716 L 103.74803 113.416794 L 105.44882 113.69178 L 107.149605 113.953354 L 108.850395 114.20217 L 110.55118 114.43885 L 112.25197 114.66399 L 113.95276 114.87814 L 115.65354 115.081856 L 117.35433 115.275635 L 119.055115 115.45997 L 120.755905 115.6353 L 122.456696 115.802086 L 124.15748 115.96074 L 125.85827 116.11166 L 127.55905 116.25521 L 129.25984 116.39176 L 130.96063 116.52166 L 132.66142 116.64522 L 134.3622 116.76275 L 136.06299 116.87455 L 137.76378 116.980896 L 139.46457 117.082054 L 141.16536 117.17828 L 142.86613 117.26982 L 144.56693 117.35689 L 146.26772 117.43971 L 147.9685 117.51849 L 149.6693 117.59344 L 151.37007 117.66473 L 153.07086 117.73254 L 154.77165 117.797035 L 156.47244 117.8584 L 158.17323 117.91676 L 159.87401 117.97228 L 161.5748 118.02509 L 163.27559 118.075325 L 164.97638 118.12311 L 166.67717 118.168564 L 168.37796 118.2118 L 170.07874 118.25293 L 171.77953 118.29205 L 173.48032 118.32927 L 175.1811 118.36467 L 176.8819 118.398346 L 178.58267 118.430374 L 180.28346 118.460846 L 181.98425 118.48983 L 183.68504 118.517395 L 185.38583 118.54362 L 187.08661 118.568565 L 188.7874 118.59229 L 190.48819 118.61487 L 192.18898 118.63634 L 193.88977 118.65676 L 195.59055 118.67619 L 197.29134 118.69467 L 198.99213 118.71225 L 200.69292 118.72897 L 202.3937 118.74488 L 204.09448 118.76001 "/>
+                    </g>
+                    <g transform="translate(49.67204993540847 82.47393106080425)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 13.827 0 L 13.827 5.205 L 0 5.205 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(49.67204992595965 82.47393105135544)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 5.1225)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#gBB18471A5CF16DD903F170864ED0A85C" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                            <g transform="translate(3.495 2.3999999999999995)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#g1C156B496D0603EB03CB9371DCE4CD6C" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                            <g transform="translate(7.5795 2.4)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#gFECE7332006DC8B77AE5D975DC1484C6" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                            <g transform="translate(11.139 2.4)">
+                                                <g class="typst-text" transform="scale(1, -1)">
+                                                    <use xlink:href="#gEBC3C707EA94731F27D8F5A2E64E02BC" x="0" fill="#1f2a33" fill-rule="nonzero"/>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.057876707062004 22.98076771653541)">
+                        <path class="typst-shape" fill="none" stroke="#3a6ea5" stroke-width="0.5" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 8.503937 29.763779 L 17.007874 52.086613 L 25.51181 68.82874 L 34.015747 81.38534 L 42.519684 90.80278 L 51.02362 97.86587 L 59.527557 103.16318 L 68.031494 107.13616 L 76.53543 110.1159 L 85.03937 112.35071 L 93.543304 114.02681 L 102.04724 115.28389 L 110.55118 116.22669 L 119.055115 116.9338 L 127.55905 117.46413 L 136.06299 117.86188 L 144.56693 118.16019 L 153.07086 118.38392 L 161.5748 118.55172 L 170.07874 118.67757 L 178.58267 118.77196 L 187.08661 118.84275 L 195.59055 118.895836 L 204.09448 118.93566 "/>
+                    </g>
+                    <g transform="translate(17.640553872416334 21.56344488188974)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(26.144490880290352 51.327224409448796)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(34.64842788816437 73.65005905511809)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(43.152364896038385 90.39218503937006)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(51.6563019039124 102.94877952755903)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(60.160238911786415 112.36622539370076)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(68.66417591966044 119.42930979330707)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(77.16811292753445 124.7266230930118)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(85.67204993540847 128.69960806779034)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(94.17598694328247 131.67934679887423)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(102.67992395115648 133.91415084718716)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(111.1838609590305 135.59025388342187)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(119.68779796690451 136.8473311605979)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(128.19173497477854 137.79013911847989)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(136.69567198265256 138.4972450868914)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(145.19960899052657 139.02757456320003)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(153.70354599840059 139.42532167043152)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(162.2074830062746 139.72363200085513)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(170.71142001414862 139.94736474867284)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(179.21535702202263 140.1151643095361)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(187.71929402989664 140.24101398018357)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(196.22323103777066 140.3354012331692)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(204.72716804564467 140.40619167290836)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(213.2311050535187 140.4592845027128)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(221.7350420613927 140.49910412506605)">
+                        <path class="typst-shape" fill="#3a6ea5" fill-rule="nonzero" d="M 1.4173229 0 C 0.6352668 0 0 0.6352668 0 1.4173229 C 0 2.199379 0.6352668 2.8346457 1.4173229 2.8346457 C 2.199379 2.8346457 2.8346457 2.199379 2.8346457 1.4173229 C 2.8346457 0.6352668 2.199379 0 1.4173229 0 Z "/>
+                    </g>
+                    <g transform="translate(167.4029587280594 124.84287401574802)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 36.664165 0 L 36.664165 5.2875 L 0 5.2875 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(167.40295871493603 124.8428740015748)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g96C1A5930FD6A87F7CE7E352930A8A75" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(4.3725 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g84D7E3716DB649CC5E9DC966CEA6C17F" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(10.62 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g48D89659617019FAA1C271E7242E2566" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(15.410833333333333 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#gD0C43E2AB9305A7AAA754E9AACED0DC3" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(23.32916666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#gA25816D4722EA8B5C90E46019B5832BD" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(27.07916666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g62186DBE9CD49942BCF3002A2668AF1B" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(29.164166666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g259A9B6545782CCC43C991BA4F6D3724" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(32.91416666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g995EF523ED2DF163DC6E3A6114781D56" x="0" fill="#3a6ea5" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.057876707062004 22.98076771653541)">
+                        <path class="typst-shape" fill="none" stroke="#b23a6e" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 51.02362 178.58267 L 102.04724 89.291336 L 153.07086 133.93701 L 204.09448 111.614174 "/>
+                    </g>
+                    <g transform="translate(16.790160171628933 20.713051181102347)">
+                        <path class="typst-shape" fill="#b23a6e" fill-rule="nonzero" d="M 2.2677166 0 C 1.0164268 0 0 1.0164268 0 2.2677166 C 0 3.5190063 1.0164268 4.5354333 2.2677166 4.5354333 C 3.5190063 4.5354333 4.5354333 3.5190063 4.5354333 2.2677166 C 4.5354333 1.0164268 3.5190063 0 2.2677166 0 Z "/>
+                    </g>
+                    <g transform="translate(67.81378221887303 199.29572834645668)">
+                        <path class="typst-shape" fill="#b23a6e" fill-rule="nonzero" d="M 2.2677166 0 C 1.0164268 0 0 1.0164268 0 2.2677166 C 0 3.5190063 1.0164268 4.5354333 2.2677166 4.5354333 C 3.5190063 4.5354333 4.5354333 3.5190063 4.5354333 2.2677166 C 4.5354333 1.0164268 3.5190063 0 2.2677166 0 Z "/>
+                    </g>
+                    <g transform="translate(118.83740426611713 110.00438976377951)">
+                        <path class="typst-shape" fill="#b23a6e" fill-rule="nonzero" d="M 2.2677166 0 C 1.0164268 0 0 1.0164268 0 2.2677166 C 0 3.5190063 1.0164268 4.5354333 2.2677166 4.5354333 C 3.5190063 4.5354333 4.5354333 3.5190063 4.5354333 2.2677166 C 4.5354333 1.0164268 3.5190063 0 2.2677166 0 Z "/>
+                    </g>
+                    <g transform="translate(169.8610263133612 154.6500590551181)">
+                        <path class="typst-shape" fill="#b23a6e" fill-rule="nonzero" d="M 2.2677166 0 C 1.0164268 0 0 1.0164268 0 2.2677166 C 0 3.5190063 1.0164268 4.5354333 2.2677166 4.5354333 C 3.5190063 4.5354333 4.5354333 3.5190063 4.5354333 2.2677166 C 4.5354333 1.0164268 3.5190063 0 2.2677166 0 Z "/>
+                    </g>
+                    <g transform="translate(220.88464836060533 132.3272244094488)">
+                        <path class="typst-shape" fill="#b23a6e" fill-rule="nonzero" d="M 2.2677166 0 C 1.0164268 0 0 1.0164268 0 2.2677166 C 0 3.5190063 1.0164268 4.5354333 2.2677166 4.5354333 C 3.5190063 4.5354333 4.5354333 3.5190063 4.5354333 2.2677166 C 4.5354333 1.0164268 3.5190063 0 2.2677166 0 Z "/>
+                    </g>
+                    <g transform="translate(75.1838609590305 198.9196948818897)">
+                        <path class="typst-shape" fill="none" d="M 0 0 L 32.914165 0 L 32.914165 5.2875 L 0 5.2875 L 0 0 Z "/>
+                    </g>
+                    <g transform="translate(75.18386095063157 198.9196948677165)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g96C1A5930FD6A87F7CE7E352930A8A75" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(4.3725 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g84D7E3716DB649CC5E9DC966CEA6C17F" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(10.62 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g48D89659617019FAA1C271E7242E2566" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(15.410833333333333 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#gD0C43E2AB9305A7AAA754E9AACED0DC3" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(23.32916666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g96E355AA1397F20C870EEA07268D359E" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(27.07916666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g62186DBE9CD49942BCF3002A2668AF1B" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                        <g transform="translate(29.164166666666667 5.1225)">
+                                                            <g class="typst-text" transform="scale(1, -1)">
+                                                                <use xlink:href="#g995EF523ED2DF163DC6E3A6114781D56" x="0" fill="#b23a6e" fill-rule="nonzero"/>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs id="glyph">
+        <symbol id="g96C1A5930FD6A87F7CE7E352930A8A75" overflow="visible">
+            <path d="M 0.645 -0.0975 C 0.72749996 -0.0975 0.8175 -0.044999998 0.91499996 0.067499995 L 2.6625 2.1375 C 2.925 1.4175 3.12 0.8775 3.2475 0.51 C 3.33 0.2775 3.3825 0.1425 3.4199998 0.089999996 C 3.5024998 -0.022499999 3.645 -0.082499996 3.84 -0.082499996 L 3.9975 -0.082499996 C 4.0724998 -0.074999996 4.11 -0.044999998 4.11 0.022499999 C 4.11 0.037499998 4.095 0.067499995 4.065 0.105 C 4.0125 0.1575 3.9599998 0.26999998 3.8999999 0.4425 L 2.3925 4.6575 C 2.2649999 5.025 1.9575 5.205 1.4699999 5.205 C 1.3575 5.205 1.305 5.1675 1.305 5.0924997 C 1.305 5.04 1.35 5.0025 1.4325 4.98 C 1.5375 4.95 1.605 4.9125 1.6424999 4.8675 C 1.6949999 4.8075 1.77 4.6575 1.8525 4.4175 L 2.565 2.415 L 0.53999996 0.39749998 C 0.4425 0.29999998 0.39749998 0.2175 0.39749998 0.14999999 C 0.39749998 0.015 0.51 -0.0975 0.645 -0.0975 Z "/>
+        </symbol>
+        <symbol id="g48D89659617019FAA1C271E7242E2566" overflow="visible">
+            <path d="M 2.475 3.1425 C 2.475 3.21 2.3999999 3.2475 2.2425 3.2475 L 1.635 3.2475 C 1.8299999 4.0274997 1.9275 4.4325 1.9275 4.4625 C 1.9275 4.62 1.8449999 4.6949997 1.6875 4.6949997 C 1.515 4.6949997 1.41 4.5975 1.365 4.4024997 L 1.0875 3.2475 L 0.42 3.2475 C 0.255 3.2475 0.1725 3.24 0.1725 3.0825 C 0.1725 3 0.24749999 2.9624999 0.405 2.9624999 L 1.0124999 2.9624999 C 0.645 1.5 0.465 0.72749996 0.465 0.63 C 0.465 0.21 0.75 -0.082499996 1.17 -0.082499996 C 1.4549999 -0.082499996 1.7025 0.044999998 1.92 0.3075 C 2.1 0.525 2.2275 0.73499995 2.31 0.9375 C 2.34 1.02 2.355 1.0649999 2.355 1.0875 C 2.355 1.155 2.3174999 1.1925 2.2425 1.1925 C 2.1825 1.1925 2.1375 1.155 2.1074998 1.0725 C 1.8525 0.45 1.545 0.1425 1.1775 0.1425 C 1.05 0.1425 0.98249996 0.24749999 0.98249996 0.45 C 0.98249996 0.5625 0.9975 0.6825 1.0275 0.8025 L 1.56 2.9624999 L 2.2275 2.9624999 C 2.4225 2.9624999 2.475 2.9775 2.475 3.1425 Z "/>
+        </symbol>
+        <symbol id="g72D6A3180BAF015B1BF7D2B12670069F" overflow="visible">
+            <path d="M 6.48 5.1225 C 6.3375 5.1225 5.8725 5.1 5.73 5.1 C 5.5875 5.1 5.115 5.1225 4.9725 5.1225 C 4.8599997 5.1225 4.8075 5.0625 4.8075 4.9425 C 4.8075 4.875 4.8599997 4.8375 4.9725 4.83 C 5.2875 4.83 5.4449997 4.7325 5.4449997 4.5375 C 5.4449997 4.4925 5.4375 4.44 5.43 4.3875 L 4.62 1.1775 L 3.0075 4.9649997 C 2.9475 5.1075 2.9325 5.1225 2.745 5.1225 L 1.7475 5.1225 C 1.5675 5.1225 1.5 5.1075 1.5 4.9425 C 1.5 4.8675 1.5825 4.83 1.74 4.83 C 2.055 4.83 2.2124999 4.8224998 2.22 4.7999997 L 1.2225 0.825 C 1.155 0.53249997 0.98249996 0.36749998 0.7125 0.315 C 0.5175 0.2925 0.2925 0.3225 0.2925 0.1125 C 0.2925 0.037499998 0.3375 0 0.42 0 C 0.555 0 1.02 0.022499999 1.1625 0.022499999 C 1.305 0.022499999 1.785 0 1.9275 0 C 2.04 0 2.0925 0.06 2.0925 0.17999999 C 2.0925 0.24749999 2.0325 0.285 1.9124999 0.2925 C 1.605 0.29999998 1.4549999 0.39749998 1.4549999 0.585 C 1.4549999 0.6225 1.4625 0.675 1.4775 0.75 L 2.445 4.5825 L 4.3199997 0.1575 C 4.365 0.0525 4.4249997 0 4.4925 0 C 4.56 0 4.605 0.06 4.6349998 0.17999999 L 5.6775 4.305 C 5.775 4.6875 5.9849997 4.8224998 6.45 4.83 C 6.555 4.8375 6.6075 4.8975 6.6075 5.0175 C 6.585 5.085 6.5775 5.1225 6.48 5.1225 Z "/>
+        </symbol>
+        <symbol id="g853F5D5FD91DF835896E42AD44D730A8" overflow="visible">
+            <path d="M 4.156494 2.2192383 L 4.156494 1.6040039 L 0.33691406 1.6040039 L 0.33691406 2.2192383 L 4.156494 2.2192383 Z "/>
+        </symbol>
+        <symbol id="g670C59D7D24EE0628D85872516454065" overflow="visible">
+            <path d="M 3.5009766 4.4055176 Q 3.852539 3.7573242 3.852539 2.6293945 Q 3.852539 1.5600586 3.5339355 0.8605957 Q 3.0725098 -0.14282227 2.0251465 -0.14282227 Q 1.0803223 -0.14282227 0.6188965 0.67749023 Q 0.234375 1.3623047 0.234375 2.5158691 Q 0.234375 3.4094238 0.4650879 4.050293 Q 0.8972168 5.2441406 2.0288086 5.2441406 Q 3.046875 5.2441406 3.5009766 4.4055176 Z M 2.8381348 0.91186523 Q 3.1420898 1.3659668 3.1420898 2.6037598 Q 3.1420898 3.4973145 2.9223633 4.0740967 Q 2.7026367 4.650879 2.0690918 4.650879 Q 1.4868164 4.650879 1.2176514 4.1033936 Q 0.9484863 3.5559082 0.9484863 2.4902344 Q 0.9484863 1.6882324 1.1206055 1.2011719 Q 1.3842773 0.45776367 2.0214844 0.45776367 Q 2.5341797 0.45776367 2.8381348 0.91186523 Z "/>
+        </symbol>
+        <symbol id="g600FE6C5253D6A5B4280CD21767D9A8A" overflow="visible">
+            <path d="M 0.64086914 0.79833984 L 1.40625 0.79833984 L 1.40625 0 L 0.64086914 0 L 0.64086914 0.79833984 Z "/>
+        </symbol>
+        <symbol id="gA55A5798B00FF7F7B96AE064D95CC2E0" overflow="visible">
+            <path d="M 0.9265137 1.3366699 Q 0.99243164 0.7727051 1.4501953 0.5566406 Q 1.6845703 0.44677734 1.9921875 0.44677734 Q 2.578125 0.44677734 2.8601074 0.8203125 Q 3.1420898 1.1938477 3.1420898 1.6479492 Q 3.1420898 2.1972656 2.8070068 2.4975586 Q 2.4719238 2.7978516 2.0031738 2.7978516 Q 1.6625977 2.7978516 1.4190674 2.6660156 Q 1.1755371 2.5341797 1.003418 2.2998047 L 0.4321289 2.3327637 L 0.8312988 5.15625 L 3.5559082 5.15625 L 3.5559082 4.519043 L 1.3256836 4.519043 L 1.1022949 3.0615234 Q 1.2854004 3.2006836 1.4501953 3.2702637 Q 1.7431641 3.3911133 2.1276855 3.3911133 Q 2.849121 3.3911133 3.35083 2.9260254 Q 3.852539 2.4609375 3.852539 1.7468262 Q 3.852539 1.003418 3.3929443 0.43579102 Q 2.9333496 -0.13183594 1.9262695 -0.13183594 Q 1.2854004 -0.13183594 0.7928467 0.22888184 Q 0.30029297 0.5895996 0.24169922 1.3366699 L 0.9265137 1.3366699 Z "/>
+        </symbol>
+        <symbol id="gE2842C694A5A2C0F33DF4179DDF6C940" overflow="visible">
+            <path d="M 0.71777344 3.713379 L 0.71777344 4.21875 Q 1.4318848 4.28833 1.7138672 4.451294 Q 1.9958496 4.614258 2.1350098 5.222168 L 2.6550293 5.222168 L 2.6550293 0 L 1.9519043 0 L 1.9519043 3.713379 L 0.71777344 3.713379 Z "/>
+        </symbol>
+        <symbol id="g1B12CE6AF407799621FEB168A2009711" overflow="visible">
+            <path d="M 0.51452637 1.1791992 Q 0.75805664 1.6809082 1.4648438 2.0910645 L 2.1679688 2.4975586 Q 2.6403809 2.7722168 2.8308105 2.9663086 Q 3.1311035 3.2702637 3.1311035 3.6621094 Q 3.1311035 4.119873 2.8564453 4.389038 Q 2.581787 4.658203 2.1240234 4.658203 Q 1.4465332 4.658203 1.1865234 4.145508 Q 1.0473633 3.8708496 1.0327148 3.383789 L 0.36254883 3.383789 Q 0.37353516 4.0686035 0.6152344 4.5007324 Q 1.0437012 5.262451 2.1276855 5.262451 Q 3.0285645 5.262451 3.4442139 4.7753906 Q 3.8598633 4.28833 3.8598633 3.6914063 Q 3.8598633 3.0615234 3.416748 2.614746 Q 3.1604004 2.3547363 2.4975586 1.9848633 L 1.9958496 1.706543 Q 1.6369629 1.5087891 1.4318848 1.3293457 Q 1.0656738 1.0107422 0.970459 0.6225586 L 3.8342285 0.6225586 L 3.8342285 0 L 0.234375 0 Q 0.2709961 0.67749023 0.51452637 1.1791992 Z "/>
+        </symbol>
+        <symbol id="g3C6C7E2E1F9B0A24E955461DDAA6143F" overflow="visible">
+            <path d="M 2.479248 1.8566895 L 2.479248 4.2333984 L 0.79833984 1.8566895 L 2.479248 1.8566895 Z M 2.4902344 0 L 2.4902344 1.2817383 L 0.19042969 1.2817383 L 0.19042969 1.9262695 L 2.5927734 5.258789 L 3.149414 5.258789 L 3.149414 1.8566895 L 3.9221191 1.8566895 L 3.9221191 1.2817383 L 3.149414 1.2817383 L 3.149414 0 L 2.4902344 0 Z "/>
+        </symbol>
+        <symbol id="g2FC136AF401D1ECA05F44B31B2CEECE3" overflow="visible">
+            <path d="M 3.418579 4.8101807 Q 3.7646484 4.354248 3.7646484 3.8708496 L 3.112793 3.8708496 Q 3.0541992 4.182129 2.9260254 4.35791 Q 2.6879883 4.6875 2.2045898 4.6875 Q 1.6516113 4.6875 1.3256836 4.1766357 Q 0.99975586 3.6657715 0.96313477 2.713623 Q 1.1901855 3.046875 1.5344238 3.21167 Q 1.8493652 3.3581543 2.2375488 3.3581543 Q 2.8967285 3.3581543 3.3874512 2.9370117 Q 3.8781738 2.5158691 3.8781738 1.6809082 Q 3.8781738 0.9667969 3.413086 0.4156494 Q 2.947998 -0.13549805 2.0874023 -0.13549805 Q 1.3513184 -0.13549805 0.8166504 0.42297363 Q 0.28198242 0.9814453 0.28198242 2.3034668 Q 0.28198242 3.28125 0.52001953 3.9624023 Q 0.9777832 5.2661133 2.1936035 5.2661133 Q 3.0725098 5.2661133 3.418579 4.8101807 Z M 2.9241943 0.8001709 Q 3.182373 1.1499023 3.182373 1.6259766 Q 3.182373 2.0288086 2.9516602 2.3931885 Q 2.7209473 2.7575684 2.113037 2.7575684 Q 1.6882324 2.7575684 1.3677979 2.475586 Q 1.0473633 2.1936035 1.0473633 1.6259766 Q 1.0473633 1.1279297 1.338501 0.7891846 Q 1.6296387 0.45043945 2.145996 0.45043945 Q 2.6660156 0.45043945 2.9241943 0.8001709 Z "/>
+        </symbol>
+        <symbol id="gBB18471A5CF16DD903F170864ED0A85C" overflow="visible">
+            <path d="M 0.93 0.9675 C 0.93 1.1474999 0.9675 1.395 1.0425 1.7025 L 1.41 1.7025 C 1.8974999 1.7025 2.2725 1.7624999 2.5425 1.875 C 2.79 1.9799999 2.955 2.1299999 3.0375 2.3174999 C 3.09 2.445 3.1125 2.565 3.1125 2.6625 C 3.1125 3.075 2.7224998 3.3149998 2.3025 3.3149998 C 2.01 3.3149998 1.7175 3.24 1.425 3.09 C 0.84749997 2.79 0.345 2.1074998 0.345 1.2825 C 0.345 0.5175 0.78749996 -0.082499996 1.53 -0.082499996 C 1.9275 -0.082499996 2.28 0.015 2.5874999 0.2025 C 2.8425 0.35999998 3.03 0.5175 3.1499999 0.675 C 3.2024999 0.7425 3.225 0.79499996 3.225 0.8175 C 3.225 0.9 3.1875 0.945 3.105 0.945 C 3.0674999 0.945 3.03 0.91499996 2.985 0.85499996 C 2.7375 0.525 2.4299998 0.315 2.0774999 0.225 C 1.8449999 0.16499999 1.6725 0.13499999 1.545 0.13499999 C 1.1175 0.13499999 0.93 0.53999996 0.93 0.9675 Z M 2.8125 2.6625 C 2.8125 2.1675 2.3325 1.92 1.365 1.92 L 1.1025 1.92 C 1.245 2.415 1.4549999 2.745 1.74 2.9025 C 1.9649999 3.03 2.1525 3.0974998 2.3025 3.0974998 C 2.5725 3.0974998 2.8125 2.9325 2.8125 2.6625 Z "/>
+        </symbol>
+        <symbol id="g1C156B496D0603EB03CB9371DCE4CD6C" overflow="visible">
+            <path d="M 3.654 1.43325 L 0.4305 1.43325 C 0.32549998 1.43325 0.294 1.38075 0.294 1.3125 C 0.294 1.2442499 0.32549998 1.1917499 0.4305 1.1917499 L 3.654 1.1917499 C 3.759 1.1917499 3.7905 1.2442499 3.7905 1.3125 C 3.7905 1.3755 3.759 1.43325 3.654 1.43325 Z "/>
+        </symbol>
+        <symbol id="gFECE7332006DC8B77AE5D975DC1484C6" overflow="visible">
+            <path d="M 0.58274996 -0.063 C 0.65625 -0.063 0.71924996 -0.0315 0.777 0.02625 L 2.1104999 1.47 C 2.3257499 0.96075 2.4884999 0.58274996 2.5935 0.32549998 C 2.65125 0.18375 2.69325 0.105 2.7089999 0.07875 C 2.7825 -0.0105 2.88225 -0.0525 3.003 -0.0525 L 3.10275 -0.0525 C 3.21825 -0.0525 3.276 -0.02625 3.276 0.0315 C 3.276 0.042 3.11325 0.30975 3.11325 0.315 L 1.85325 3.30225 C 1.7535 3.5279999 1.51725 3.6434999 1.1445 3.6434999 C 1.0395 3.6434999 0.987 3.612 0.987 3.549 C 0.987 3.50175 1.0185 3.47025 1.0814999 3.4545 C 1.2705 3.4229999 1.3335 3.30225 1.407 3.1447499 L 2.016 1.701 L 0.49875 0.33075 C 0.42525 0.2625 0.3885 0.1995 0.3885 0.1365 C 0.3885 0.02625 0.47775 -0.063 0.58274996 -0.063 Z "/>
+        </symbol>
+        <symbol id="gEBC3C707EA94731F27D8F5A2E64E02BC" overflow="visible">
+            <path d="M 1.995 2.184 C 1.995 2.24175 1.93725 2.2732499 1.8217499 2.2732499 L 1.35975 2.2732499 L 1.5435 3.01875 C 1.5435 3.02925 1.55925 3.08175 1.55925 3.0922499 C 1.55925 3.21825 1.49625 3.28125 1.365 3.28125 C 1.2075 3.28125 1.11825 3.1499999 1.0814999 2.9715 L 0.9135 2.2732499 L 0.40425 2.2732499 C 0.2835 2.2732499 0.22049999 2.2575 0.22049999 2.142 C 0.22049999 2.079 0.27825 2.0475 0.39374998 2.0475 L 0.85574996 2.0475 L 0.56175 0.8505 C 0.50925 0.6405 0.48299998 0.50925 0.48299998 0.46199998 C 0.48299998 0.15224999 0.74025 -0.0525 1.05 -0.0525 C 1.31775 -0.0525 1.5487499 0.0735 1.7325 0.33075 C 1.88475 0.546 1.9635 0.68775 1.9635 0.76125 C 1.9635 0.819 1.9319999 0.8505 1.86375 0.8505 C 1.8375 0.8505 1.8165 0.84525 1.80075 0.84 C 1.76925 0.80325 1.74825 0.7665 1.7377499 0.74025 C 1.62225 0.48299998 1.38075 0.1365 1.06575 0.1365 C 0.96075 0.1365 0.90825 0.21525 0.90825 0.3675 C 0.90825 0.42525 0.91875 0.4935 0.93975 0.5775 L 1.3019999 2.0475 L 1.81125 2.0475 C 1.9319999 2.0475 1.995 2.07375 1.995 2.184 Z "/>
+        </symbol>
+        <symbol id="g84D7E3716DB649CC5E9DC966CEA6C17F" overflow="visible">
+            <path d="M 5.6924996 0 C 5.8199997 0 5.8875 0.03 5.8875 0.0975 L 3.3374999 5.22 C 3.2849998 5.3175 3.2175 5.37 3.12 5.37 C 3.0225 5.37 2.955 5.3175 2.9025 5.22 L 0.39 0.1875 C 0.36749998 0.13499999 0.3525 0.105 0.3525 0.089999996 C 0.3525 0.03 0.42 0 0.5475 0 Z M 2.8799999 4.5299997 L 4.83 0.6225 L 0.93 0.6225 Z "/>
+        </symbol>
+        <symbol id="gD0C43E2AB9305A7AAA754E9AACED0DC3" overflow="visible">
+            <path d="M 5.2349997 2.7525 L 0.59999996 2.7525 C 0.48 2.7525 0.42 2.6924999 0.42 2.58 C 0.42 2.4675 0.48 2.4075 0.59999996 2.4075 L 5.2349997 2.4075 C 5.355 2.4075 5.415 2.4675 5.415 2.58 C 5.415 2.6699998 5.3325 2.7525 5.2349997 2.7525 Z M 5.2349997 1.3425 L 0.59999996 1.3425 C 0.48 1.3425 0.42 1.2825 0.42 1.17 C 0.42 1.0575 0.48 0.9975 0.59999996 0.9975 L 5.2349997 0.9975 C 5.355 0.9975 5.415 1.0575 5.415 1.17 C 5.415 1.2674999 5.3325 1.3425 5.2349997 1.3425 Z "/>
+        </symbol>
+        <symbol id="gA25816D4722EA8B5C90E46019B5832BD" overflow="visible">
+            <path d="M 1.8675 -0.16499999 C 2.925 -0.16499999 3.4499998 0.69 3.4499998 2.3999999 C 3.4499998 3.5475 3.21 4.3125 2.7375 4.6875 C 2.475 4.89 2.1825 4.995 1.875 4.995 C 0.8175 4.995 0.2925 4.1324997 0.2925 2.3999999 C 0.2925 1.02 0.65999997 -0.16499999 1.8675 -0.16499999 Z M 2.7075 3.9299998 C 2.76 3.6675 2.7825 3.1875 2.7825 2.49 C 2.7825 1.8 2.7525 1.29 2.7 0.96 C 2.6025 0.35999998 2.325 0.06 1.8675 0.06 C 1.6949999 0.06 1.5224999 0.1275 1.365 0.255 C 1.1625 0.42749998 1.0425 0.78 0.98999995 1.3199999 C 0.9675 1.5074999 0.96 1.8974999 0.96 2.49 C 0.96 3.1425 0.98249996 3.6 1.02 3.8474998 C 1.0875 4.2599998 1.2225 4.5225 1.4325 4.6349998 C 1.5975 4.725 1.74 4.77 1.8675 4.77 C 2.355 4.77 2.625 4.3725 2.7075 3.9299998 Z "/>
+        </symbol>
+        <symbol id="g62186DBE9CD49942BCF3002A2668AF1B" overflow="visible">
+            <path d="M 1.4399999 0.39749998 C 1.4399999 0.615 1.26 0.79499996 1.0425 0.79499996 C 0.825 0.79499996 0.645 0.615 0.645 0.39749998 C 0.645 0.17999999 0.825 0 1.0425 0 C 1.26 0 1.4399999 0.17999999 1.4399999 0.39749998 Z "/>
+        </symbol>
+        <symbol id="g259A9B6545782CCC43C991BA4F6D3724" overflow="visible">
+            <path d="M 1.7774999 4.995 C 1.395 4.995 1.0725 4.8599997 0.79499996 4.5899997 C 0.5175 4.3199997 0.375 4.005 0.375 3.6225 C 0.375 3.3674998 0.5625 3.1799998 0.79499996 3.1799998 C 1.02 3.1799998 1.2075 3.375 1.2075 3.6 C 1.2075 3.8474998 1.0275 4.02 0.78749996 4.02 C 0.765 4.02 0.75 4.02 0.73499995 4.0125 C 0.8775 4.38 1.2075 4.7025 1.68 4.7025 C 2.2949998 4.7025 2.6399999 4.17 2.6399999 3.5249999 C 2.6399999 3.0225 2.385 2.4824998 1.875 1.9124999 L 0.465 0.3225 C 0.36749998 0.21 0.375 0.2175 0.375 0 L 3.1575 0 L 3.375 1.35 L 3.1274998 1.35 C 3.0674999 0.9675 3.0149999 0.75 2.97 0.6825 C 2.9325 0.645 2.7075 0.63 2.2949998 0.63 L 1.0425 0.63 L 1.77 1.3425 C 2.28 1.8225 2.925 2.34 3.1425 2.7375 C 3.2925 3 3.3674998 3.2624998 3.3674998 3.5249999 C 3.3674998 4.41 2.6775 4.995 1.7774999 4.995 Z "/>
+        </symbol>
+        <symbol id="g995EF523ED2DF163DC6E3A6114781D56" overflow="visible">
+            <path d="M 0.885 2.3625 C 0.92249995 2.3625 0.9675 2.3925 1.005 2.445 C 1.23 2.7825 1.5375 2.9475 1.9275 2.9475 C 2.19 2.9475 2.3925 2.7975 2.5275 2.49 C 2.61 2.2875 2.655 1.9799999 2.655 1.5675 C 2.655 1.095 2.595 0.765 2.4824998 0.57 C 2.2949998 0.2625 2.04 0.105 1.7175 0.105 C 1.2149999 0.105 0.8175 0.465 0.6825 0.85499996 C 0.705 0.84749997 0.71999997 0.85499996 0.75 0.85499996 C 0.97499996 0.85499996 1.1625 1.0275 1.1625 1.2524999 C 1.1625 1.485 0.97499996 1.6424999 0.75 1.6424999 C 0.48749998 1.6424999 0.375 1.5 0.375 1.2225 C 0.375 0.4725 0.98249996 -0.16499999 1.7325 -0.16499999 C 2.19 -0.16499999 2.58 0 2.895 0.32999998 C 3.21 0.65999997 3.3674998 1.0575 3.3674998 1.515 C 3.3674998 1.9499999 3.24 2.325 2.985 2.6475 C 2.7075 3 2.3625 3.1725 1.9425 3.1725 C 1.5899999 3.1725 1.2825 3.06 1.035 2.835 L 1.035 4.17 C 1.2375 4.11 1.4325 4.08 1.635 4.08 C 1.9799999 4.08 2.28 4.1625 2.5349998 4.335 C 2.7675 4.4775 2.925 4.62 3.0149999 4.755 C 3.06 4.815 3.0825 4.8599997 3.0825 4.8824997 C 3.0825 4.9575 3.0449998 4.995 2.97 4.995 C 2.5575 4.8375 2.205 4.755 1.92 4.755 C 1.5825 4.755 1.26 4.8224998 0.9525 4.9649997 C 0.91499996 4.98 0.885 4.9874997 0.85499996 4.9874997 C 0.78749996 4.9874997 0.75 4.92 0.75 4.7774997 L 0.75 2.5874999 C 0.75 2.4299998 0.75 2.3625 0.885 2.3625 Z "/>
+        </symbol>
+        <symbol id="g96E355AA1397F20C870EEA07268D359E" overflow="visible">
+            <path d="M 2.0175 4.995 C 1.7099999 4.68 1.26 4.5225 0.66749996 4.5225 L 0.66749996 4.23 C 1.0575 4.23 1.38 4.29 1.6274999 4.41 L 1.6274999 0.615 C 1.6274999 0.48 1.5975 0.39 1.53 0.3525 C 1.4625 0.315 1.275 0.2925 0.97499996 0.2925 L 0.7125 0.2925 L 0.7125 0 C 0.9 0.015 1.305 0.022499999 1.9275 0.022499999 C 2.55 0.022499999 2.955 0.015 3.1425 0 L 3.1425 0.2925 L 2.8799999 0.2925 C 2.5725 0.2925 2.385 0.315 2.325 0.3525 C 2.2649999 0.39 2.2275 0.48 2.2275 0.615 L 2.2275 4.77 C 2.2275 4.95 2.2124999 4.995 2.0175 4.995 Z "/>
+        </symbol>
+    </defs>
+</svg>
