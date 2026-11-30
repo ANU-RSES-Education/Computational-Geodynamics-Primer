@@ -42,3 +42,7 @@
 /* title slide */
 .reveal .title-slide h1 { margin-top: 1.6em; }
 .reveal .title-slide .subtitle { font-family: var(--r-heading-font); color: #5d6a74; }
+
+/* the template slide: five equations beside a figure */
+.reveal .template { font-size: 0.7em; margin-top: -0.4em; }
+.reveal .smaller { font-size: 0.85em; }

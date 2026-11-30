@@ -310,24 +310,142 @@ boundary are the error in the geometry.
 
 <--o-->
 
-## One recipe for many equations
+## One template for many equations
+
+<div class="cols">
+<div style="flex: 0 0 380px">
+
+<img class="fig" src="figures/conservation-template.svg" style="width: 380px" alt="A closed volume Omega with surface Gamma and an outward surface element d Gamma; streamlines of the velocity u pass through it.">
+
+</div>
+<div>
+
+Every conservation law has this form; only the coloured terms change.
+The flux $\mathbf F$ comes from a **constitutive law**.
 
 $$
-K_{AB} = \int_\Omega \mathbf{B}_A^{\mathsf T}\, \mathbf{D}\, \mathbf{B}_B \, d\Omega
+\textcolor{#1b6f6a}{\dot{\mathbf u}} - \nabla \cdot \textcolor{#3a6ea5}{\mathbf F} - \textcolor{#b23a6e}{\mathbf h} = 0
 $$
 
-- $\mathbf{B}_A$: derivatives of the shape function of node $A$
-- $\mathbf{D}$: the material — conductivity for heat, elastic moduli for a
-  solid, viscosity for slow (Stokes) flow
+</div>
+</div>
 
-The same machinery solves heat flow, elasticity and mantle flow.
+<div class="template">
+
+$$
+\def\arraystretch{2.25} \begin{array}{rl}
+\textcolor{#1b6f6a}{\underbrace{\left[ \frac{\partial T}{\partial t} + \mathbf v \cdot \nabla T \right]}_{\dot{\mathbf u}}}
+- \nabla \cdot \textcolor{#3a6ea5}{\underbrace{\left[ \kappa \nabla T \right]}_{\mathbf F}}
+- \textcolor{#b23a6e}{\underbrace{\left[ H \right]}_{\mathbf h}} = 0
+& \quad \text{heat} \\
+\textcolor{#1b6f6a}{\underbrace{\left[ S_s \frac{\partial h}{\partial t} \right]}_{\dot{\mathbf u}}}
+- \nabla \cdot \textcolor{#3a6ea5}{\underbrace{\left[ \kappa \left( \nabla h - \mathbf s \right) \right]}_{\mathbf F}}
+- \textcolor{#b23a6e}{\underbrace{\left[ W \right]}_{\mathbf h}} = 0
+& \quad \text{Darcy flow} \\
+- \nabla \cdot \textcolor{#3a6ea5}{\underbrace{\left[ \eta \left( \nabla \mathbf u + \nabla \mathbf u^{\mathsf T} \right) - p \mathbf I \right]}_{\mathbf F}}
+- \textcolor{#b23a6e}{\underbrace{\left[ \rho \mathbf g \right]}_{\mathbf h}} = 0
+& \quad \text{Stokes flow} \\
+\textcolor{#1b6f6a}{\underbrace{\rho \left[ \frac{\partial \mathbf u}{\partial t} + \left( \mathbf u \cdot \nabla \right) \mathbf u \right]}_{\dot{\mathbf u}}}
+- \nabla \cdot \textcolor{#3a6ea5}{\underbrace{\left[ \eta \left( \nabla \mathbf u + \nabla \mathbf u^{\mathsf T} \right) - p \mathbf I \right]}_{\mathbf F}}
+- \textcolor{#b23a6e}{\underbrace{\left[ \rho \mathbf g \right]}_{\mathbf h}} = 0
+& \quad \text{Navier–Stokes}
+\end{array}
+$$
+
+</div>
 
 Note:
-In 1D, B is just dN/dx and D is the conductivity, which recovers our
-stiffness matrix. For a vector unknown such as velocity, B holds the
-strain-rate operator and D the viscosity. This is why one finite element code
-can serve all of these problems, and why codes such as Underworld are built
-around assembling these integrals element by element.
+This is the conservation law of chapter 1, written so that every equation in
+the book fits it: a rate of change (including advection), the divergence of a
+flux, and a source. Heat, groundwater, slow viscous flow and inertial flow
+differ only in what goes in the three brackets, and the flux is always a
+constitutive law: conductivity, permeability, viscosity, measured for the
+material. A sign to watch: here F points down the gradient (the heat flow is
+−F), while chapter 1 writes the outward flux, with the opposite sign.
+Underworld describes every one of its solvers this way.
+
+<--o-->
+
+## The weak form of the template
+
+Multiply by $w$, integrate over $\Omega$, and integrate the flux term by parts:
+
+$$
+\int_\Omega w \, \textcolor{#1b6f6a}{\dot{\mathbf u}} \, d\Omega
++ \int_\Omega \nabla w \cdot \textcolor{#3a6ea5}{\mathbf F} \, d\Omega
+- \int_\Omega w \, \textcolor{#b23a6e}{\mathbf h} \, d\Omega
+- \int_\Gamma w \, \textcolor{#3a6ea5}{\mathbf F} \cdot \mathbf n \, d\Gamma = 0
+$$
+
+- The integrals and the assembly are the same for every equation: a code
+  needs only the three terms
+- Flux conditions on the boundary enter through the last integral
+- Our bar: $\textcolor{#1b6f6a}{\dot{\mathbf u}} = 0$, $\textcolor{#3a6ea5}{\mathbf F} = du/dx$, $\textcolor{#b23a6e}{\mathbf h} = f$
+
+Note:
+Check it against the bar: with no time dependence, F = du/dx and h = f, this
+is the weak form we wrote down earlier, and the boundary integral is the
+w du/dx term that vanished at both ends. The integration by parts is done
+once, for the template, not again for each equation. In Underworld, and in
+PETSc underneath it, the terms that multiply w and the terms that multiply
+its gradient are the two functions a solver is given.
+
+<--o-->
+
+## Gradients and material: $\mathbf B^{\mathsf T} \mathbf D \mathbf B$
+
+The flux is a material matrix $\mathbf D$ times gradients of the unknowns, and
+on the mesh those gradients are a matrix $\mathbf B$ times the nodal values:
+
+<div class="smaller">
+
+$$
+\textcolor{#3a6ea5}{\mathbf F} = \mathbf D \, \nabla u^h, \quad
+\nabla u^h = \sum_B \mathbf B_B \, d_B
+\quad \Longrightarrow \quad
+K_{AB} = \int_\Omega \mathbf B_A^{\mathsf T} \, \mathbf D \, \mathbf B_B \, d\Omega
+$$
+
+</div>
+
+<div class="cols smaller">
+<div style="flex: 0 0 38%">
+
+Heat in 2D
+
+$$
+\mathbf B_A = \begin{bmatrix} N_{A,x} \\ N_{A,y} \end{bmatrix}, \quad
+\mathbf D = \begin{bmatrix} \kappa & 0 \\ 0 & \kappa \end{bmatrix}
+$$
+
+</div>
+<div>
+
+Stokes in 2D
+
+$$
+\mathbf B_A = \begin{bmatrix} N_{A,x} & 0 \\ 0 & N_{A,y} \\ N_{A,y} & N_{A,x} \end{bmatrix}, \quad
+\mathbf D = \eta \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+</div>
+</div>
+
+<div class="aside">
+
+$N_{A,x} = \partial N_A / \partial x$. In 1D, $\mathbf B_A = dN_A/dx$ and $\mathbf D = k$: the element matrix on the springs slide.
+
+</div>
+
+Note:
+B is the gradient operator applied to one shape function; D holds the
+material properties. For heat, B is the gradient of N_A and D the
+conductivity tensor; an anisotropic conductivity fills in the off-diagonal
+terms. For Stokes, B turns the nodal velocities (u_B, v_B) into the strain
+rate written as a vector (ε̇xx, ε̇yy, 2ε̇xy), and D turns that into the
+deviatoric stress, τ = 2ηε̇. The pressure is a second unknown with its own
+matrices; chapter 14 has the mixed formulation. Every element matrix in the
+course has this shape, and only B and D change.
 
 <--o-->
 
@@ -355,6 +473,7 @@ iteratively, which is chapter 14.
 - The weak form: an integral statement, with the flux conditions built in
 - Shape functions: the answer is a sum of local pieces
 - Assembly: elements add up, like springs, into a sparse $\mathbf{K}\,\mathbf{d} = \mathbf{F}$
+- One template, $\dot{\mathbf u} - \nabla \cdot \mathbf F - \mathbf h = 0$: for every equation only $\mathbf B$ and $\mathbf D$ change
 
 Read on in the Primer:
 [12 Introduction to the finite element method](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-introduction) ·
