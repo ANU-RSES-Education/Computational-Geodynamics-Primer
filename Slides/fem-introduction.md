@@ -15,7 +15,7 @@ Louis Moresi
 press <b>S</b> for speaker notes, <b>O</b> for an overview, <b>↓</b> for optional detail</p>
 
 Note:
-This talk is for people who run models with a package and want to know what
+This talk is for people who run models with a FEM code and want to know what
 the package does with the equations they give it. The notes under each slide
 (press S) are the commentary, so the deck can be read on its own or given by
 someone else. The main line is about fourteen slides; slides with more detail
@@ -27,20 +27,20 @@ sit below some of them (press the down arrow) and can be skipped.
 
 Equations for how things change: in time, in space, or both.
 
-Radioactive decay: one number, changing in time
+**Radioactive decay:** one number, changing in time
 
 $$
 \frac{dN}{dt} = -\lambda N
 $$
 
-Heat conduction: a temperature field, changing in space and time
+**Heat conduction:** a temperature field, changing in space and time
 
 $$
 \frac{\partial T}{\partial t} = \kappa \frac{\partial^2 T}{\partial x^2}
 $$
 
-A package takes equations like these, with a geometry, material properties and
-boundary conditions, and returns numbers.
+A modelling code takes equations like these, with a geometry, material properties and
+boundary conditions, and returns numbers representing the physical evolution of the model in time and space.
 
 Note:
 The first is an ordinary differential equation (one variable, time); the
@@ -56,17 +56,19 @@ deformation, groundwater) is built from the same pieces.
 <div class="cols">
 <div>
 
-Heat flows from hot to cold, down the temperature gradient:
+Heat energy flows from hot to cold, down the temperature gradient:
 
 $$
 q = -k \frac{\partial T}{\partial x}
 $$
 
-Where the flow converges, it heats; where it diverges, it cools. So the flow
-**erases the gradient** that drives it.
+Where the flow converges, it heats; where it diverges, it cools. So the flow tends to
+**erase the gradient** that drives it.
 
 Most of the PDEs we solve are this balance: a flux, set by a gradient through
 a material property, and conservation.
+
+
 
 </div>
 <div style="flex: 0 0 470px">
@@ -75,6 +77,9 @@ a material property, and conservation.
 
 </div>
 </div>
+
+<p class="moral"><b>Constitutive laws:</b> the relationship between the flux of a quantity and a gradient is the constitutive law. The simplest are linear, but very often they are not.</p>
+
 
 Note:
 Fourier's law plus conservation of energy gives the heat equation on the
@@ -224,7 +229,9 @@ package enforces, and an example of a numerical overshoot.
 
 ## Finite differences in space
 
-Steady heat in a bar, heated uniformly, insulated at $x = 0$, held at zero at $x = 1$:
+**Steady heat in a bar:** heated uniformly, insulated at $x = 0$, held at zero at $x = 1$.
+
+<img class="fig" src="figures/fd-bar-stencil.svg" style="width: 640px" alt="A bar heated from above, insulated at x equals 0 and held at u equals 0 at x equals 1. Nodes u0 to u3 are unknowns and u4 is fixed; a mirror node u minus 1 equals u1 sits outside the insulated end. Three neighbouring nodes are shaded as the stencil, with the difference formula below them.">
 
 $$
 \frac{d^2 u}{dx^2} + f = 0
@@ -232,7 +239,9 @@ $$
 \frac{u_{i+1} - 2u_i + u_{i-1}}{h^2} + f = 0
 $$
 
-One equation per node, so for four unknowns ($h = \tfrac14$, $f = 1$):
+<div class="smaller">
+
+One equation per node, so for the four unknowns ($h = \tfrac14$, $f = 1$):
 
 $$
 4 \begin{bmatrix}
@@ -246,6 +255,8 @@ $$
 \begin{bmatrix} 1/4 \\ 1/4 \\ 1/4 \\ 1/4 \end{bmatrix}
 $$
 
+</div>
+
 Note:
 The second derivative is replaced by the centred difference of three
 neighbouring values, and the equation is written at each node. I have
@@ -258,28 +269,25 @@ involves only a node and its neighbours, so the matrix is mostly zeros.
 
 ## The weak form
 
-<div class="cols">
-<div>
+Finite elements ask that the equation hold **on average**, weighted by any
+smooth function $w$ that is zero where $u$ is fixed. Multiply the heat equation
+by $w$ and integrate over the bar:
 
-Finite elements ask a different question. Instead of the equation at each
-point, ask that it hold **on average**, weighted by any smooth function $w$:
+$$
+\int_0^1 w \left( \frac{d^2 u}{dx^2} + f \right) dx = 0
+$$
+
+Integrate by parts; the end terms vanish ($w = 0$ at $x = 1$, $du/dx = 0$ at $x = 0$):
 
 $$
 \int_0^1 \frac{dw}{dx}\,\frac{du}{dx}\, dx = \int_0^1 w\, f \, dx
 $$
 
-- only first derivatives: $u$ can be built from straight pieces
-- the insulated end is built in; nothing extra to impose
+This **weak form** is equivalent to the heat equation, but it has only first
+derivatives, so $u$ can be built from straight pieces, and the insulated end
+is built in.
 
-</div>
-<div style="flex: 0 0 400px">
-
-<img class="fig" src="figures/fem-shortest-path.svg" style="width: 400px" alt="Two points joined by a straight line and three dashed curved paths between the same points.">
-
-</div>
-</div>
-
-<p class="aside">Chapter 12: the calculus of variations</p>
+<p class="aside">Chapter 12: the calculus of variations · down arrow: where the idea comes from</p>
 
 Note:
 The idea comes from the calculus of variations: which curve between two
@@ -291,12 +299,46 @@ equation by w, integrate, and integrate by parts. The boundary term is zero
 at the insulated end, which is why that condition needs no special
 treatment.
 
+<--v-->
+
+## Where the idea comes from
+
+<div class="cols">
+<div>
+
+Which curve joining two points is shortest?
+
+The straight line is the one curve whose length increases **whatever** small
+change we make to it.
+
+That is a statement about an integral over the whole curve, not about each
+point, and the conditions at its ends come with it. The weak form is the same
+kind of statement.
+
+</div>
+<div style="flex: 0 0 480px">
+
+<img class="fig" src="figures/fem-shortest-path.svg" style="width: 480px" alt="Two points joined by a straight line and three dashed curved paths between the same points.">
+
+</div>
+</div>
+
+<p class="aside">Chapter 12: the calculus of variations</p>
+
+Note:
+The calculus of variations compares whole curves by a single number, here the
+length, and asks which curve is unchanged to first order by any small
+variation. Applied to energy, the same idea gives the equations of
+mechanics. The weak form is the statement that the equation, multiplied by
+any admissible variation w and integrated, gives zero: the integral version
+of "unchanged by any small variation".
+
 <--o-->
 
 ## Finite elements
 
 Build $u$ from the pieces, $u^h = \sum_A d_A N_A(x)$, and use the same pieces as
-the weights, $w = N_A$. Each node gives one equation:
+the weights, $w = N_A$, in the weak form. Each node gives one equation:
 
 $$
 \sum_B \left( \int_0^1 \frac{dN_A}{dx}\,\frac{dN_B}{dx}\, dx \right) d_B
@@ -317,7 +359,10 @@ $$
 \begin{bmatrix} 1/8 \\ 1/4 \\ 1/4 \\ 1/4 \end{bmatrix}
 $$
 
-The same matrix as finite differences (the first row is halved).
+<p class="moral"><b>The same equations as finite differences.</b> Rows 1–3 are
+identical. The end node owns only half an element, so its row is the
+finite-difference row halved on both sides, which leaves the solution
+unchanged. This is special to 1D on a uniform grid.</p>
 
 Note:
 N_A are the triangles from the sampling slide: one at node A, zero at every
