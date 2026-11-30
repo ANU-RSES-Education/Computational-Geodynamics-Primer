@@ -181,31 +181,28 @@ halves, or quarters.
 
 <--o-->
 
-## A finite-difference example
+## A finite-difference example: radioactive decay
 
-<div class="cols">
-<div>
-
+Starting from $N = 1$, the decay equation $\; dN/dt = -\lambda N \;$ has the solution $N = e^{-\lambda t}$.
 Replace $dN/dt$ by a difference over a time step $\Delta t$:
 
 $$
 \frac{N_{n+1} - N_n}{\Delta t} = -\lambda N_n
-$$
-
-so each step multiplies by the same factor:
-
-$$
+\qquad\Longrightarrow\qquad
 N_{n+1} = (1 - \lambda \Delta t)\, N_n
 $$
 
-- small steps follow the decay
+<div class="cols">
+<div>
+
+- small steps follow $e^{-\lambda t}$
 - large steps overshoot and oscillate
 - beyond $\lambda \Delta t = 2$ the answer grows without bound
 
 </div>
-<div style="flex: 0 0 520px">
+<div style="flex: 0 0 480px">
 
-<img class="fig" src="figures/fd-decay.svg" style="width: 520px" alt="Radioactive decay: the exact exponential (dashed), small time steps that follow it, and large time steps that jump below zero and oscillate.">
+<img class="fig" src="figures/fd-decay.svg" style="width: 480px" alt="Radioactive decay: the exact exponential (dashed), small time steps that follow it, and large time steps that jump below zero and oscillate.">
 
 </div>
 </div>
