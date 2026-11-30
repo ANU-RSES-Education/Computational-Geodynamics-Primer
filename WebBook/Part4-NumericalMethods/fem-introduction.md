@@ -6,7 +6,10 @@ numbering: {enumerator: "12.%s", title: {enabled: true, enumerator: "12"}}
 (sec-fem-introduction)=
 # Introduction to the Finite Element Method
 
-
+:::{tip} Slides
+[The finite element method: a first look](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/slides/fem-introduction/)
+is a fifteen-minute talk covering this chapter and the next, with speaker notes (press S).
+:::
 
 ## Prelude to Finite Elements: The Variational Calculus
 

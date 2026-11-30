@@ -26,5 +26,11 @@ jupytext = ">=1.16"
 figures = "python -I WebBook/Images/Diagrams/src/build_figures.py"
 number-chapters = { cmd = "python -I scripts/number_chapters.py", cwd = "WebBook" }
 start = { cmd = "myst start", cwd = "WebBook", depends-on = ["number-chapters"] }
-build = { cmd = "myst build --html", cwd = "WebBook", depends-on = ["number-chapters"] }
+book = { cmd = "myst build --html", cwd = "WebBook", depends-on = ["number-chapters"] }
+# myst build clears _build/html, so the decks are built after the book
+build = { cmd = "python -I scripts/build_slides.py WebBook/_build/html/slides", depends-on = ["book"] }
+slides = "python -I scripts/build_slides.py"
 build-exam = { cmd = "python -I scripts/build_exam.py", cwd = "WebBook", depends-on = ["number-chapters"] }
+
+[pypi-dependencies]
+mkslides = ">=2.0,<3"   # reveal.js decks (Slides/), as in EMSC3002; PyPI only
