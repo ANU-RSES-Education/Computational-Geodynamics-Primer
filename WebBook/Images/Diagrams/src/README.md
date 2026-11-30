@@ -12,7 +12,7 @@ pixi run figures
 - Computed geometry (meshes, curves from data): matplotlib (to be added).
 
 Style follows the Underworld line-diagram house style
-(`underworld3/docs/developer/guides/uw-line-diagrams.md`). In brief: line
+([uw-line-diagrams.md](https://github.com/underworldcode/underworld3/blob/development/docs/developer/guides/uw-line-diagrams.md) in underworld3). In brief: line
 weight and dash carry the meaning and colour is secondary, so every figure
 must read in grayscale; draw the condition rather than describe it; no
 caption text in the figure; direct labels, not legends; design at final width

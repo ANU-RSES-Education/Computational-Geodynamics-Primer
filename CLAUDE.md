@@ -100,8 +100,9 @@ in EMSC3002. mystmd has no slide output.
 
 ## Figures
 
-Figures follow the Underworld line-diagram house style (underworld3:
-`docs/developer/guides/uw-line-diagrams.md`). Tokens are in
+Figures follow the Underworld line-diagram house style
+([uw-line-diagrams.md](https://github.com/underworldcode/underworld3/blob/development/docs/developer/guides/uw-line-diagrams.md),
+in underworld3), including its light/blueprint pair for dark mode. Tokens are in
 `WebBook/Images/Diagrams/src/primerfig.typ`; use them rather than restyling.
 
 - Line weight and dash carry the meaning, so every figure must read in
