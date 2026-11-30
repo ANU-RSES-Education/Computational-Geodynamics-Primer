@@ -207,6 +207,9 @@ $$
 </div>
 </div>
 
+<p class="moral"><b>Numerical alchemy:</b> a method may work perfectly under one set of
+conditions and blow up catastrophically under small changes to the settings.</p>
+
 <p class="aside">Chapter 10: time integration</p>
 
 Note:
@@ -639,10 +642,11 @@ course has this shape, and only B and D change.
 - Both end as $\mathbf K\,\mathbf d = \mathbf F$, and solving that is most of the work
 
 Read on in the Primer:
-[10 Time integration](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/time-integration) ·
-[12 Introduction to the finite element method](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-introduction) ·
-[13 Practical finite elements](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-practice) ·
-[14 Solvers](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/solvers)
+
+- [10 Time integration](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/time-integration)
+- [12 Introduction to the finite element method](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-introduction)
+- [13 Practical finite elements](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/fem-practice)
+- [14 Solvers](https://anu-rses-education.github.io/Computational-Geodynamics-Primer/book/solvers)
 
 Note:
 A good exercise: redo the four-node example with two nodes, by finite

@@ -54,3 +54,7 @@
 /* a key to the symbols on a slide */
 .reveal .symbols { font-size: 0.85em; }
 .reveal .symbols ul { list-style: none; margin-left: 0; }
+
+/* a closing remark under a worked example */
+.reveal .moral { border-left: 3px solid #c58812; padding-left: 0.7em; font-style: italic; }
+.reveal .moral b { font-style: normal; color: #1f3c5a; }

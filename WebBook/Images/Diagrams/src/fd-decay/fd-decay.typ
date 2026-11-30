@@ -39,11 +39,13 @@
   line(..range(0, 121).map(j => { let t = tmax * j / 120; P(t, calc.exp(-t)) }), stroke: s-hidden)
   small(P(0.9, calc.exp(-0.9) + 0.05), $e^(-lambda t)$, anchor: "south-west")
 
-  // small steps: close to the curve
+  // small steps: close to the curve. Blue against the accent of the large
+  // steps (neither colour is physical here); the weights and dot sizes differ
+  // too, so the two read apart in grayscale.
   let a = euler(0.25)
-  line(..a.map(p => P(..p)), stroke: s-construct)
-  for p in a { circle(P(..p), radius: 0.45, fill: ink, stroke: none) }
-  small(P(4.9, 0.1), $lambda Delta t = 0.25$, anchor: "south")
+  line(..a.map(p => P(..p)), stroke: (paint: material-a, thickness: w-construct))
+  for p in a { circle(P(..p), radius: 0.5, fill: material-a, stroke: none) }
+  small(P(4.9, 0.1), text(fill: material-a, $lambda Delta t = 0.25$), anchor: "south")
 
   // large steps: overshoot and oscillate
   let b = euler(1.5)
