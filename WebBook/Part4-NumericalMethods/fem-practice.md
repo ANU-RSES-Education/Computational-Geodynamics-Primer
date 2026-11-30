@@ -18,7 +18,7 @@ The differential or strong form of the equation we have encountered a number of 
 
 $$
 \begin{split}
-        \frac{d^2 u}{d x^2} - {\curly f} &= 0 \;\;\; \text{on} \;\;\; \Omega \\
+        \frac{d^2 u}{d x^2} + {\curly f} &= 0 \;\;\; \text{on} \;\;\; \Omega \\
         u(1) & = {\curly g} \\
         -\frac{d u}{d x} (0) &= {\curly h}
     \end{split}
@@ -31,7 +31,7 @@ To find the weak form of the equation we need to have a set of functions $\curly
 The statement of the weak form of the problem (as distinct from its solution which will wait till later) is then to find $u \in {\curly S}$ such that for all $w \in {\curly V}$
 
 $$
-{\int_0^1 \frac{d w }{d x} \frac{d u}{d x} dx - \int_0^1 w f dx + w(0) h = 0}
+{\int_0^1 \frac{d w }{d x} \frac{d u}{d x} dx - \int_0^1 w {\curly f} dx - w(0) {\curly h} = 0}
 $$
 
 This looks a lot like the variational solutions we found before. How do we get to it ?
@@ -40,7 +40,7 @@ time consuming). First assume we have found the solution to the strong form, $u$
 satisfy
 
 $$
-0 = \int_0^1 w( \frac{d^2 u}{d x^2} - {\curly f} )dx
+0 = \int_0^1 w( \frac{d^2 u}{d x^2} + {\curly f} )dx
 $$
 
 by the definition of the problem, as long as $w$ is well behaved, which 
@@ -49,7 +49,7 @@ a lot like the Galerkin approach although we are not yet seeking an approximate
 solution. Now integrate by parts to give 
 
 $$
-0 = \int_0^1 \frac{d w }{d x} \frac{d u}{d x} dx - \int_0^1 w f dx - \left[ w \frac{d u}{d x} \right]_0^1
+0 = \int_0^1 \frac{d w }{d x} \frac{d u}{d x} dx - \int_0^1 w {\curly f} dx - \left[ w \frac{d u}{d x} \right]_0^1
 $$
 
 the boundary conditions on $du / dx$ are substituted to give the weak form as above.
@@ -58,7 +58,7 @@ We write the equation in terms of the symmetric operators:
 $$
 \begin{split}
     a(w,u) & \equiv     \int_0^1 \frac{d w }{d x} \frac{d u}{d x} dx \\
-    (w,{\curly f})  & \equiv  \int_0^1 w f dx
+    (w,{\curly f})  & \equiv  \int_0^1 w {\curly f} dx
     \end{split}
 $$
 
@@ -85,7 +85,7 @@ where $\mathbf{K}$ is the symmetric conductivity tensor. (This is the generalize
 
 $$
 \begin{split}
-        \nabla q - {\curly f} &= 0  \;\;\; \text{on} \;\;\; \Omega \\
+        \nabla \cdot \mathbf{q} - {\curly f} &= 0  \;\;\; \text{on} \;\;\; \Omega \\
         u & = {\curly g} \;\;\; \text{on} \;\;\;  \Gamma_{\curly g} \\
         -q_i n_i &= {\curly h} \;\;\; \text{on} \;\;\; \Gamma_{\curly h}
     \end{split}
@@ -96,14 +96,14 @@ where $\Gamma_ {\curly g}$ and $\Gamma_{\curly h}$ are the regions of the bounda
 The corresponding weak form (found in the usual way) is 
 
 $$
--\int_\Omega  \frac{\partial w}{\partial x_j} q_i d\Omega = \int_\Omega w {\curly f} d\Omega + \int_{\Gamma_{\curly h}} w{\curly h} d\Gamma
+-\int_\Omega  \frac{\partial w}{\partial x_i} q_i d\Omega = \int_\Omega w {\curly f} d\Omega + \int_{\Gamma_{\curly h}} w{\curly h} d\Gamma
 $$
 
 The symmetry of the operator is not obvious here until we substitute the constitutive law to obtain
 
 $$
-\int_\Omega  \frac{\partial w}{\partial x_j} q_i d\Omega =
-     \int_\Omega  \frac{\partial w}{\partial x_j} K_{ij} \frac{\partial u}{\partial x_j} d\Omega = 
+-\int_\Omega  \frac{\partial w}{\partial x_i} q_i d\Omega =
+     \int_\Omega  \frac{\partial w}{\partial x_i} K_{ij} \frac{\partial u}{\partial x_j} d\Omega = 
      \int_\Omega  (\nabla w)^T \mathbf{K} (\nabla u) d\Omega
 $$
 
@@ -185,7 +185,7 @@ $$
 where
 
 $$
-G_A = \sum_{B=1}^n a(N_A,N_B)d_B - (N_A,{\curly f}) - N_A(0){\curly h} + a(N_A,A_{n+1}){\curly g}
+G_A = \sum_{B=1}^n a(N_A,N_B)d_B - (N_A,{\curly f}) - N_A(0){\curly h} + a(N_A,N_{n+1}){\curly g}
 $$
 
 As we have done many times before, we appeal to the argument that the particular choice of variation must be totally arbitrary: this equation must hold no matter what $w^h \in {\curly S}^h$ we choose, and hence no matter what the combination of $c_A$ may be. This then means that $G_A$ must be identically zero independent of $c_A$, i.e.
@@ -193,8 +193,8 @@ As we have done many times before, we appeal to the argument that the particular
 ```{math}
 :label: eq-gal2
 \sum_{B=1}^n a(N_A,N_B)d_B =  (N_A,{\curly f} ) 
-     - N_A(0){\curly h} +
-      a(N_A,A_{n+1}) {\curly g}
+     + N_A(0){\curly h} -
+      a(N_A,N_{n+1}) {\curly g}
 ```
 
 As in the standard variational method, we have eliminated all references to the actual variation and left unknowns which only related to the physical variables (i.e. the coefficients of the expansion for $u$).
@@ -204,7 +204,7 @@ If we simply write
 :label: eq-FEstdform
 \begin{split}
         K_{AB} &= a(N_A,N_B)\\
-        F_A &= (N_A,{\curly f}) + N_A(0)h - a(N_A,N_n+1){\curly g}
+        F_A &= (N_A,{\curly f}) + N_A(0){\curly h} - a(N_A,N_{n+1}){\curly g}
     \end{split}
 ```
 
@@ -319,7 +319,7 @@ The interpretation of the local problem is similar to that of the individual spr
 
 ## Numerical Integration
 
-The real power of finite elements comes from its ability to handle remarkably distorted geometries with ease. (Obviously this only applies in two or more dimensions). This is possible because simple mappings can be derived to convert a distorted element into a regular one (square, cubic, regular-tetrahedral). This takes the form of a change of variables which can be done {\em fully automatically} if we make minor restrictions on the choice of distortions we allow the elements to have. This restriction takes the form of ensuring that the mappings which transform the element shape can be described by the shape functions of the element. This means that only linear mappings can be applied to linear elements. If we wish to map a curved boundary exactly, then elements which have the appropriate order shape functions have to be used even if they are not needed for the representation of the differential operator. (e.g. quadratic elements for a circular boundary). This concept produces "isoparametric" elements.
+The real power of finite elements comes from its ability to handle remarkably distorted geometries with ease. (Obviously this only applies in two or more dimensions). This is possible because simple mappings can be derived to convert a distorted element into a regular one (square, cubic, regular-tetrahedral). This takes the form of a change of variables which can be done *fully automatically* if we make minor restrictions on the choice of distortions we allow the elements to have. This restriction takes the form of ensuring that the mappings which transform the element shape can be described by the shape functions of the element. This means that only linear mappings can be applied to linear elements. If we wish to map a curved boundary exactly, then elements which have the appropriate order shape functions have to be used even if they are not needed for the representation of the differential operator. (e.g. quadratic elements for a circular boundary). This concept produces "isoparametric" elements.
 
 The mapping shown in [](#fig-domain-decomp) is achieved by a change of variables 
 
@@ -344,7 +344,7 @@ $$
         \sum_{a=1}^{n_en} \frac{\partial N_a}{\partial \xi_1} {x_1}_a
 $$
     
-Now we have the integral of a number of things defined over a regular, square domain (or cube etc).  A number of ways to estimate these integrals is available. For example, in 1D the familiar trapezium rule can integrate linearly interpolated functions exactly. Given that our approximate method has already reduced the degree of polynomial within the element to something manageable, it is possible to find integration schemes which produce the {\em exact} integral for our approximation --- in other words introducing no further error.
+Now we have the integral of a number of things defined over a regular, square domain (or cube etc).  A number of ways to estimate these integrals is available. For example, in 1D the familiar trapezium rule can integrate linearly interpolated functions exactly. Given that our approximate method has already reduced the degree of polynomial within the element to something manageable, it is possible to find integration schemes which produce the *exact* integral for our approximation --- in other words introducing no further error.
 
 One possibility which is commonly used is Gaussian quadrature. This is a textbook method which can be made exact for any order of interpolation function desired. For linear interpolation in 2D, the following rule applies (assuming that we have transformed to a square element)
 
@@ -357,10 +357,10 @@ In which $n_{\rm int}$ is the number of points in the quadrature rule with co-or
 
 |   $l$ | $\tilde{\xi_l}$ | $\tilde{\eta_l}$ | $W_l$  |
 | -- | -- | -- | -- |
-|   1 | $-1/\sqrt{3}$ & $-1/\sqrt{3}$ | 1 |
-|   2 | $1/\sqrt{3}$  & $-1/\sqrt{3}$ | 1 |
-|   3 | $-1/\sqrt{3}$ & $1/\sqrt{3}$  | 1 |
-|   4 | $1/\sqrt{3}$  & $1/\sqrt{3}$  | 1 |
+|   1 | $-1/\sqrt{3}$ | $-1/\sqrt{3}$ | 1 |
+|   2 | $1/\sqrt{3}$ | $-1/\sqrt{3}$ | 1 |
+|   3 | $-1/\sqrt{3}$ | $1/\sqrt{3}$  | 1 |
+|   4 | $1/\sqrt{3}$ | $1/\sqrt{3}$  | 1 |
 
 The four-point rule in two dimensions is constructed by applying a two point, one dimensional rule to each of
 the coordinates in turn. The integrals along the edges of the elements which are required to construct the boundary

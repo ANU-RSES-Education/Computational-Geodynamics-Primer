@@ -105,13 +105,13 @@ We integrate by parts to give
 $$
 \left. \frac{\partial S(\alpha)}{\partial \alpha} \right|_{\alpha = 0} =
         \left[   \frac{y'(x)\eta(x)}{\sqrt{1 + (y')^2}} \right]_{x_1}^{x_2} - 
-        \int_{x_1}^{x_2} \eta{x} \frac{d}{dx} \frac{y'(x)}{\sqrt{1 + (y')^2}} dx = 0
+        \int_{x_1}^{x_2} \eta(x) \frac{d}{dx} \frac{y'(x)}{\sqrt{1 + (y')^2}} dx = 0
 $$
 
 The first term on the RHS vanishes because $\eta$ vanishes at the boundaries. The second term is valid for arbitrary $\eta(x)$ which implies
 
 $$
-\frac{d}{dx} \frac{y'(x)}{\sqrt{1 + (y')^2}} dx = 0
+\frac{d}{dx} \frac{y'(x)}{\sqrt{1 + (y')^2}} = 0
 $$
 
 which in turn implies $y'=$constant, i.e. the equation of a straight line. 
@@ -415,7 +415,7 @@ The equilibrium relations for the system as a whole are
 If we now write all five equilibrium relations in terms of all available degrees of freedom we obtain a form like this
 
 $$
-k_2 \left[  \begin{array}{ccc}  k_2 & -k_2 & 0  \\ -k_2 & k_2 & 0 \\ 0 & 0 & 0 \end{array} \right]
+\left[  \begin{array}{ccc}  k_2 & -k_2 & 0  \\ -k_2 & k_2 & 0 \\ 0 & 0 & 0 \end{array} \right]
         \left[      \begin{array}{c} U_1 \\ U_2 \\ U_3 \end{array} \right] = 
         \left[      \begin{array}{c} {F_1}^{(2)} \\ {F_2}^{(2)} \\ 0\end{array} \right]
 $$
@@ -440,7 +440,7 @@ $$
 \mathbf{K} = \left[
     \begin{array}{ccc}
         (k_1 + k_2 +k_3 + k_4) & -(k_2+k_3) & -k_4 \\
-        -(k_2+k_3) & (k_2 + k_3+k_4) & -k_5 \\
+        -(k_2+k_3) & (k_2 + k_3+k_5) & -k_5 \\
         -k_4 & -k_5 & (k_4 + k_5)
     \end{array}
     \right]
@@ -457,5 +457,5 @@ A very simple problem like this has captured much of what we need to do in arbit
 
 Note that the formulation of the local equilibrium conditions are done in a symmetric manner (if we change this degree of freedom how does the balance change, and then what if we change this degree of freedom ?) rather than trying to simplify the system.
 
-The degrees of freedom are related by elastic spring constants here. In our more abstract formulations we will replace spring constants by coefficients obtained from the variational method but the form is {\em exactly the same}.
+The degrees of freedom are related by elastic spring constants here. In our more abstract formulations we will replace spring constants by coefficients obtained from the variational method but the form is *exactly the same*.
 
