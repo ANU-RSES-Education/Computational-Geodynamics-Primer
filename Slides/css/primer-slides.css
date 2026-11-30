@@ -50,3 +50,7 @@
 /* the template slide: five equations beside a figure */
 .reveal .template { font-size: 0.82em; }
 .reveal .smaller { font-size: 0.85em; }
+
+/* a key to the symbols on a slide */
+.reveal .symbols { font-size: 0.85em; }
+.reveal .symbols ul { list-style: none; margin-left: 0; }

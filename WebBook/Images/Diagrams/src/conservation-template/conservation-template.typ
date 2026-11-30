@@ -1,7 +1,7 @@
 // A fixed volume with flow through it (slides: fem-introduction, the
 // conservation template). The volume Omega of volume-element, with surface
 // Gamma and an outward surface element d Gamma, and streamlines of the
-// velocity u passing through it: the quantity is carried across Gamma by the
+// velocity v passing through it: the quantity is carried across Gamma by the
 // flow as well as by the flux F.
 // Single column (90 mm).
 //
@@ -16,13 +16,13 @@
   let ring = ((0, 12), (7, 25), (20, 30), (34, 27), (47, 33), (59, 27), (57, 12), (44, 4), (26, 0), (10, 2))
   catmull(..ring, close: true, fill: fluid-tint, stroke: none)
 
-  // streamlines of u, through the volume, under its boundary
+  // streamlines of v, through the volume, under its boundary
   let sl = (paint: velocity, thickness: w-construct)
   for (k, y) in (5, 14, 23).enumerate() {
     bezier((-12, y - 3), (74, y + 5), (18, y - 9), (42, y + 10),
            stroke: sl, mark: (end: "stealth", fill: velocity, scale: 0.5))
   }
-  content((75, 19), anchor: "west", text(fill: velocity, $bold(u)$))
+  content((75, 19), anchor: "west", text(fill: velocity, $bold(v)$))
 
   catmull(..ring, close: true, stroke: s-boundary)
 

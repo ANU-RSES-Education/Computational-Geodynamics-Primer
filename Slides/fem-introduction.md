@@ -500,43 +500,50 @@ Underworld describes every one of its solvers this way.
 ## Where the template comes from
 
 $$
-\frac{d}{dt} \int_\Omega \rho \phi \, d\Omega
-= - \int_\Gamma \mathbf F \cdot \mathbf{d\Gamma}
-+ \int_\Omega \rho H \, d\Omega
-- \int_\Gamma \rho \phi \, \mathbf u \cdot \mathbf{d\Gamma}
+\textcolor{#1b6f6a}{\underbrace{\frac{d}{dt} \int_\Omega \rho \phi \, d\Omega}_{\text{rate of change}}}
+= - \textcolor{#3a6ea5}{\underbrace{\int_\Gamma \mathbf q \cdot \mathbf{d\Gamma}}_{\text{diffusion out}}}
++ \textcolor{#b23a6e}{\underbrace{\int_\Omega \rho H \, d\Omega}_{\text{sources}}}
+- \textcolor{#1b6f6a}{\underbrace{\int_\Gamma \rho \phi \, \mathbf v \cdot \mathbf{d\Gamma}}_{\text{carried out by the flow}}}
 $$
 
 <div class="cols">
-<div>
+<div class="symbols">
 
-The rate of change of a quantity $\phi$ in an arbitrary volume $\Omega$ is the
-balance between the diffusive flux $\mathbf F$ across its boundary $\Gamma$,
-transport across $\Gamma$ by the flow $\mathbf u$, and sources $H$ within
-the volume.
-
-</div>
-<div style="flex: 0 0 380px">
-
-<img class="fig" src="figures/conservation-template.svg" style="width: 380px" alt="A closed volume Omega with surface Gamma and an outward surface element d Gamma; streamlines of the velocity u pass through it.">
+- $\phi$: the quantity, per unit mass; $\rho$: density
+- $\mathbf v$: velocity of the material
+- $\mathbf q$: diffusive flux, e.g. heat flow $-k \nabla T$
+- $H$: sources, per unit mass
+- $\Omega$: any volume; $\Gamma$: its surface; $\mathbf{d\Gamma}$: outward element
 
 </div>
+<div style="flex: 0 0 360px">
+
+<img class="fig" src="figures/conservation-template.svg" style="width: 360px" alt="A closed volume Omega with surface Gamma and an outward surface element d Gamma; streamlines of the velocity v pass through it.">
+
+</div>
 </div>
 
-With the divergence theorem, everything is an integral over $\Omega$:
+The divergence theorem turns the surface integrals into volume integrals; the
+volume is arbitrary, so the integrand vanishes everywhere:
 
 $$
-\int_\Omega \left[ \frac{d \rho \phi}{dt} + \nabla \cdot \rho \phi \mathbf u + \nabla \cdot \mathbf F - \rho H \right] d\Omega = 0
+\textcolor{#1b6f6a}{\underbrace{\frac{d \rho \phi}{dt} + \nabla \cdot \rho \phi \mathbf v}_{\dot{\mathbf u}}}
+- \nabla \cdot \textcolor{#3a6ea5}{\underbrace{\left( -\mathbf q \right)}_{\mathbf F}}
+- \textcolor{#b23a6e}{\underbrace{\rho H}_{\mathbf h}} = 0
 $$
 
 Note:
-This is the general conservation law of chapter 1. The surface integrals
-become volume integrals by the divergence theorem, and because the volume is
-arbitrary the bracket itself must vanish everywhere: that is the template.
-The rate of change and the advection term together are u̇, the source is h.
-Here F is the outward flux, as in chapter 1, so it enters with a plus sign; on
-the template slide F points down the gradient and enters with a minus. The
-weak form keeps the integral over Ω and moves one derivative onto the weight
-function instead of letting the volume shrink to a point.
+This is the general conservation law of chapter 1, term by term: the change
+of the amount of φ inside Ω is what diffuses out through Γ, what the flow
+carries out through Γ, and what the sources make inside. The divergence
+theorem turns both surface integrals into integrals over Ω; because Ω is
+arbitrary, the integrand itself must be zero everywhere, and that is the
+template. The rate of change and the advection together make u̇, the source
+is h, and the template flux F is minus the outward diffusive flux q: for heat
+q = −k∇T, so F = k∇T, which is the form on the template slide. (Chapter 1
+writes the outward flux as F; here it is q to keep the two apart.) The weak
+form keeps the integral over Ω and moves one derivative onto the weight
+function, instead of letting the volume shrink to a point.
 
 <--v-->
 
