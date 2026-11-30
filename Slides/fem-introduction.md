@@ -200,9 +200,9 @@ $$
 - beyond $\lambda \Delta t = 2$ the answer grows without bound
 
 </div>
-<div style="flex: 0 0 480px">
+<div style="flex: 0 0 420px">
 
-<img class="fig" src="figures/fd-decay.svg" style="width: 480px" alt="Radioactive decay: the exact exponential (dashed), small time steps that follow it, and large time steps that jump below zero and oscillate.">
+<img class="fig" src="figures/fd-decay.svg" style="width: 420px" alt="Radioactive decay: the exact exponential (dashed), small time steps that follow it, and large time steps that jump below zero and oscillate.">
 
 </div>
 </div>
@@ -494,6 +494,49 @@ constitutive law: conductivity, permeability, viscosity, measured for the
 material. A sign to watch: here F points down the gradient (the heat flow is
 −F), while chapter 1 writes the outward flux, with the opposite sign.
 Underworld describes every one of its solvers this way.
+
+<--v-->
+
+## Where the template comes from
+
+$$
+\frac{d}{dt} \int_\Omega \rho \phi \, d\Omega
+= - \int_\Gamma \mathbf F \cdot \mathbf{d\Gamma}
++ \int_\Omega \rho H \, d\Omega
+- \int_\Gamma \rho \phi \, \mathbf u \cdot \mathbf{d\Gamma}
+$$
+
+<div class="cols">
+<div>
+
+The rate of change of a quantity $\phi$ in an arbitrary volume $\Omega$ is the
+balance between the diffusive flux $\mathbf F$ across its boundary $\Gamma$,
+transport across $\Gamma$ by the flow $\mathbf u$, and sources $H$ within
+the volume.
+
+</div>
+<div style="flex: 0 0 380px">
+
+<img class="fig" src="figures/conservation-template.svg" style="width: 380px" alt="A closed volume Omega with surface Gamma and an outward surface element d Gamma; streamlines of the velocity u pass through it.">
+
+</div>
+</div>
+
+With the divergence theorem, everything is an integral over $\Omega$:
+
+$$
+\int_\Omega \left[ \frac{d \rho \phi}{dt} + \nabla \cdot \rho \phi \mathbf u + \nabla \cdot \mathbf F - \rho H \right] d\Omega = 0
+$$
+
+Note:
+This is the general conservation law of chapter 1. The surface integrals
+become volume integrals by the divergence theorem, and because the volume is
+arbitrary the bracket itself must vanish everywhere: that is the template.
+The rate of change and the advection term together are u̇, the source is h.
+Here F is the outward flux, as in chapter 1, so it enters with a plus sign; on
+the template slide F points down the gradient and enters with a minus. The
+weak form keeps the integral over Ω and moves one derivative onto the weight
+function instead of letting the volume shrink to a point.
 
 <--v-->
 

@@ -19,7 +19,7 @@ revealjs:
   transition: fade
   slideNumber: "c/t"
   hash: true
-  center: false
+  center: true                    # slides centred vertically
   katex:
     version: "0.16.22"            # loaded from jsdelivr when the deck opens
 
