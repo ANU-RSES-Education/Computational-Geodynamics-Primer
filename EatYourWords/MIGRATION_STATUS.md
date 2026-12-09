@@ -91,7 +91,7 @@ redrafted and figures redrawn in the house style.
 - Ch 3 (steady inviscid flows) → `Part2-FluidDynamics/inviscid-flows.md`
 - Ch 4 (vortex motion) `[MERGED]` → vorticity, circulation, Helmholtz equation, Kelvin's theorem, generation at boundaries and line vortices in `inviscid-flows.md` (retitled *Inviscid Flows and Vorticity*), with the chapter's exercises
 - Ch 5 (one-dimensional viscous flows) → `Part5-Computational/Benchmarks/analytical-solutions.md`
-- Ch 6 (boundary layers), Ch 7 (flow past a cylinder): not yet merged
+- Ch 6 (boundary layers) `[MERGED]`, Ch 7 (flow past a cylinder) `[MERGED]` → `inviscid-flows.md`: *Flow past a cylinder* (potential flow, d'Alembert, circulation and Kutta–Joukowski lift, starting vortex) and *Boundary layers* (Prandtl scaling, boundary-layer equations, Blasius, separation, cylinder wake regimes), with exercises 17–22. The ICFM photographs and figures reproduced from Curle & Davies, Lighthill and Acheson are not used; the cylinder-wake sequence is a table
 
 ### Chapter 1: Fluid Flow and Conservation of Mass
 - **Section 1.1**: Description of fluid flow

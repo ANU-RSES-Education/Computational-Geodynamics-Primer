@@ -27,7 +27,7 @@ This chapter is new draft material. While inviscid flow theory is foundational t
 
 ## Introduction
 
-Inviscid flow theory provides fundamental insights into fluid motion by examining the limiting case where viscosity is negligible. While no real fluid is truly inviscid, many geophysical flows operate at very low Reynolds numbers where viscous effects are confined to thin boundary layers, and the bulk flow can be approximated as inviscid.
+Inviscid flow theory provides fundamental insights into fluid motion by examining the limiting case where viscosity is negligible. While no real fluid is truly inviscid, many geophysical flows operate at very high Reynolds numbers where viscous effects are confined to thin boundary layers, and the bulk flow can be approximated as inviscid.
 
 **Why study inviscid flows in geodynamics?**
 
@@ -411,7 +411,8 @@ In a real fluid, viscosity spreads the sheet into a boundary layer of finite thi
 diffuses and is carried out into the flow. Following the circulation around a small circuit straddling a wall shows
 that vorticity is generated there only by a pressure gradient along the wall and by the acceleration of the wall;
 viscosity then redistributes it. The failures of inviscid theory near walls, such as the separation of the flow from
-a body and the wake behind it, come from vorticity that inviscid theory cannot release from the wall.
+a body and the wake behind it, come from vorticity that inviscid theory cannot release from the wall
+([](#sec-boundary-layers)).
 
 ### Line vortices
 
@@ -559,6 +560,279 @@ This powerful formulation allows us to use complex analysis to solve flow proble
 - **Doublet**: $F = \frac{\mu}{z}$
 
 Superposition of these elementary solutions can model complex flows around obstacles.
+
+(sec-cylinder-flow)=
+## Flow past a cylinder
+
+What is the flow of a uniform stream $U$ past a circular cylinder of radius $a$, and what force does the stream exert
+on the cylinder? Every element of fluid arrives from far upstream, where the stream is uniform and has no vorticity. In
+two dimensions the vorticity of each element is conserved ([](#eq-helmholtz-vorticity) has no stretching or turning
+term when $\boldsymbol{\omega}$ is normal to the plane of the flow), so the flow is irrotational everywhere and the
+stream function satisfies Laplace's equation outside the cylinder. In polar coordinates $(r, \theta)$ centred on the
+cylinder, with $v_r = r^{-1} \partial \psi / \partial \theta$ and $v_\theta = -\partial \psi / \partial r$ (Exercise 18),
+
+$$
+\frac{1}{r} \frac{\partial}{\partial r} \left( r \frac{\partial \psi}{\partial r} \right) + \frac{1}{r^2} \frac{\partial^2 \psi}{\partial \theta^2} = 0, \qquad r > a
+$$
+
+No fluid crosses the surface, so $v_r = 0$ at $r = a$ for every $\theta$, which makes the surface a streamline: $\psi$ is
+constant on $r = a$. Far away the stream is uniform, so $\psi \to U y = U r \sin\theta$ as $r \to \infty$. The far-field
+condition suggests $\psi = f(r) \sin\theta$, and substituting gives
+
+$$
+r^2 f'' + r f' - f = 0
+$$
+
+whose solutions are $f = r$ and $f = 1/r$. The combination that is uniform far away and zero on the cylinder is
+
+```{math}
+:label: eq-cylinder-psi
+\psi = U \left( r - \frac{a^2}{r} \right) \sin\theta
+```
+
+with velocity
+
+$$
+v_r = U \left( 1 - \frac{a^2}{r^2} \right) \cos\theta, \qquad v_\theta = -U \left( 1 + \frac{a^2}{r^2} \right) \sin\theta
+$$
+
+On the surface, $v_\theta = -2U \sin\theta$: the fluid comes to rest at the front and back ($\theta = \pi$ and $0$) and
+moves at twice the stream speed over the top and bottom. These are the streamlines of [](#fig-stagnation).
+
+We found the velocity without the pressure, and without the non-linear momentum equation. The vorticity equation does
+not contain the pressure (the curl of a gradient is zero), and it told us the flow was irrotational; continuity, built
+into $\psi$, did the rest. The pressure follows afterwards from Bernoulli's equation, which holds everywhere in an
+irrotational flow ([](#eq-steady-irrotational-bernoulli)). On the surface,
+
+$$
+p = p_0 + \frac{1}{2} \rho U^2 \left( 1 - 4 \sin^2\theta \right)
+$$
+
+where $p_0$ is the pressure far upstream. This distribution is the same on the front of the cylinder as on the back,
+so the pressure pushes the cylinder upstream exactly as hard as it pushes it downstream, and there is no force on it.
+The same is true of steady irrotational flow past a body of any shape. This is **d'Alembert's paradox**, and anyone
+who has cycled into a headwind knows it is wrong. The reason is in the thin layer next to the surface where the
+inviscid solution, which slips past the wall at speed $2U \sin\theta$, cannot be correct
+([](#sec-boundary-layers)).
+
+### Circulation and lift
+
+The stream function [](#eq-cylinder-psi) is not the only irrotational flow that satisfies both boundary conditions.
+The line vortex [](#eq-line-vortex) is irrotational, its streamlines are circles, and it can be added to any solution
+without disturbing either condition. With a vortex of clockwise circulation $\kappa$ at the centre,
+
+```{math}
+:label: eq-cylinder-circulation
+\psi = U \left( r - \frac{a^2}{r} \right) \sin\theta + \frac{\kappa}{2 \pi} \ln \frac{r}{a}
+```
+
+Irrotationality alone cannot fix $\kappa$: a circuit around the cylinder cannot be shrunk to a point without leaving
+the fluid, so its circulation need not be zero. On the surface,
+
+$$
+v_\theta = -2U \sin\theta - \frac{\kappa}{2 \pi a}
+$$
+
+The swirl adds to the stream over the top of the cylinder and opposes it underneath. The stagnation points are where
+$\sin\theta = -B$, with $B = \kappa / 4 \pi U a$; they move down the cylinder as $B$ increases, merge at the bottom when
+$B = 1$, and for $B > 1$ a single stagnation point lies in the fluid below the cylinder ([](#fig-cylinder-circulation)).
+
+::::{figure}
+:label: fig-cylinder-circulation
+```{image} ../Images/Diagrams/cylinder-circulation.svg
+:alt: Three panels of streamlines past a circular cylinder, for B equal to one half, one and three halves, with a clockwise arrow kappa inside each cylinder. For B one half, two stagnation points sit on the lower half of the cylinder. For B equal to one they merge at the bottom. For B three halves, closed streamlines circle the cylinder and a single stagnation point, where two heavier streamlines cross, lies below it.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/cylinder-circulation-dark.svg
+:alt: Three panels of streamlines past a circular cylinder, for B equal to one half, one and three halves, with a clockwise arrow kappa inside each cylinder. For B one half, two stagnation points sit on the lower half of the cylinder. For B equal to one they merge at the bottom. For B three halves, closed streamlines circle the cylinder and a single stagnation point, where two heavier streamlines cross, lies below it.
+:class: hidden dark:block
+```
+Uniform flow from the left past a cylinder with clockwise circulation $\kappa$, for three values of
+$B = \kappa / 4 \pi U a$. The streamlines are equally spaced in $\psi$, so they are closer together where the flow is
+faster. Dots mark the stagnation points; the heavier lines are the dividing streamlines through them.
+::::
+
+Bernoulli's equation now gives a surface pressure
+
+$$
+p = \text{constant} - \rho \left( 2 U^2 \sin^2\theta + \frac{U \kappa}{\pi a} \sin\theta \right)
+$$
+
+which is lower on top, where the fluid is faster, than underneath. The force per unit length on the cylinder is
+$-\oint p \, \mathbf{n} \, a \, d\theta$, with $\mathbf{n} = (\cos\theta, \sin\theta)$. The drag, along the stream, is
+still zero, but there is a force across the stream (Exercise 20),
+
+```{math}
+:label: eq-kutta-joukowski
+L = \rho U \kappa
+```
+
+per unit length. This is the **Kutta–Joukowski theorem**, and like d'Alembert's result it holds for a body of any
+shape: the lift depends on the shape only through the circulation. Circulation is how a wing lifts an aircraft, and
+how a spinning ball swerves.
+
+Where does the circulation around a wing come from? An aircraft at rest has none. As it accelerates, the boundary
+layer at the sharp trailing edge of the wing is shed and rolls up into a **starting vortex** that is left behind on the
+runway. By Kelvin's theorem, the circulation around a circuit large enough to enclose both the wing and the starting
+vortex remains zero, so the wing carries a circulation equal and opposite to that of the starting vortex. A spoon
+drawn through a cup of coffee leaves a similar pair of vortices, one from each edge.
+
+(sec-boundary-layers)=
+## Boundary layers
+
+How can a very small viscosity matter? The Reynolds number $Re = U L / \nu$ compares the advective acceleration in the
+Navier-Stokes equation with the viscous term. A cricket ball 75 mm across bowled at 28 m s$^{-1}$ in air
+($\nu = 1.5 \times 10^{-5}$ m$^2$ s$^{-1}$) has $Re \approx 1.4 \times 10^5$, and the viscous term is negligible over
+most of the flow. It cannot be negligible everywhere, because the fluid touching the ball moves with the ball and the
+inviscid solution slips past it. The adjustment from one to the other happens in a thin **boundary layer**, thin
+enough that the viscous term there is as large as the advection.
+
+Take $x$ along the wall, over a distance $L$, and $y$ across the layer, whose thickness is $\delta \ll L$. In steady
+two-dimensional flow, continuity ($\partial u / \partial x + \partial v / \partial y = 0$) makes the velocity across the
+layer $v \sim U \delta / L$, and both advective terms in the $x$ momentum equation are then of size $U^2 / L$. Of the two
+viscous terms, $\nu \partial^2 u / \partial y^2 \sim \nu U / \delta^2$ is larger than $\nu \partial^2 u / \partial x^2$
+by $(L / \delta)^2$. Balancing advection against it gives the thickness,
+
+```{math}
+:label: eq-boundary-layer-thickness
+\delta \sim \left( \frac{\nu L}{U} \right)^{1/2} = L \, Re^{-1/2}
+```
+
+In the $y$ momentum equation, every term except the pressure gradient is smaller by a factor $\delta / L$ than its
+counterpart in the $x$ equation, so $\partial p / \partial y \approx 0$: the pressure is the same through the layer as
+in the flow just outside it. If that outer flow has speed $U_e(x)$ along the wall, Bernoulli's equation gives
+$-\rho^{-1} dp/dx = U_e \, dU_e / dx$, and the **boundary-layer equations** are
+
+```{math}
+:label: eq-boundary-layer
+u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} = U_e \frac{d U_e}{d x} + \nu \frac{\partial^2 u}{\partial y^2},
+\qquad
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0
+```
+
+with $u = v = 0$ on the wall and $u \to U_e$ outside the layer. The outer, inviscid flow sets the pressure; the layer
+adjusts to it. The equations have the form of a diffusion equation in which the distance downstream plays the part of
+time, and momentum (or vorticity) diffuses away from the wall while it is carried along. A thermal boundary layer has
+the same form, with heat diffusing from a cold surface into fluid carried along it; this is the structure of the
+lithosphere and of the boundary layers of mantle convection, whose thickness grows as $(\kappa x / U)^{1/2}$
+([](#sec-rb-boundary-layers)).
+
+### The boundary layer on a flat plate
+
+For a thin flat plate edge-on to a uniform stream, $U_e = U$ and there is no pressure gradient. With a stream function
+($u = \partial \psi / \partial y$, $v = -\partial \psi / \partial x$), the boundary-layer equations have a similarity
+solution (Exercise 21)
+
+$$
+\psi = (2 \nu U x)^{1/2} f(\chi), \qquad \chi = y \left( \frac{U}{2 \nu x} \right)^{1/2}
+$$
+
+in which the velocity $u = U f'(\chi)$ depends on $y$ and $x$ only through the combination $\chi$, and $f$ satisfies
+the **Blasius equation**
+
+```{math}
+:label: eq-blasius
+f''' + f f'' = 0, \qquad f(0) = f'(0) = 0, \quad f'(\infty) = 1
+```
+
+It has no solution in closed form, but it is easily integrated numerically: guess $f''(0)$, integrate outwards, and
+adjust the guess until $f' \to 1$. The result is $f''(0) = 0.4696$, and $u$ reaches $0.99 U$ at $\chi \approx 3.5$, so
+the boundary layer grows as the square root of the distance from the leading edge,
+
+$$
+\delta_{99} \approx 4.9 \left( \frac{\nu x}{U} \right)^{1/2}
+$$
+
+([](#fig-blasius-layer)). The layer thickens because the wall has been slowing the fluid for longer, and the slowing
+has diffused further out. The stress on the plate is
+
+$$
+\tau = \rho \nu \left. \frac{\partial u}{\partial y} \right|_{y = 0} = 0.332 \, \rho U^2 \left( \frac{\nu}{U x} \right)^{1/2}
+$$
+
+and it decreases downstream as the layer thickens.
+
+::::{figure}
+:label: fig-blasius-layer
+```{image} ../Images/Diagrams/blasius-layer.svg
+:alt: A uniform stream U from the left meets the leading edge of a flat plate. At two stations along the plate, velocity arrows grow from zero at the plate to the stream speed. A dashed curve delta of x rises from the leading edge as a square root, marking the edge of the layer; the second profile is thicker than the first.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/blasius-layer-dark.svg
+:alt: A uniform stream U from the left meets the leading edge of a flat plate. At two stations along the plate, velocity arrows grow from zero at the plate to the stream speed. A dashed curve delta of x rises from the leading edge as a square root, marking the edge of the layer; the second profile is thicker than the first.
+:class: hidden dark:block
+```
+The boundary layer on a flat plate. The profiles are the Blasius solution $u = U f'(\chi)$; the dashed curve is
+$\delta_{99}(x)$, where $u = 0.99 U$. The thickness of the layer is exaggerated.
+::::
+
+The boundary layer is thin. On a wing of chord 3 m moving at 200 m s$^{-1}$, $\delta_{99}$ at the trailing edge is
+$4.9 \, (1.5 \times 10^{-5} \times 3 / 200)^{1/2} \approx 2.3$ mm. This assumes the layer stays laminar. In a
+turbulent layer, eddies carry momentum across the layer far more effectively than molecular viscosity does, as if
+$\nu$ were larger by an order of magnitude or more, and the layer is correspondingly thicker.
+
+Across the layer the velocity changes from $0$ to $U$, so the layer is where the flow's vorticity is,
+$\omega \approx -\partial u / \partial y$, with a total $\int \omega \, dy = -U$ that does not depend on the thickness.
+Seen from outside, the boundary layer is the vortex sheet of inviscid theory ([](#sec-vorticity)), spread out by
+viscosity.
+
+### Separation
+
+Over the front of a cylinder the outer flow speeds up, from rest at the stagnation point to $2U$ at the top, and the
+pressure falls along the wall. Over the rear it slows down again and the pressure rises. A rising pressure (an
+**adverse pressure gradient**) pushes back on the fluid in the boundary layer, and the fluid nearest the wall, which
+has been slowed most, has the least momentum to resist it. At the wall, where $u = v = 0$, the boundary-layer equation
+[](#eq-boundary-layer) reduces to
+
+$$
+\nu \left. \frac{\partial^2 u}{\partial y^2} \right|_{y = 0} = \frac{1}{\rho} \frac{d p}{d x}
+$$
+
+so an adverse gradient bends the profile back near the wall. If the pressure rises far enough, the shear at the wall
+falls to zero, and beyond that point the fluid next to the wall flows backwards. The boundary layer **separates**: the
+streamline that divides the forward flow from the reversed flow leaves the wall at the separation point $S$, and the
+layer, with its vorticity, is carried out into the stream ([](#fig-separation)). In terms of vorticity, the adverse
+pressure gradient generates vorticity at the wall of the opposite sign to that in the layer
+([](#sec-vorticity)), faster than diffusion can carry the layer's own vorticity down to the wall.
+
+::::{figure}
+:label: fig-separation
+```{image} ../Images/Diagrams/separation.svg
+:alt: Flow from left to right along a wall, with an arrow labelled minus dp by dx pointing upstream above the flow. Three velocity profiles: the first is an ordinary boundary-layer profile; the second, at point S on the wall, leaves the wall vertically with zero slope; the third has flow reversed close to the wall. A heavier line leaves the wall at S and rises downstream, with a leftward arrow of reversed flow beneath it.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/separation-dark.svg
+:alt: Flow from left to right along a wall, with an arrow labelled minus dp by dx pointing upstream above the flow. Three velocity profiles: the first is an ordinary boundary-layer profile; the second, at point S on the wall, leaves the wall vertically with zero slope; the third has flow reversed close to the wall. A heavier line leaves the wall at S and rises downstream, with a leftward arrow of reversed flow beneath it.
+:class: hidden dark:block
+```
+Separation of a boundary layer in a rising pressure. The pressure force, $-\partial p / \partial x$, points upstream. At
+the separation point $S$ the shear at the wall is zero; downstream of it the flow next to the wall is reversed and the
+dividing streamline (heavier line) leaves the wall. The profiles are schematic.
+::::
+
+Once the flow separates from a cylinder, the pressure behind it never recovers to the value on the front, and the
+difference is a **form drag**, in addition to the viscous stress on the surface. This resolves d'Alembert's paradox:
+the inviscid solution is a good description of the flow ahead of the cylinder and outside the boundary layer, and a
+poor one behind it. Separation is what streamlining avoids. A body that tapers gently at the rear keeps the adverse
+pressure gradient weak, and the layer stays attached.
+
+The flow past a cylinder changes with the Reynolds number $Re = U d / \nu$, based on the diameter $d$:
+
+| $Re$ | Flow past a cylinder |
+| --- | --- |
+| $< 1$ | Attached and nearly symmetric fore and aft; viscosity acts everywhere ([](./stokes-flow-applications.md)) |
+| $\sim 5$ to $40$ | Separated, with a pair of steady eddies attached behind the cylinder |
+| $\sim 40$ to a few thousand | The eddies are shed alternately from each side, forming a regular **von Kármán vortex street** |
+| $10^3$ to $10^5$ | The laminar layer separates near the widest point and the wake is turbulent |
+| $\gtrsim 3 \times 10^5$ | The layer becomes turbulent before it separates, separation moves rearward, the wake narrows and the drag falls sharply |
+
+Vortex streets can be seen in satellite images of clouds downwind of mountainous islands, at a scale of tens of
+kilometres. The fall in drag at the highest Reynolds numbers is why golf balls are dimpled: the dimples make the
+boundary layer turbulent, which delays separation.
+
+None of this applies directly to the mantle, where $Re$ is about $10^{-20}$ and viscosity acts everywhere. The
+boundary layers of mantle convection are thermal, and they obey the same scaling as [](#eq-boundary-layer-thickness)
+with the thermal diffusivity in place of $\nu$.
 
 (sec-inviscid-flows-exercises)=
 ## Exercises
@@ -711,6 +985,62 @@ $$
 \frac{1}{x^2} + \frac{1}{y^2} = \text{constant}
 $$
 
+### Exercise 17: Reynolds number of a ball {sup}`★`
+
+Estimate the Reynolds number of a ball of radius 10 cm thrown through air at 15 m s$^{-1}$. At what speed would the
+same ball have the same Reynolds number in water? Take $\nu = 1.5 \times 10^{-5}$ m$^2$ s$^{-1}$ for air and
+$10^{-6}$ m$^2$ s$^{-1}$ for water.
+
+### Exercise 18: Properties of the stream function {sup}`★`
+
+For a two-dimensional flow with stream function $\psi(x, y)$, $u = \partial \psi / \partial y$,
+$v = -\partial \psi / \partial x$, show that
+
+a) $(\uv \cdot \GRAD) \psi = 0$, so $\psi$ is constant along a streamline
+
+b) $\uv = \CURL (\psi \hat{\mathbf{k}})$
+
+c) in polar coordinates, $v_r = r^{-1} \partial \psi / \partial \theta$ and $v_\theta = -\partial \psi / \partial r$
+
+### Exercise 19: Laplace's equation in polar coordinates
+
+Show that in plane polar coordinates Laplace's equation $\partial^2 \psi / \partial x^2 + \partial^2 \psi / \partial y^2 = 0$
+becomes
+
+$$
+\frac{1}{r} \frac{\partial}{\partial r} \left( r \frac{\partial \psi}{\partial r} \right) + \frac{1}{r^2} \frac{\partial^2 \psi}{\partial \theta^2} = 0
+$$
+
+and check that [](#eq-cylinder-psi) satisfies it.
+
+### Exercise 20: Drag and lift on a cylinder {sup}`★`
+
+For the flow [](#eq-cylinder-circulation) past a cylinder with clockwise circulation $\kappa$, use Bernoulli's equation
+to find the pressure on the surface, and show that the force per unit length on the cylinder has no component along the
+stream and a component $\rho U \kappa$ across it.
+
+### Exercise 21: The Blasius similarity solution {sup}`★`
+
+Show that the boundary-layer equations [](#eq-boundary-layer) with $U_e = U$ are satisfied by
+
+$$
+\psi = (2 \nu U x)^{1/2} f(\chi), \qquad \chi = y \left( \frac{U}{2 \nu x} \right)^{1/2}
+$$
+
+provided $f$ satisfies the Blasius equation [](#eq-blasius), and that the conditions on the wall and far from it become
+$f(0) = f'(0) = 0$ and $f'(\infty) = 1$. What becomes of the condition $u = U$ at the leading edge, $x = 0$?
+
+### Exercise 22: Friction on a plate
+
+Use the stress on a flat plate in a laminar boundary layer to show that the drag on one side of a plate of length $L$,
+per unit width, is
+
+$$
+D = 0.664 \, \rho U^2 L \, Re_L^{-1/2}, \qquad Re_L = \frac{U L}{\nu}
+$$
+
+How does the drag change if the plate is made twice as long? Why is it less than twice as large?
+
 ## Summary
 
 This chapter introduced inviscid flow theory and Bernoulli's equation, fundamental tools for understanding fluid motion:
@@ -724,6 +1054,10 @@ This chapter introduced inviscid flow theory and Bernoulli's equation, fundament
 7. **Vorticity** is carried, stretched and turned by an inviscid flow but not created in it (Helmholtz); the
    **circulation** around a circuit moving with the fluid is constant (Kelvin)
 8. **Vorticity is generated at boundaries** and spread by viscosity, which is where inviscid theory fails
+9. **Flow past a cylinder**: the irrotational solution exerts no drag (d'Alembert's paradox); with circulation
+   $\kappa$ it exerts a lift $\rho U \kappa$ (Kutta–Joukowski)
+10. **Boundary layers** have thickness $\sim L \, Re^{-1/2}$; in a rising pressure they **separate**, and the wake
+    behind the body causes form drag
 
 While geodynamic flows are generally viscous, inviscid theory provides:
 - Fundamental insights into flow topology

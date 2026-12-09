@@ -134,7 +134,7 @@ with second derivatives of the velocity, so it decides how many boundary conditi
 changes the problem more than its size might suggest: in an inviscid fluid we can no longer require the fluid to stick
 to a wall ([](#sec-boundary-conditions)). How large the viscous term is compared with the acceleration is measured by
 the Reynolds number ([](./nondimensional-equations.md)). In water and air the viscous term is small except close to
-walls; in the mantle it is everything, and the acceleration can be dropped instead.
+walls ([](#sec-boundary-layers)); in the mantle it is everything, and the acceleration can be dropped instead.
 
 Exact solutions of [](#eq-navstokes) are rare. The simplest are flows in which the velocity has one component and
 varies in one direction, such as shear between moving plates and pressure-driven flow in a channel. The non-linear

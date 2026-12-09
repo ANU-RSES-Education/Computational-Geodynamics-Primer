@@ -200,6 +200,7 @@ $\Theta$ solution applied above does not satisfy the boundary
 conditions. In general, the critical Rayleigh number lies between about
 100 and 3000.
 
+(sec-rb-boundary-layers)=
 ## Boundary layer theory, Boundary Rayleigh Number
 
 Having determined the conditions under which convection will develop, we

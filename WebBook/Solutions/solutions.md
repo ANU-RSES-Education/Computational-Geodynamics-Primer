@@ -535,6 +535,98 @@ $$
 
 For the line vortex, $v_r = 0$ and $r v_\theta = \kappa / 2\pi$ is constant, so $\omega_z = 0$ wherever $r \neq 0$.
 
+### Exercise 17: Reynolds Number of a Ball
+
+Taking the radius as the length scale, $Re = U L / \nu = 15 \times 0.1 / 1.5 \times 10^{-5} = 10^5$: inertia dominates,
+and viscosity matters only in the boundary layer. Water has a kinematic viscosity 15 times smaller, so the same
+Reynolds number is reached at $15 / 15 = 1$ m s$^{-1}$. A model tested in water at low speed behaves like the full-size
+object in air at high speed; this is the basis of testing models in water tanks.
+
+### Exercise 18: Properties of the Stream Function
+
+a) $(\uv \cdot \GRAD) \psi = u \, \partial_x \psi + v \, \partial_y \psi = \partial_y \psi \, \partial_x \psi - \partial_x \psi \, \partial_y \psi = 0$.
+The rate of change of $\psi$ along the velocity is zero, so $\psi$ is constant along a streamline.
+
+b) $\CURL (\psi \hat{\mathbf{k}}) = (\partial_y \psi, \; -\partial_x \psi, \; 0) = (u, v, 0)$.
+
+c) The chain rule gives
+
+$$
+\frac{\partial \psi}{\partial x} = \cos\theta \frac{\partial \psi}{\partial r} - \frac{\sin\theta}{r} \frac{\partial \psi}{\partial \theta},
+\qquad
+\frac{\partial \psi}{\partial y} = \sin\theta \frac{\partial \psi}{\partial r} + \frac{\cos\theta}{r} \frac{\partial \psi}{\partial \theta}
+$$
+
+and the polar components of velocity are $v_r = u \cos\theta + v \sin\theta$ and $v_\theta = -u \sin\theta + v \cos\theta$.
+Substituting $u = \partial_y \psi$, $v = -\partial_x \psi$, the terms in $\partial_r \psi$ cancel in $v_r$ and those in
+$\partial_\theta \psi$ cancel in $v_\theta$, leaving
+
+$$
+v_r = \frac{1}{r} \frac{\partial \psi}{\partial \theta}, \qquad v_\theta = -\frac{\partial \psi}{\partial r}
+$$
+
+### Exercise 20: Drag and Lift on a Cylinder
+
+On $r = a$, $v_r = 0$ and $v_\theta = -2U \sin\theta - \kappa / 2\pi a$. The flow is irrotational, so
+$p + \frac{1}{2} \rho |\uv|^2$ is the same everywhere, and on the surface
+
+$$
+p = C - \frac{1}{2} \rho v_\theta^2 = C' - \rho \left( 2 U^2 \sin^2\theta + \frac{U \kappa}{\pi a} \sin\theta \right)
+$$
+
+where $C$ and $C'$ are constants. The pressure acts along the inward normal, so the force per unit length is
+$\mathbf{F} = -\int_0^{2\pi} p \, (\cos\theta, \sin\theta) \, a \, d\theta$. The constant contributes nothing, since
+$\cos\theta$ and $\sin\theta$ integrate to zero over a period. The drag is
+
+$$
+F_x = \rho a \int_0^{2\pi} \left( 2 U^2 \sin^2\theta \cos\theta + \frac{U \kappa}{\pi a} \sin\theta \cos\theta \right) d\theta = 0
+$$
+
+because both integrands change sign between $\theta$ and $\pi - \theta$: the pressure on the front of the cylinder
+balances the pressure on the back. The lift is
+
+$$
+F_y = \rho a \int_0^{2\pi} \left( 2 U^2 \sin^3\theta + \frac{U \kappa}{\pi a} \sin^2\theta \right) d\theta
+    = \rho a \, \frac{U \kappa}{\pi a} \, \pi = \rho U \kappa
+$$
+
+since $\sin^3\theta$ integrates to zero and $\sin^2\theta$ to $\pi$. With the stream from left to right and the
+circulation clockwise, the lift is upward, toward the side where the fluid moves faster.
+
+### Exercise 21: The Blasius Similarity Solution
+
+With $\partial \chi / \partial x = -\chi / 2x$ and $\partial \chi / \partial y = (U / 2 \nu x)^{1/2}$,
+
+$$
+u = \frac{\partial \psi}{\partial y} = U f', \qquad
+v = -\frac{\partial \psi}{\partial x} = \left( \frac{\nu U}{2 x} \right)^{1/2} \left( \chi f' - f \right)
+$$
+
+and
+
+$$
+\frac{\partial u}{\partial x} = -\frac{U \chi}{2 x} f'', \qquad
+\frac{\partial u}{\partial y} = U \left( \frac{U}{2 \nu x} \right)^{1/2} f'', \qquad
+\frac{\partial^2 u}{\partial y^2} = \frac{U^2}{2 \nu x} f'''
+$$
+
+Then
+
+$$
+u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y}
+= -\frac{U^2}{2x} \chi f' f'' + \frac{U^2}{2x} (\chi f' - f) f''
+= -\frac{U^2}{2x} f f''
+$$
+
+and $\nu \, \partial^2 u / \partial y^2 = (U^2 / 2x) f'''$, so the momentum equation becomes $f''' + f f'' = 0$.
+Continuity is satisfied by the stream function. On the wall, $u = 0$ requires $f'(0) = 0$, and then $v = 0$ requires
+$f(0) = 0$. Far from the wall, $u \to U$ requires $f'(\infty) = 1$.
+
+At the leading edge, $x \to 0$ with $y > 0$ fixed, $\chi \to \infty$ and $u \to U$: the condition at $x = 0$ is the same
+as the condition far from the wall. This is why a similarity solution exists. Three conditions on $u(x, y)$ reduce to
+the three conditions on $f$, and the solution at one distance from the leading edge is the solution at any other,
+stretched across the layer by $x^{1/2}$.
+
 (sol-nondimensional-equations)=
 ## Non-dimensional equations & dimensionless numbers
 
