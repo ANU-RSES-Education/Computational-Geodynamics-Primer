@@ -3,7 +3,7 @@ authors: [lm]
 numbering: {enumerator: "4.%s", title: {enabled: true, enumerator: "4"}}
 ---
 
-# Steady Inviscid Flows
+# Inviscid Flows and Vorticity
 
 :::{warning} Under Review
 :class: dropdown
@@ -241,25 +241,199 @@ $$
 
 This is negligible compared to lithostatic pressure (~GPa), confirming that dynamic pressure effects are unimportant in mantle convection—viscous stresses dominate.
 
-## Vector Identity for Vorticity
+(sec-vorticity)=
+## Vorticity and circulation
+
+The **vorticity** of a flow is the curl of its velocity,
+
+$$
+\boldsymbol{\omega} = \CURL \uv
+$$
+
+It measures the local rotation of the fluid: an element of fluid that is small enough to turn as a rigid body turns
+at an angular velocity of $\boldsymbol{\omega} / 2$ (the rotation rate $\mathbf{W}$ of [](#sec-strain-rate)).
+Vorticity is a property of each point in the flow, not of the flow as a whole, and a fluid can have vorticity even when
+its streamlines are straight. In the shear flow $\uv = (\Lambda z, 0, 0)$, every streamline is parallel to the $x$
+axis, but $\CURL \uv = (0, \Lambda, 0)$: an element of fluid carried along by this flow turns as well, because its top
+moves faster than its bottom.
 
 A useful vector identity relates the advective acceleration to vorticity:
 
-**Vector Identity:**
 ```{math}
 :label: eq-vorticity-identity
 (\uv \cdot \GRAD)\uv = \GRAD\left(\frac{1}{2}|\uv|^2\right) - \uv \times \boldsymbol{\omega}
 ```
 
-where $\boldsymbol{\omega} = \CURL \uv$ is the **vorticity**.
+(Exercise 1), so that the Euler equation can be written as
 
-This identity allows us to rewrite the Euler equation as:
 $$
 \frac{\partial \uv}{\partial t} + \GRAD\left(\frac{1}{2}|\uv|^2\right) - \uv \times \boldsymbol{\omega} = -\frac{1}{\rho}\GRAD p - \GRAD \Omega
 $$
 
-For **irrotational flow** where $\boldsymbol{\omega} = \mathbf{0}$, the equation simplifies significantly, leading to potential flow theory.
+For a steady flow, $\uv \times \boldsymbol{\omega} = \GRAD \left( \tfrac{1}{2} |\uv|^2 + p / \rho + \Omega \right)$. The
+left-hand side is perpendicular to both $\uv$ and $\boldsymbol{\omega}$, so the Bernoulli quantity
+$\tfrac{1}{2} |\uv|^2 + p / \rho + \Omega$ is constant along streamlines, as we found in [](#eq-bernoulli), and also
+along the lines that follow the vorticity. Where there is no vorticity at all, it is constant everywhere
+([](#sec-irrotational)).
 
+### Vortex lines and vortex tubes
+
+**Vortex lines** are everywhere parallel to the vorticity, as streamlines are parallel to the velocity, and a bundle of
+vortex lines forms a **vortex tube** ([](#fig-vortex-tube)). The vorticity, like the velocity of an incompressible
+fluid, has no divergence,
+
+$$
+\DIV \boldsymbol{\omega} = \DIV (\CURL \uv) = 0
+$$
+
+for any velocity field. The argument we used for a stream tube ([](#sec-incompressible-flow)) then applies to a vortex
+tube: no vorticity crosses its wall, so the flux of vorticity through every cross-section is the same,
+$\int_S \boldsymbol{\omega} \cdot \mathbf{n} \, dS = \text{constant}$ along the tube. This flux is the **strength** of
+the tube. For a thin tube, $\omega S$ is constant: where the tube is narrow, the vorticity is large. Vortex tubes
+cannot begin or end inside the fluid; they close on themselves (a smoke ring) or end on a boundary (a whirlpool,
+which ends on the bottom of the bath and at the free surface).
+
+::::{figure}
+:label: fig-vortex-tube
+```{image} ../Images/Diagrams/vortex-tube.svg
+:alt: A tube made of vortex lines, narrower at one end. A closed circuit C wraps once around the tube. A second closed circuit C prime lies on the wall of the tube without going around it.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/vortex-tube-dark.svg
+:alt: A tube made of vortex lines, narrower at one end. A closed circuit C wraps once around the tube. A second closed circuit C prime lies on the wall of the tube without going around it.
+:class: hidden dark:block
+```
+A vortex tube. The circulation around a circuit $C$ that goes once around the tube is the strength of the tube; the
+circulation around a circuit $C'$ that lies on the wall without going around the tube is zero.
+::::
+
+### Circulation
+
+The **circulation** around a closed circuit $C$ is
+
+$$
+\Gamma = \oint_C \uv \cdot d\mathbf{x}
+$$
+
+and by Stokes' theorem it is equal to the flux of vorticity through any surface $S$ bounded by $C$,
+
+$$
+\oint_C \uv \cdot d\mathbf{x} = \int_S (\CURL \uv) \cdot \mathbf{n} \, dS
+$$
+
+The circulation around a circuit that goes once around a vortex tube is therefore the strength of the tube, whatever
+the shape of the circuit ([](#fig-vortex-tube)). Turning this around, the component of vorticity in any direction is the
+circulation per unit area around a small loop normal to that direction. For example, a fluid turning as a rigid body
+at a rate $\Omega_r$ has speed $\Omega_r r$ at radius $r$; the circulation around a circle of radius $r$ is
+$2 \pi r \cdot \Omega_r r = 2 \pi \Omega_r r^2$, and dividing by the area $\pi r^2$ gives a vorticity of
+$2 \Omega_r$, twice the angular velocity.
+
+(sec-vorticity-dynamics)=
+### The Helmholtz vorticity equation
+
+Taking the curl of the Euler equation, in the form above, removes the gradients (the curl of a gradient is zero) and
+leaves an equation for the vorticity alone. With the identity
+$\CURL (\uv \times \boldsymbol{\omega}) = (\boldsymbol{\omega} \cdot \GRAD) \uv - (\uv \cdot \GRAD) \boldsymbol{\omega}$,
+which holds when both $\uv$ and $\boldsymbol{\omega}$ have zero divergence, the result for an incompressible,
+inviscid fluid of uniform density is the **Helmholtz vorticity equation**,
+
+```{math}
+:label: eq-helmholtz-vorticity
+\frac{D \boldsymbol{\omega}}{D t} = \frac{\partial \boldsymbol{\omega}}{\partial t} + (\uv \cdot \GRAD) \boldsymbol{\omega} = (\boldsymbol{\omega} \cdot \GRAD) \uv
+```
+
+The pressure has gone, and so has gravity. The right-hand side is $\omega \, \partial \uv / \partial s$, where $s$ is
+the distance along a vortex line, so it measures how the velocity changes along the line. The part of that change
+along the line **stretches** the vortex line, and stretching increases the vorticity in proportion; this is why a
+whirlpool spins faster as it is drawn down the drain. The part across the line **turns** the vortex line, carrying
+vorticity from one direction into another. There is no term that creates vorticity where there is none:
+[](#eq-helmholtz-vorticity) only moves, stretches and turns the vorticity already present.
+
+With viscosity, taking the curl of the Navier-Stokes equation adds a diffusion term,
+
+$$
+\frac{D \boldsymbol{\omega}}{D t} = (\boldsymbol{\omega} \cdot \GRAD) \uv + \nu \nabla^2 \boldsymbol{\omega}
+$$
+
+and in two dimensions, where the vorticity is normal to the plane of the flow and cannot be stretched or turned, this
+is a diffusion equation for the single component of vorticity, $D\omega / Dt = \nu \nabla^2 \omega$. Vorticity
+diffuses through a fluid at a rate set by the kinematic viscosity, in the same way that heat diffuses at a rate set by
+the thermal diffusivity. If the density varies, buoyancy is a source of vorticity: this is what drives convection,
+and the corresponding equation is in [](./nondimensional-equations.md).
+
+### Kelvin's circulation theorem
+
+Consider a closed circuit made of fluid elements, which moves and deforms with the flow. For an incompressible,
+inviscid fluid in which the body force has a potential, the circulation around this circuit does not change:
+
+$$
+\frac{D \Gamma}{D t} = \frac{D}{D t} \oint_C \uv \cdot d\mathbf{x} = 0
+$$
+
+To see this, differentiate under the integral sign,
+
+$$
+\frac{D \Gamma}{D t} = \oint_C \frac{D \uv}{D t} \cdot d\mathbf{x} + \oint_C \uv \cdot \frac{D (d\mathbf{x})}{D t}
+$$
+
+By the Euler equation, $D\uv/Dt = -\GRAD (p / \rho + \Omega)$. The line element $d\mathbf{x}$ joins two neighbouring
+fluid elements whose velocities differ by $d\uv$, so $D(d\mathbf{x})/Dt = d\uv$ and
+$\uv \cdot d\uv = d(\tfrac{1}{2}|\uv|^2)$. Both integrands are then exact differentials,
+
+$$
+\frac{D \Gamma}{D t} = \oint_C d\left( -\frac{p}{\rho} - \Omega + \frac{1}{2} |\uv|^2 \right) = 0
+$$
+
+because the quantity in brackets has a single value at each point and returns to it after one circuit.
+
+Kelvin's theorem has two consequences.
+
+- **Vortex lines move with the fluid** (Helmholtz). A circuit $C'$ on the wall of a vortex tube that does not go
+  around the tube has zero circulation ([](#fig-vortex-tube)), and it keeps zero circulation as it moves, so the
+  fluid that forms a vortex tube at one time forms a vortex tube at all later times, with the same strength. In an
+  inviscid fluid, vortex lines are frozen into the fluid. As a tube is stretched, its cross-section shrinks and its
+  vorticity, the circulation per unit area, grows.
+- **A flow that starts without vorticity stays without vorticity.** If every circuit has zero circulation at one time,
+  every circuit has zero circulation at all later times. A flow started from rest is irrotational, so an inviscid
+  flow started from rest remains irrotational.
+
+### Where vorticity comes from
+
+If neither the Helmholtz equation nor Kelvin's theorem can create vorticity in a fluid of uniform density, where does
+it come from? From the boundaries. A fluid set in motion suddenly from rest, by an impulse, has no time for friction
+to act: integrating the Euler equation over a short interval $\delta t$ gives $\uv = -\GRAD P / \rho$, where
+$P = \int_0^{\delta t} p \, dt$ is the impulsive pressure, and this velocity has no curl. Vorticity appears first at
+the walls, where a viscous fluid must match the wall's velocity and an inviscid one slips past it.
+
+Inviscid theory represents that slip as a **vortex sheet**: a layer of thickness $\delta$ across which the tangential
+velocity changes by $\Delta u$, with vorticity $\Delta u / \delta$, in the limit $\delta \to 0$ with $\Delta u$ fixed.
+In a real fluid, viscosity spreads the sheet into a boundary layer of finite thickness, and the vorticity in it
+diffuses and is carried out into the flow. Following the circulation around a small circuit straddling a wall shows
+that vorticity is generated there only by a pressure gradient along the wall and by the acceleration of the wall;
+viscosity then redistributes it. The failures of inviscid theory near walls, such as the separation of the flow from
+a body and the wake behind it, come from vorticity that inviscid theory cannot release from the wall.
+
+### Line vortices
+
+A thin, strong vortex tube with irrotational flow around it, such as a tornado, a whirlpool or the vortex over a
+drain, can be represented by a **line vortex** of zero thickness. Every circuit around the line has the same
+circulation $\kappa$, and every circuit that does not go around it has none. For a straight line vortex along the $z$
+axis, symmetry gives a velocity that is purely azimuthal, $v_\theta(r)$, and the circulation around a circle of
+radius $r$ is $2 \pi r v_\theta = \kappa$, so
+
+```{math}
+:label: eq-line-vortex
+v_r = 0, \qquad v_\theta = \frac{\kappa}{2 \pi r}
+```
+
+Each element of fluid travels in a circle around the vortex, but none of them rotates: the vorticity is zero
+everywhere except on the line itself, where the speed becomes infinite. A real vortex has a core of finite size,
+rotating nearly as a rigid body, inside which viscosity keeps the velocity finite. The line vortex is the vortex of
+the complex potential in [](#sec-complex-potential). A line vortex moves with the fluid around it (Helmholtz), and
+since its own velocity field has no net effect on it, it moves with the velocity induced by other vortices and by
+boundaries (Exercise 16).
+
+(sec-irrotational)=
 ## Irrotational Flow and Velocity Potential
 
 ### Definition
@@ -362,6 +536,7 @@ $$
 
 These are the **Cauchy-Riemann equations**, indicating that $\phi$ and $\psi$ are harmonic conjugates. This connects potential flow to complex analysis.
 
+(sec-complex-potential)=
 ## Complex Potential (2D Flows)
 
 For 2D incompressible, irrotational flow, we can define a **complex potential**:
@@ -426,7 +601,8 @@ $$
 \uv = \left[z - \frac{2x}{r}, 2y - 3z - \frac{2y}{r}, x - 3y - \frac{2z}{r}\right]
 $$
 
-where $r = \sqrt{x^2 + y^2 + z^2}$. Is this flow incompressible or irrotational?
+where $r = \sqrt{x^2 + y^2 + z^2}$. Is this flow incompressible or irrotational? What is the circulation around the
+circle $x^2 + y^2 = 9$, $z = 0$?
 
 ### Exercise 5: Bernoulli Paradox {sup}`★`
 
@@ -482,6 +658,59 @@ b) Calculate the volume flux
 
 c) Discuss limitations of the inviscid approximation for magma (typical viscosity $\eta \sim 10^3$ Pa·s)
 
+### Exercise 11: Circulation in a shear flow {sup}`★`
+
+Consider the shear flow $\uv = (\Lambda z, 0, 0)$. Take a circuit of fluid elements that is a circle (or a square) in
+the $x$-$z$ plane at $t = 0$, and find its position at a later time $t$. Calculate the circulation around it at $t = 0$
+and at later times, and show that the circulation per unit area is $\Lambda$ and does not change as the circuit
+deforms.
+
+### Exercise 12: A tornado {sup}`★`
+
+A tornado can be approximated as a line vortex, in which the speed decreases as the inverse of the distance from the
+axis. The wind speed is 20 m s$^{-1}$ at a radius of 2 km. What is the circulation? What is the wind speed at a radius
+of 500 m?
+
+### Exercise 13: Vorticity without rotation of the streamlines
+
+For the velocity field $\uv = (xy, 0, 0)$, calculate the vorticity, and the circulation around the square with
+corners $(1, 1, 0)$, $(-1, 1, 0)$, $(-1, -1, 0)$ and $(1, -1, 0)$. Is the flow irrotational?
+
+### Exercise 14: An advected circuit {sup}`★`
+
+At $t = 0$ a closed circuit of fluid elements is the circle $\mathbf{x} = (a \cos s, a \sin s, 0)$,
+$0 \le s \le 2\pi$, and it is carried by the flow $\uv = (\alpha y, 0, 0)$. Find the position of each element of the
+circuit at time $t$, in terms of its label $s$, and show that the circulation
+
+$$
+\Gamma = \oint_{C(t)} \uv \cdot d\mathbf{x} = \int_0^{2\pi} \uv \cdot \frac{\partial \mathbf{x}}{\partial s} \, ds
+$$
+
+does not change with time.
+
+### Exercise 15: Vorticity in cylindrical polar coordinates {sup}`★`
+
+Show that for a two-dimensional flow with velocity $(v_r, v_\theta, 0)$ in cylindrical polar coordinates, the vorticity
+is
+
+$$
+\boldsymbol{\omega} = \left( 0, 0, \frac{1}{r} \frac{\partial (r v_\theta)}{\partial r} - \frac{1}{r} \frac{\partial v_r}{\partial \theta} \right)
+$$
+
+and use the result to show that the line vortex [](#eq-line-vortex) has no vorticity away from its axis.
+
+### Exercise 16: A vortex in a corner
+
+Inviscid fluid fills the corner $x \ge 0$, $y \ge 0$ between two rigid walls, and its motion is caused entirely by a
+line vortex of strength $\kappa$ at $(x, y)$, which moves with the fluid around it. Show that the condition of no flow
+through the walls is satisfied by adding image vortices of strength $-\kappa$ at $(-x, y)$ and $(x, -y)$ and of
+strength $\kappa$ at $(-x, -y)$. Find the velocity the images induce at the vortex, and show that the vortex moves
+along the path
+
+$$
+\frac{1}{x^2} + \frac{1}{y^2} = \text{constant}
+$$
+
 ## Summary
 
 This chapter introduced inviscid flow theory and Bernoulli's equation, fundamental tools for understanding fluid motion:
@@ -492,6 +721,9 @@ This chapter introduced inviscid flow theory and Bernoulli's equation, fundament
 4. **Irrotational flows** can be described by a velocity potential satisfying Laplace's equation
 5. **Stream functions** provide an alternative description for 2D incompressible flow
 6. **Complex potentials** enable powerful analytical solutions using complex analysis
+7. **Vorticity** is carried, stretched and turned by an inviscid flow but not created in it (Helmholtz); the
+   **circulation** around a circuit moving with the fluid is constant (Kelvin)
+8. **Vorticity is generated at boundaries** and spread by viscosity, which is where inviscid theory fails
 
 While geodynamic flows are generally viscous, inviscid theory provides:
 - Fundamental insights into flow topology
@@ -499,7 +731,8 @@ While geodynamic flows are generally viscous, inviscid theory provides:
 - Mathematical techniques applicable to related fields
 - Understanding of large-scale circulation patterns
 
-In the next chapter, we examine **vortex motion** and the dynamics of vorticity, building on these inviscid flow concepts.
+The next chapter returns to viscous flow, in the limit that matters for the mantle, where viscosity dominates and
+the vorticity equation becomes a balance between viscous diffusion and buoyancy.
 
 ## References
 

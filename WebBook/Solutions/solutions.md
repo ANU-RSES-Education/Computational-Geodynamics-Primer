@@ -259,7 +259,7 @@ $$
 a parabola. The particle path is curved although every streamline is straight, because the flow is unsteady.
 
 (sol-inviscid-flows)=
-## Steady Inviscid Flows
+## Inviscid Flows and Vorticity
 
 Exercises: [](#sec-inviscid-flows-exercises).
 
@@ -458,6 +458,82 @@ $$
 $$
 
 This is easily observable!
+
+### Exercise 11: Circulation in a Shear Flow
+
+An element starting at $(x_0, z_0)$ moves to $x = x_0 + \Lambda z_0 t$, $z = z_0$. Take the circle
+$x_0 = R \cos\theta$, $z_0 = -R \sin\theta$, which is traversed clockwise in the $x$-$z$ plane drawn with $x$ to the right
+and $z$ up; this is the positive sense about the $y$ axis. At time $t$ it is
+
+$$
+\mathbf{x}(\theta, t) = R \left( \cos\theta - \Lambda t \sin\theta, \; -\sin\theta \right)
+$$
+
+which is an ellipse, sheared more as time goes on. The circulation is
+
+$$
+\Gamma = \int_0^{2\pi} \uv \cdot \frac{\partial \mathbf{x}}{\partial \theta} \, d\theta
+       = \int_0^{2\pi} \Lambda (-R \sin\theta) \, R \left( -\sin\theta - \Lambda t \cos\theta \right) d\theta
+       = \Lambda R^2 \int_0^{2\pi} \left( \sin^2\theta + \Lambda t \sin\theta \cos\theta \right) d\theta
+       = \pi \Lambda R^2
+$$
+
+since the integral of $\sin\theta\cos\theta$ over a period is zero. The circulation does not change. The flow is
+two-dimensional and incompressible, so the area enclosed by the circuit stays $\pi R^2$, and the circulation per unit
+area is $\Lambda$ at all times, which is the $y$ component of $\CURL \uv = (0, \Lambda, 0)$.
+
+For the unit square $0 \le x_0, z_0 \le 1$, only the top edge (at $z = 1$, where the speed is $\Lambda$) contributes
+at $t = 0$, giving $\Gamma = \Lambda$. Later the square becomes a parallelogram of the same area; the slanting sides
+make equal and opposite contributions, and $\Gamma$ stays equal to $\Lambda$.
+
+### Exercise 12: A Tornado
+
+For a line vortex $v_\theta = \kappa / 2 \pi r$, so the circulation is
+
+$$
+\kappa = 2 \pi r v_\theta = 2 \pi \times 2000 \times 20 \approx 2.5 \times 10^5 \text{ m}^2 \text{ s}^{-1}
+$$
+
+At $r = 500$ m, one quarter of the radius, the speed is four times larger: 80 m s$^{-1}$.
+
+### Exercise 14: An Advected Circuit
+
+The flow is steady and horizontal, and each element keeps its value of $y$, so the element with label $s$ is at
+
+$$
+\mathbf{x}(s, t) = \left( a \cos s + \alpha t \, a \sin s, \; a \sin s, \; 0 \right)
+$$
+
+Then $\partial \mathbf{x} / \partial s = (-a \sin s + \alpha t a \cos s, \; a \cos s, \; 0)$, and with
+$\uv = (\alpha a \sin s, 0, 0)$ on the circuit,
+
+$$
+\Gamma = \int_0^{2\pi} \alpha a^2 \left( -\sin^2 s + \alpha t \sin s \cos s \right) ds = -\pi \alpha a^2
+$$
+
+independent of $t$. This is the vorticity, $\partial v / \partial x - \partial u / \partial y = -\alpha$, times the
+area of the circle, which the flow preserves.
+
+### Exercise 15: Vorticity in Cylindrical Polar Coordinates
+
+With $x = r \cos\theta$, $y = r \sin\theta$, the chain rule gives
+
+$$
+\frac{\partial}{\partial x} = \cos\theta \frac{\partial}{\partial r} - \frac{\sin\theta}{r} \frac{\partial}{\partial \theta},
+\qquad
+\frac{\partial}{\partial y} = \sin\theta \frac{\partial}{\partial r} + \frac{\cos\theta}{r} \frac{\partial}{\partial \theta}
+$$
+
+and the Cartesian components of velocity are $u = v_r \cos\theta - v_\theta \sin\theta$,
+$v = v_r \sin\theta + v_\theta \cos\theta$. Substituting into $\omega_z = \partial v / \partial x - \partial u / \partial y$
+and collecting terms (the derivatives of $\cos\theta$ and $\sin\theta$ supply the extra $v_\theta / r$),
+
+$$
+\omega_z = \frac{\partial v_\theta}{\partial r} + \frac{v_\theta}{r} - \frac{1}{r} \frac{\partial v_r}{\partial \theta}
+         = \frac{1}{r} \frac{\partial (r v_\theta)}{\partial r} - \frac{1}{r} \frac{\partial v_r}{\partial \theta}
+$$
+
+For the line vortex, $v_r = 0$ and $r v_\theta = \kappa / 2\pi$ is constant, so $\omega_z = 0$ wherever $r \neq 0$.
 
 (sol-nondimensional-equations)=
 ## Non-dimensional equations & dimensionless numbers

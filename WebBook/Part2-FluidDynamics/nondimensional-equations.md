@@ -231,7 +231,8 @@ not to the fluid as a whole.
 This concept is most useful in the context of invicid flow where
 vorticity is conserved within the bulk of the fluid provided the fluid
 is subject to only conservative forces -- that is ones which can be
-described as the gradient of a single-valued potential.
+described as the gradient of a single-valued potential
+([](#sec-vorticity-dynamics)).
 
 In the context of viscous flow, the viscous effects acts cause diffusion
 of vorticity, and in our context, the fact that buoyancy forces result

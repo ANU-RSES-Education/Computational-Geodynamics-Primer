@@ -89,7 +89,7 @@ redrafted and figures redrawn in the house style.
 - Ch 1 (kinematics, continuity) `[MERGED]` → incompressible flow and stream tubes in `Part1-Fundamentals/conservation-laws.md`; strain rate and vorticity, streamlines/particle paths/streaklines and the chapter's exercises in `Part2-FluidDynamics/navier-stokes.md`
 - Ch 2 (equation of motion) `[MERGED]` → pressure, hydrostatics, Archimedes, Euler's equation, dynamic pressure in `conservation-laws.md`; boundary conditions and cylindrical polars in `navier-stokes.md` (its exercises were already in `navier-stokes.md`)
 - Ch 3 (steady inviscid flows) → `Part2-FluidDynamics/inviscid-flows.md`
-- Ch 4 (vortex motion): not yet merged
+- Ch 4 (vortex motion) `[MERGED]` → vorticity, circulation, Helmholtz equation, Kelvin's theorem, generation at boundaries and line vortices in `inviscid-flows.md` (retitled *Inviscid Flows and Vorticity*), with the chapter's exercises
 - Ch 5 (one-dimensional viscous flows) → `Part5-Computational/Benchmarks/analytical-solutions.md`
 - Ch 6 (boundary layers), Ch 7 (flow past a cylinder): not yet merged
 
