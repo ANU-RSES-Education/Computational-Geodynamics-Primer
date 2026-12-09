@@ -671,6 +671,98 @@ $$
 
 The volume flux between streamlines is simply the difference in their $\psi$ values.
 
+(sol-porous-flow)=
+## Flow in Porous Media
+
+### Exercise 1: From Permeability to Flux
+
+$$
+K = \frac{k \rho_f g}{\eta_f} = \frac{10^{-12} \times 1000 \times 9.81}{10^{-3}} \approx 10^{-5} \text{ m s}^{-1}
+$$
+
+With a head gradient of $10^{-2}$, the Darcy flux is $q = K \times 10^{-2} = 10^{-7}$ m s$^{-1}$, about 3 m per year.
+The water moves through the pores faster, at $q / \phi = 5 \times 10^{-7}$ m s$^{-1}$, about 15 m per year, and takes
+about 650 years to travel 10 km.
+
+### Exercise 2: A Bundle of Tubes
+
+In a pipe of radius $a$, the Poiseuille solution gives a mean velocity $a^2 (-dp/dx) / 8\eta_f$, so each tube carries a
+volume flux $\pi a^4 (-dp/dx) / 8 \eta_f$. With $N$ tubes per unit area, the porosity is $\phi = N \pi a^2$ and the Darcy
+flux is
+
+$$
+q = N \frac{\pi a^4}{8 \eta_f} \left( -\frac{dp}{dx} \right) = \frac{\phi a^2}{8 \eta_f} \left( -\frac{dp}{dx} \right)
+$$
+
+Comparing with Darcy's law, $q = (k / \eta_f)(-dp/dx)$, gives $k = \phi a^2 / 8$. A real rock of the same porosity is
+less permeable: its pore channels are not aligned with the gradient (in an isotropic medium only about a third of them
+would be), they wind through the rock so that the path is longer than the sample, they narrow at the throats between
+pores, and some pores are dead ends that hold fluid without passing it on.
+
+### Exercise 3: Layered Aquifers
+
+For flow across layers of equal thickness, the resistances add,
+
+$$
+K_\perp = \frac{2}{1/K_1 + 1/K_2} \approx 2 K_2 = 2 \times 10^{-8} \text{ m s}^{-1}
+$$
+
+and for flow along them the layers carry flux side by side,
+
+$$
+K_\parallel = \frac{K_1 + K_2}{2} \approx \frac{K_1}{2} = 5 \times 10^{-5} \text{ m s}^{-1}
+$$
+
+The ratio is about 2500. Flow across the sequence is controlled by the clay and flow along it by the sand.
+
+### Exercise 4: Pore-Pressure Diffusion
+
+The hydraulic diffusivity is $D_h = K / S_s = 10^{-7} / 10^{-6} = 0.1$ m$^2$ s$^{-1}$. A pressure change spreads over a
+distance $\ell$ in a time of order $\ell^2 / D_h$: $10^7$ s, about four months, for 1 km, and $2.5 \times 10^8$ s, about
+eight years, for 5 km. The time grows as the square of the distance, so earthquakes triggered by the injection should
+migrate away from the well along a front that slows down with time.
+
+### Exercise 6: The Steady Gardner Column
+
+With $K = K_s u$ and $d\psi/dy = u' / \alpha u$, the upward flux is
+
+$$
+q = -K \left( \frac{d\psi}{dy} + 1 \right) = -\frac{K_s}{\alpha} \frac{du}{dy} - K_s u
+$$
+
+In steady flow $q$ is constant, so with $q^* = -q / K_s$, $u' + \alpha u = \alpha q^*$. The general solution is
+$u = A e^{-\alpha y} + q^*$; $u(0) = u_0$ gives $A = u_0 - q^*$, and $u(L) = u_L$ gives
+
+$$
+q^* = \frac{u_L - u_0 e^{-\alpha L}}{1 - e^{-\alpha L}}
+$$
+
+Then $\psi = \ln u / \alpha$ is [](#eq-gardner-steady). If $u_0 = u_L$, then $q^* = u_0$ and $u$ is uniform: the pressure
+head is the same at every height, there is no suction gradient, and water drains downwards under gravity alone with
+flux $K$, a unit hydraulic gradient.
+
+### Exercise 7: The Wetting Front
+
+With $\theta = \theta_r + (\theta_s - \theta_r) u$, the storage term is $(\theta_s - \theta_r) \, \partial u / \partial t$.
+The flux term is $\partial_y [ (K_s / \alpha) \partial_y u + K_s u ]$, and with $z = L - y$, $\partial_y = -\partial_z$,
+it becomes $(K_s / \alpha) \, \partial_z^2 u - K_s \, \partial_z u$. Dividing by $\theta_s - \theta_r$ gives
+[](#eq-gardner-transient).
+
+The speed $V = K_s / (\theta_s - \theta_r)$ is a mass balance: behind the front the soil is saturated and gravity drives
+a flux $K_s$ through it, which must fill the pore space $\theta_s - \theta_r$ of each new layer the front reaches. Nothing
+in this depends on how the conductivity falls off with suction. The width of the front, of order $(Dt)^{1/2}$ with
+$D \propto 1/\alpha$, depends on the capillary length $1/\alpha$: a soil that dries gradually ($\alpha$ small) draws water
+ahead of the front over a greater distance than one that drains abruptly.
+
+### Exercise 8: Hydrothermal Convection
+
+$$
+Ra_D = \frac{1000 \times 10^{-3} \times 100 \times 9.81 \times 10^{-14} \times 1000}{10^{-4} \times 10^{-6}} \approx 98
+$$
+
+This exceeds the critical value $4\pi^2 \approx 39.5$, so the layer convects. $Ra_D$ is proportional to $k$, so the
+threshold is reached at $k \approx 10^{-14} \times 39.5 / 98 \approx 4 \times 10^{-15}$ m$^2$.
+
 (sol-stress-and-faulting)=
 ## Stress, Faults and the Mohr Circle
 

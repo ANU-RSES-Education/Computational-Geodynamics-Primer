@@ -38,6 +38,7 @@ project:
         - file: Part2-FluidDynamics/inviscid-flows.md
         - file: Part2-FluidDynamics/nondimensional-equations.md
         - file: Part2-FluidDynamics/stokes-flow-applications.md
+        - file: Part2-FluidDynamics/porous-flow.md
         - file: Part2-FluidDynamics/viscoelastic-flow.md
     - file: Part3-Geodynamics/geodynamics.md
       children:
