@@ -204,6 +204,60 @@ $$
 \frac{1}{r}\frac{\partial(ru_r)}{\partial r} + \frac{1}{r}\frac{\partial u_\theta}{\partial \theta} + \frac{\partial u_z}{\partial z} = 0
 $$
 
+### Exercise 11: Stagnation-Point Streamlines
+
+With $\uv = (\alpha x, -\alpha y, 0)$, the streamline equations $dx/u = dy/v = dz/w$ give
+
+$$
+\frac{dy}{dx} = -\frac{y}{x}, \qquad \frac{dz}{dx} = 0
+$$
+
+so $z$ is constant and $\ln|y| = -\ln|x| + \text{const}$, that is,
+
+$$
+x y = c
+$$
+
+The streamlines are rectangular hyperbolae with the axes as asymptotes. For $\alpha > 0$ fluid arrives along the $y$
+axis, toward the origin, and leaves along the $x$ axis. The origin, where the velocity is zero, is a stagnation
+point. In the mantle, a flow of this shape is found where a downwelling reaches the base of the mantle, or a plume
+reaches the base of the lithosphere, and spreads sideways.
+
+### Exercise 12: Particle Paths
+
+Integrate $d\mathbf{x}/dt = \uv$ from $\mathbf{x}(0) = (x_0, y_0, z_0)$:
+
+$$
+\frac{dx}{dt} = e^{-t} z, \qquad \frac{dy}{dt} = 0, \qquad \frac{dz}{dt} = 0
+$$
+
+so $y = y_0$, $z = z_0$, and $dx/dt = z_0 e^{-t}$, which gives
+
+$$
+x = x_0 + z_0 \left( 1 - e^{-t} \right)
+$$
+
+Each element moves in a straight line parallel to the $x$ axis and comes to rest after travelling a distance $z_0$.
+
+### Exercise 13: Unsteady Flow
+
+a) At a fixed time $t$, $dy/dx = v/u = kt/u_0$, so the streamlines are the straight lines
+
+$$
+y = \frac{k t}{u_0} x + c
+$$
+
+whose slope increases with time: horizontal at $t = 0$ and steeper later.
+
+b) Integrating $d\mathbf{x}/dt = \uv$ from $(x_0, y_0)$ gives $x = x_0 + u_0 t$ and $y = y_0 + \tfrac{1}{2} k t^2$.
+Eliminating $t$,
+
+$$
+y - y_0 = \frac{k}{2 u_0^2} (x - x_0)^2
+$$
+
+a parabola. The particle path is curved although every streamline is straight, because the flow is unsteady.
+
 (sol-inviscid-flows)=
 ## Steady Inviscid Flows
 

@@ -112,6 +112,72 @@ equation [](#eq-cons2) simplifies to give
                 \nabla \cdot \rho \mathbf{v} = 0}
 ```
 
+(sec-incompressible-flow)=
+### Incompressible flow
+
+If we expand the divergence, $\nabla \cdot \rho \mathbf{v} = \rho \nabla \cdot \mathbf{v} + \mathbf{v} \cdot \nabla \rho$, the
+mass equation splits into a part that follows the density of a moving element of fluid and a part that measures how
+fast the element changes its volume:
+
+$$
+\left( \frac{\partial \rho}{\partial t} + \mathbf{v} \cdot \nabla \rho \right) + \rho \nabla \cdot \mathbf{v} = 0
+$$
+
+A fluid is **incompressible** if the density of each element does not change as it moves, so that the term in brackets
+is zero (the operator $\mathbf{v} \cdot \nabla$ is described below). The mass equation then becomes a condition on the
+velocity alone,
+
+```{math}
+:label: eq-incompressible
+\nabla \cdot \mathbf{v} = 0
+```
+
+The density may still differ from one element to another, as it does when fluids of different composition share a
+region. In integral form, [](#eq-incompressible) says that the net volume flux through any closed surface is zero:
+fluid can neither accumulate inside the surface nor drain out of it,
+
+$$
+\int_\Gamma \mathbf{v} \cdot \dGamma = \int_\Omega \nabla \cdot \mathbf{v} \, d\Omega = 0
+$$
+
+A velocity field that satisfies [](#eq-incompressible) is called **kinematically possible** for an incompressible
+fluid, and a vector field with zero divergence is called **solenoidal**. There is nothing like it in the mechanics of
+particles or rigid bodies, where mass stays attached to each body. In a fluid, [](#eq-incompressible) is the constraint
+that stops holes opening in the flow or fluid piling up on itself.
+
+::::{figure}
+:label: fig-stream-tube
+```{image} ../Images/Diagrams/stream-tube.svg
+:alt: A tube bounded by streamlines, narrow at the left and wide at the right. A cross-section S1 at the narrow end carries a long velocity arrow v1; a cross-section S2 at the wide end carries a shorter arrow v2. Arrows along the walls show the flow direction.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/stream-tube-dark.svg
+:alt: A tube bounded by streamlines, narrow at the left and wide at the right. A cross-section S1 at the narrow end carries a long velocity arrow v1; a cross-section S2 at the wide end carries a shorter arrow v2. Arrows along the walls show the flow direction.
+:class: hidden dark:block
+```
+A stream tube. No fluid crosses the walls, which are made of streamlines, so in an incompressible fluid the volume
+flux $v S$ is the same through every cross-section.
+::::
+
+A useful choice of surface is a **stream tube** ([](#fig-stream-tube)), a tube whose walls are made of streamlines,
+the curves that are everywhere parallel to the velocity ([](#sec-streamlines)). No fluid crosses the walls, so
+everything that enters through the cross-section $S_1$ leaves through $S_2$. For a thin tube in which the speed is
+nearly uniform over each cross-section,
+
+$$
+v_1 S_1 = v_2 S_2
+$$
+
+This holds whether or not the flow is steady. Where streamlines crowd together the fluid speeds up, and where they
+spread apart it slows down, so a drawing of the streamlines also shows where the flow is fast and where it is slow.
+
+How good is the assumption of incompressibility? The compressibility of a fluid,
+$\beta = \rho^{-1} \, d\rho / dp$, is the fractional change in density per unit change in pressure, and the pressure
+changes produced by the motion itself compress the fluid only slightly if the flow speed is well below the speed of
+sound. The speed of sound is about 340 m/s in air, 1500 m/s in water and up to about 10 km/s in the deep Earth, while
+the mantle moves at a few centimetres per year. The mantle is compressed substantially by the weight of the rock above
+it, though, which is a pressure that does not depend on the motion. We return to this in [](#sec-boussinesq).
+
 ## Conservation of (heat) energy
 
 The thermal energy / unit mass is $C_p T$ and the conductive heat flux
@@ -194,6 +260,82 @@ oriented surface with normal $\hat{\mathbf {n}}$ is
 
 $$f_i = \sigma_{ij} n_j$$
 
+Two kinds of force act on the material in $\Omega$. **Body forces** act on every element of the volume, in proportion
+to its mass, because of an external field; gravity is the one we need. **Contact forces** act across the surface
+$\Gamma$ and are exerted by the material outside on the material inside. The force per unit area on a surface element,
+$\mathbf{f}$, is the **traction**. It is not, in general, normal to the surface: it has a component along the normal
+and a shearing component along the surface, and both change as the surface is turned about a point. The stress tensor
+collects this dependence on orientation into one object, and the stress on a plane is worked out in detail in
+[](#fig-traction-on-a-plane). In this chapter a stress is positive in tension, the usual convention in fluid
+mechanics; the chapter on faulting uses the geological convention, positive in compression.
+
+(sec-pressure)=
+### A fluid at rest: pressure
+
+What distinguishes a fluid from a solid? A solid at rest can carry a shear stress: a drawn bow holds its shape. A
+fluid at rest cannot. However small a shear stress is applied, the fluid flows, and it flows until the stress is
+removed. The frictional stresses that resist this flow appear only once the fluid is moving; they are described by
+the viscosity ([](../Part2-FluidDynamics/navier-stokes.md)). In a fluid at rest, then, the traction on every
+surface is normal to it, and the same in every direction about a point (as we find by balancing the forces on a small
+tetrahedron with three faces normal to the axes and one slanting face). The stress is isotropic,
+
+$$
+\sigma_{ij} = -p \, \delta_{ij}
+$$
+
+where $p$ is the **pressure**. The minus sign makes the pressure positive when the fluid is in compression: the
+pressure pushes inward on any surface, while a positive (tensile) stress pulls outward.
+
+::::{figure}
+:label: fig-pressure-gradient
+```{image} ../Images/Diagrams/pressure-gradient-force.svg
+:alt: A thin cylinder of fluid lying along a direction s, of length delta s and cross-sectional area A. A force arrow pA pushes on the left end, and a force arrow (p plus delta p) A pushes back on the right end.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/pressure-gradient-force-dark.svg
+:alt: A thin cylinder of fluid lying along a direction s, of length delta s and cross-sectional area A. A force arrow pA pushes on the left end, and a force arrow (p plus delta p) A pushes back on the right end.
+:class: hidden dark:block
+```
+The force on a thin cylinder of fluid lying along $s$. Pressure acts normal to every surface, so the curved wall
+contributes nothing along $s$, and the net force is the difference between the pressures on the two ends.
+::::
+
+A uniform pressure exerts no net force on an element of fluid: it pushes equally on every side. Only a change in
+pressure from place to place does. Take a thin cylinder of fluid of length $\delta s$ and cross-section $A$
+([](#fig-pressure-gradient)). The pressure on the curved wall has no component along $s$, and the net force along $s$
+from the two ends is
+
+$$
+p A - (p + \delta p) A = -\frac{\partial p}{\partial s} \, A \, \delta s = -\frac{\partial p}{\partial s} \, \delta V
+$$
+
+The pressure therefore exerts a force $-\nabla p$ per unit volume, directed from high pressure to low pressure; this
+is what $\nabla \cdot \boldsymbol{\sigma}$ becomes when $\sigma_{ij} = -p \delta_{ij}$.
+
+In a fluid at rest this force must balance the weight of the fluid, $-\rho g \hat{\mathbf{z}}$ per unit volume, with
+$z$ pointing upward. The horizontal components give $\partial p / \partial x = \partial p / \partial y = 0$, so the
+surfaces of equal pressure are horizontal, and the vertical component is the **hydrostatic equation**,
+
+```{math}
+:label: eq-hydrostatic
+\frac{d p}{d z} = -\rho g
+```
+
+For a fluid of constant density, the pressure increases linearly with depth $d$ below a surface where $p = p_0$,
+
+$$
+p = p_0 + \rho g d
+$$
+
+In the Earth the same balance gives the **lithostatic pressure**: about 3 GPa at a depth of 100 km in rock with a
+density of 3300 kg m$^{-3}$.
+
+Summing the pressure over the surface of a body immersed in a fluid at rest gives **Archimedes' principle**: the net
+force is upward and equal to the weight of the fluid the body displaces. A body lighter than the fluid it displaces
+rises, and one that is heavier sinks. Buoyancy drives both thermal convection and the rise of diapirs (see
+[](../Part2-FluidDynamics/stokes-flow-applications.md)), and the same balance, applied to blocks of lithosphere
+floating on the mantle, is isostasy.
+
 The application of Gauss' theorem, and the equality holds for any
 choice of the volume gives this result:
 
@@ -258,4 +400,87 @@ $$\begin{split}
                             & \hat{\boldsymbol{k}} \left( v_1 \frac{\partial u_3}{\partial x_1} + 
                         v_2 \frac{\partial u_3}{\partial x_2} + v_3 \frac{\partial u_3}{\partial x_3} \right) \\                
                 \end{split}$$
+
+The left-hand side of [](#eq-momcons3) is the mass per unit volume times the acceleration of an element of fluid, and
+the right-hand side is the force per unit volume on it: this is Newton's second law, applied to a fluid. The
+acceleration has two parts. $\partial \mathbf{v} / \partial t$ is the rate of change of velocity at a fixed point, and
+$(\mathbf{v} \cdot \nabla) \mathbf{v}$ is the change the element sees because it moves to a place where the velocity
+is different. In steady flow through a narrowing channel the first is zero, but each element still speeds up as it
+enters the narrows and slows down beyond them. The combination of the two is the rate of change following the fluid,
+which is the subject of [](#sec-eulerian-lagrangian).
+
+(sec-euler-equation)=
+### A fluid without friction: Euler's equation
+
+[](#eq-momcons3) is not yet complete: we need the stress in terms of the motion, the constitutive law of the material,
+which is the subject of [](../Part2-FluidDynamics/navier-stokes.md). The simplest choice is to ignore friction
+altogether and keep only the pressure, $\sigma_{ij} = -p \delta_{ij}$, even when the fluid moves. Then
+$\nabla \cdot \boldsymbol{\sigma} = -\nabla p$, and [](#eq-momcons3) becomes **Euler's equation**,
+
+```{math}
+:label: eq-euler
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
+    -\nabla p - \rho g \hat{\mathbf{z}}
+```
+
+These are three equations for four unknowns, the three components of velocity and the pressure. The fourth equation
+is conservation of mass, which for an incompressible fluid is [](#eq-incompressible). Euler's equation is the starting
+point for flows in which friction does not matter, such as the inviscid flows of
+[](../Part2-FluidDynamics/inviscid-flows.md). It is difficult to solve because of the term
+$(\mathbf{v} \cdot \nabla) \mathbf{v}$, which is non-linear in the velocity: if $\mathbf{v}_1$ and $\mathbf{v}_2$ are
+two solutions, $\mathbf{v}_1 + \mathbf{v}_2$ is in general not a solution, and the methods that build solutions by
+adding simple ones together do not apply.
+
+:::{note} Worked example: a rotating tank of water
+:class: dropdown
+
+A tank of water turns at a constant rate $\Omega$ about a vertical axis, and the water turns with it, so that
+$\mathbf{v} = (-\Omega y, \Omega x, 0)$. What is the pressure in the water, and what shape is its surface?
+
+The flow is kinematically possible, because
+$\nabla \cdot \mathbf{v} = \partial(-\Omega y)/\partial x + \partial(\Omega x)/\partial y = 0$. It is steady, so
+Euler's equation is $\rho (\mathbf{v} \cdot \nabla) \mathbf{v} = -\nabla p - \rho g \hat{\mathbf{z}}$. Here
+$(\mathbf{v} \cdot \nabla) \mathbf{v} = (-\Omega^2 x, -\Omega^2 y, 0)$, the centripetal acceleration, and the three
+components are
+
+$$
+\frac{\partial p}{\partial x} = \rho \Omega^2 x, \qquad
+\frac{\partial p}{\partial y} = \rho \Omega^2 y, \qquad
+\frac{\partial p}{\partial z} = -\rho g
+$$
+
+Integrating the first gives $p = \tfrac{1}{2} \rho \Omega^2 x^2$ plus an arbitrary function of $y$ and $z$, and
+likewise for the others. The only function consistent with all three is
+
+$$
+p = p_0 + \tfrac{1}{2} \rho \Omega^2 (x^2 + y^2) - \rho g z
+$$
+
+where $p_0$ is the pressure at the origin. If the origin is on the free surface at the axis, the surface is where
+$p = p_0$, which is the paraboloid
+
+$$
+z = \frac{\Omega^2}{2 g} r^2, \qquad r^2 = x^2 + y^2
+$$
+
+The pressure gradient pushes each element of water toward the axis and supplies the centripetal force that keeps it
+turning in a circle.
+:::
+
+(sec-dynamic-pressure)=
+### Dynamic pressure
+
+When the fluid is at rest, Euler's equation reduces to the hydrostatic balance $0 = -\nabla p_0 - \rho g \hat{\mathbf{z}}$,
+which defines the hydrostatic pressure $p_0$. If the density is uniform, we can subtract this balance from
+[](#eq-euler):
+
+$$
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) = -\nabla (p - p_0) = -\nabla p_d
+$$
+
+The **dynamic pressure** $p_d = p - p_0$ is the part of the pressure associated with the motion; gravity has
+disappeared from the equation along with the hydrostatic part. In the mantle the hydrostatic (lithostatic) part is
+gigapascals and the dynamic part is far smaller, but only the dynamic part drives the flow. Where the density varies,
+as it does in thermal convection, gravity cannot be removed completely: what remains is the buoyancy of the density
+differences ([](#sec-boussinesq)).
 

@@ -13,12 +13,51 @@ This missing relationship is known as a **constitutive law**.
 
 ## Viscosity
 
-For a fluid, the constitutive relationship relating momentum flux to momentum gradients introduces a new physical parameter, **viscosity** which relates stress to rates of change in velocity gradients and a second viscosity relating to rates of volume change. 
+When one block slides over another, friction resists the motion, and there is a threshold: below a limiting
+tangential force, the block does not move at all. Layers of fluid sliding over one another also feel friction, but
+with no threshold. A fluid cannot carry a shear stress at rest ([](#sec-pressure)), so the frictional stress in a
+fluid depends on how fast it is deforming, not on how far it has deformed. Some materials do have a threshold, a yield
+stress, below which they do not flow; paint and wet concrete are examples, and so is rock near the Earth's surface,
+which fails on faults ([](../Part3-Geodynamics/stress-and-faulting.md)).
 
-If we make the assumption that the fluid is incompressible ($\nabla \cdot \mathbf{v}$) which we already mentioned in deriving the temperature equation, we only have to worry about the viscosity that relates to velocity gradients 
+(sec-strain-rate)=
+### Strain rate and vorticity
+
+The rate of deformation is measured by the gradients of velocity. The velocity gradient tensor,
+$L_{ij} = \partial v_i / \partial x_j$, splits into a symmetric and an antisymmetric part,
 
 $$
-\sigma_{ij} = \eta \left( \frac{\partial v_i}{\partial x_j} + \frac{\partial v_j}{\partial x_i}\right) - p\delta_{ij}
+L_{ij} = D_{ij} + W_{ij} =
+    \frac{1}{2} \left( \frac{\partial v_i}{\partial x_j} + \frac{\partial v_j}{\partial x_i} \right) +
+    \frac{1}{2} \left( \frac{\partial v_i}{\partial x_j} - \frac{\partial v_j}{\partial x_i} \right)
+$$
+
+The symmetric part, $\mathbf{D}$, is the **strain rate** tensor. The antisymmetric part, $\mathbf{W}$, is a rate of
+rotation: its three independent components are those of half the **vorticity**, $\boldsymbol{\omega} = \nabla \times
+\mathbf{v}$, which reappears in [](./inviscid-flows.md) and [](./nondimensional-equations.md). An element of fluid
+turning as a rigid body has a velocity gradient but no strain rate, and it should feel no friction, so the friction
+can depend only on $\mathbf{D}$.
+
+The trace of the strain rate, $D_{kk} = \nabla \cdot \mathbf{v}$, is the rate at which an element changes its volume.
+What is left, the **deviatoric** strain rate,
+
+$$
+D'_{ij} = D_{ij} - \frac{1}{3} D_{kk} \delta_{ij}
+$$
+
+has zero trace and describes shearing at constant volume. In an incompressible fluid
+([](#sec-incompressible-flow)) $D_{kk} = 0$, so the strain rate is entirely deviatoric.
+
+### The constitutive law
+
+For a fluid, the constitutive relationship relating momentum flux to momentum gradients introduces a new physical
+parameter, **viscosity**, which relates the stress to the strain rate, and a second viscosity relating to rates of
+volume change. If the fluid is incompressible, we only have to worry about the viscosity that relates stress to
+shearing, and the stress is the pressure of [](#sec-pressure) plus a viscous part proportional to the strain rate:
+
+$$
+\sigma_{ij} = 2 \eta D_{ij} - p \delta_{ij} =
+    \eta \left( \frac{\partial v_i}{\partial x_j} + \frac{\partial v_j}{\partial x_i}\right) - p\delta_{ij}
 $$
 
 (An expanded derivation for
@@ -85,6 +124,54 @@ direction. In other coordinate systems this operator becomes
 substantially more complicated but this notation is handy because the
 equations always look the same no matter the coordinate system.
 
+Dividing by the density, the viscous force per unit mass is $\nu \nabla^2 \mathbf{v}$, where $\nu = \eta / \rho$ is
+the **kinematic viscosity**. The two forms of viscosity measure different things: $\eta$ sets the stress needed to
+shear the fluid at a given rate, and $\nu$ sets how quickly velocity differences diffuse through it (it has the units
+of a diffusivity, m$^2$ s$^{-1}$, like $\kappa$ in the heat equation).
+
+With $\eta = 0$, [](#eq-navstokes) is Euler's equation ([](#sec-euler-equation)). The viscous term is the only term
+with second derivatives of the velocity, so it decides how many boundary conditions a solution needs, and removing it
+changes the problem more than its size might suggest: in an inviscid fluid we can no longer require the fluid to stick
+to a wall ([](#sec-boundary-conditions)). How large the viscous term is compared with the acceleration is measured by
+the Reynolds number ([](./nondimensional-equations.md)). In water and air the viscous term is small except close to
+walls; in the mantle it is everything, and the acceleration can be dropped instead.
+
+Exact solutions of [](#eq-navstokes) are rare. The simplest are flows in which the velocity has one component and
+varies in one direction, such as shear between moving plates and pressure-driven flow in a channel. The non-linear
+term vanishes in these flows, and the solutions are collected in [](../Part5-Computational/Benchmarks/analytical-solutions.md),
+where they serve as tests for numerical codes.
+
+(sec-boundary-conditions)=
+## Boundary conditions
+
+A solution of the equations of motion must also satisfy conditions at the edges of the fluid.
+
+At a **solid wall**, fluid cannot flow through the wall, so the normal component of the velocity is that of the wall,
+$\mathbf{n} \cdot (\mathbf{v} - \mathbf{v}_{\text{wall}}) = 0$. A viscous fluid also sticks to the wall, so the
+tangential component matches as well, and the full condition is the **no-slip** condition
+$\mathbf{v} = \mathbf{v}_{\text{wall}}$. An inviscid fluid can satisfy only the normal condition and slips freely
+along the wall. In fluids of low viscosity the change from the free stream to the wall's velocity happens in a thin
+boundary layer next to the wall, and outside it the flow can be close to inviscid. In models of the mantle, the
+**free-slip** condition (no normal flow, no tangential stress) is common at the base of the mantle and at the walls of
+a model domain; a prescribed velocity at the surface imposes the motion of a plate.
+
+At an **interface** between two fluids, both the normal velocity and the traction $\boldsymbol{\sigma} \cdot \mathbf{n}$
+are continuous: a jump in traction would put a finite force on an element of zero mass. For inviscid fluids, the
+traction is the pressure, so the pressure is continuous across the interface (surface tension can add a jump across a
+curved interface, but it is negligible at geological scales). At a **free surface**, such as the top of an ocean or of
+the solid Earth beneath the atmosphere, the traction is zero, or equal to a fixed atmospheric pressure.
+
+A surface that moves with the fluid also gives a **kinematic condition**. If the surface is $F(x, y, z, t) = 0$, a
+fluid element on it stays on it, so $F$ is constant following the fluid,
+
+$$
+\frac{D F}{D t} = \frac{\partial F}{\partial t} + (\mathbf{v} \cdot \nabla) F = 0
+$$
+
+(the derivative following the fluid is introduced in [](#sec-eulerian-lagrangian)). For a free surface at height
+$z = h(x, y, t)$, $F = z - h$, and the condition says how the topography changes as the fluid moves.
+
+(sec-boussinesq)=
 ## Boussinesq Approximation, Equation of State, Density Variations
 
 The equation which relates pressure, temperature and density is known as
@@ -149,6 +236,7 @@ variations might be large -- the fluid domains must be considered
 separately if we still want to assume small density changes due to 
 temperature.
 
+(sec-eulerian-lagrangian)=
 ## Fluid Motion: Eulerian v. Lagrangian
 
 We have seen the $\mathbf{v} \cdot \nabla$ operator a number of times
@@ -248,6 +336,139 @@ distinct advantages. The computer can often track the distorted
 coordinate system far better than it can handle successive applications
 of the $\mathbf{v} \cdot \nabla$ operator at a fixed point in space. We
 will return to this point later.
+
+(sec-streamlines)=
+### Streamlines, particle paths and streaklines
+
+How do we draw a velocity field? There are three kinds of line, and they answer different questions.
+
+A **streamline** is a curve that is everywhere parallel to the velocity at one instant. It is a picture of the
+velocity field at that instant, like the field lines of a magnetic field. A **particle path** (or trajectory) is the
+curve traced out over time by one element of fluid, which a small neutrally buoyant float would follow. A
+**streakline** is the line formed at one instant by all the elements that have passed through a given point, the line
+of dye released from a fixed nozzle. In steady flow the three are the same. In unsteady flow they differ, and they
+can differ a great deal.
+
+::::{figure}
+:label: fig-streamline-tangent
+```{image} ../Images/Diagrams/streamline-tangent.svg
+:alt: A curved streamline with two nearby points P and Q on it. At P, a velocity arrow v is drawn tangent to the curve, and the short step from P to Q, labelled d x, lies along the same direction.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/streamline-tangent-dark.svg
+:alt: A curved streamline with two nearby points P and Q on it. At P, a velocity arrow v is drawn tangent to the curve, and the short step from P to Q, labelled d x, lies along the same direction.
+:class: hidden dark:block
+```
+A streamline is tangent to the velocity at every point, so a short step $d\mathbf{x}$ along it is parallel to
+$\mathbf{v}$.
+::::
+
+A short step $d\mathbf{x} = (dx, dy, dz)$ along a streamline is parallel to the velocity $\mathbf{v} = (u, v, w)$
+([](#fig-streamline-tangent)), so $d\mathbf{x} \times \mathbf{v} = 0$, or
+
+```{math}
+:label: eq-streamlines
+\frac{dx}{u} = \frac{dy}{v} = \frac{dz}{w}
+```
+
+with the velocity evaluated at one instant. These are two differential equations (the two independent equalities),
+and their solutions are the streamlines. A particle path is the solution of
+
+$$
+\frac{d \mathbf{x}}{d t} = \mathbf{v}(\mathbf{x}, t)
+$$
+
+from a given starting point, which needs the velocity field at all times along the way. In a calculation this is
+usually the hard part: the velocity field is the main unknown. The particle methods of [](../Part4-NumericalMethods/survey-of-methods.md)
+integrate exactly these equations for many points at once.
+
+::::{figure}
+:label: fig-streamlines-constriction
+```{image} ../Images/Diagrams/streamlines-constriction.svg
+:alt: Steady flow from left to right through a channel whose walls narrow in the middle. Five streamlines crowd together through the narrows and spread apart again beyond them. Velocity arrows are short where the channel is wide and long in the narrows.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/streamlines-constriction-dark.svg
+:alt: Steady flow from left to right through a channel whose walls narrow in the middle. Five streamlines crowd together through the narrows and spread apart again beyond them. Velocity arrows are short where the channel is wide and long in the narrows.
+:class: hidden dark:block
+```
+Steady flow through a constriction. The streamlines crowd together where the channel narrows, and the fluid is
+fastest there.
+::::
+
+In steady flow through a constriction ([](#fig-streamlines-constriction)), the streamlines are fixed, the particle
+paths follow them, and each element speeds up into the narrows and slows down beyond, as the stream tube argument of
+[](#sec-incompressible-flow) requires.
+
+:::{note} Worked example: streamlines of a rotating fluid
+:class: dropdown
+
+Find the streamlines of $\mathbf{v} = (-\Omega y, \Omega x, 0)$, where $\Omega$ is a constant.
+
+[](#eq-streamlines) gives
+
+$$
+\frac{dx}{-\Omega y} = \frac{dy}{\Omega x} = \frac{dz}{0}
+$$
+
+The first pair gives $x \, dx + y \, dy = 0$, so $x^2 + y^2 = c^2$, and the last term says that $dz = 0$ along a
+streamline, so $z$ is constant. The streamlines are circles about the $z$ axis. The flow is steady, so these circles
+are also the particle paths. The velocity can be written $\mathbf{v} = \Omega \hat{\mathbf{z}} \times \mathbf{x}$, the
+velocity of a body rotating rigidly about the $z$ axis at the rate $\Omega$ (see the rotating tank in
+[](#sec-euler-equation)).
+:::
+
+(sec-cylindrical-polars)=
+## Equations of motion in cylindrical polar coordinates
+
+Models of the mantle are often drawn in an annulus, and pipes and conduits are round, so we often need the equations
+in cylindrical polar coordinates $(r, \theta, z)$, with velocity components $(v_r, v_\theta, v_z)$. The extra work
+comes from the unit vectors: $\hat{\mathbf{z}}$ is fixed, but $\hat{\mathbf{r}}$ and $\hat{\boldsymbol{\theta}}$ turn
+as a fluid element moves around the axis, at the rate $\dot\theta = v_\theta / r$,
+
+$$
+\frac{d \hat{\mathbf{r}}}{d t} = \dot\theta \, \hat{\boldsymbol{\theta}}, \qquad
+\frac{d \hat{\boldsymbol{\theta}}}{d t} = -\dot\theta \, \hat{\mathbf{r}}
+$$
+
+Differentiating $\mathbf{v} = v_r \hat{\mathbf{r}} + v_\theta \hat{\boldsymbol{\theta}} + v_z \hat{\mathbf{z}}$
+following the fluid gives the acceleration
+
+$$
+\frac{D \mathbf{v}}{D t} =
+    \left( \frac{D v_r}{D t} - \frac{v_\theta^2}{r} \right) \hat{\mathbf{r}} +
+    \left( \frac{D v_\theta}{D t} + \frac{v_r v_\theta}{r} \right) \hat{\boldsymbol{\theta}} +
+    \frac{D v_z}{D t} \hat{\mathbf{z}}
+$$
+
+where, acting on a scalar,
+
+$$
+\frac{D}{D t} = \frac{\partial}{\partial t} + v_r \frac{\partial}{\partial r} +
+    \frac{v_\theta}{r} \frac{\partial}{\partial \theta} + v_z \frac{\partial}{\partial z}
+$$
+
+The term $-v_\theta^2 / r$ is the centripetal acceleration of an element moving in a circle, and $v_r v_\theta / r$ is
+the change in azimuthal velocity of an element that moves outward while turning. Euler's equation in cylindrical
+polars is then
+
+$$
+\begin{aligned}
+\frac{D v_r}{D t} - \frac{v_\theta^2}{r} &= -\frac{1}{\rho} \frac{\partial p}{\partial r} + F_r \\
+\frac{D v_\theta}{D t} + \frac{v_r v_\theta}{r} &= -\frac{1}{\rho r} \frac{\partial p}{\partial \theta} + F_\theta \\
+\frac{D v_z}{D t} &= -\frac{1}{\rho} \frac{\partial p}{\partial z} + F_z
+\end{aligned}
+$$
+
+with body force per unit mass $(F_r, F_\theta, F_z)$, and the incompressibility condition is
+
+$$
+\frac{1}{r} \frac{\partial (r v_r)}{\partial r} + \frac{1}{r} \frac{\partial v_\theta}{\partial \theta} +
+    \frac{\partial v_z}{\partial z} = 0
+$$
+
+(see [Exercise 8](#sec-navier-stokes-exercises)). The viscous terms add further curvature terms, which are listed in
+the standard texts, for example @batchelor1967.
 
 ## Reading Material
 
@@ -393,4 +614,42 @@ b) Magma flow in a dike: $U = 1$ m/s, $L = 1$ m, $\nu = 10^3$ m$^2$/s
 c) Core convection: $U = 0.1$ mm/s, $L = 3000$ km, $\nu = 10^{-6}$ m$^2$/s
 
 Comment on whether inertial effects are important in each case.
+
+### Exercise 11: Streamlines of a stagnation-point flow {sup}`★`
+
+Find the streamlines of the velocity field $\uv = (\alpha x, -\alpha y, 0)$, where $\alpha$ is a constant, and
+sketch them for $\alpha > 0$. Where in a convecting mantle might a flow like this be found?
+
+### Exercise 12: Particle paths {sup}`★`
+
+Find the particle paths for the velocity field $\uv = (e^{-t} z, 0, 0)$, for an element of fluid that starts at
+$(x_0, y_0, z_0)$ at $t = 0$. How far does it travel altogether?
+
+### Exercise 13: Streamlines and particle paths in unsteady flow {sup}`★`
+
+Consider the unsteady flow $\uv = (u_0, kt, 0)$, where $u_0$ and $k$ are positive constants.
+
+a) Show that the streamlines are straight lines, and sketch them at two different times.
+
+b) Show that an element of fluid follows a parabolic path.
+
+### Exercise 14: Rigid rotation
+
+Show that $\uv = \Omega \, \hat{\mathbf{z}} \times \mathbf{x}$ describes rotation about the $z$ axis at the rate
+$\Omega$, and that it does not change the shape of any element of fluid.
+
+**Hint**: a flow that does not change shape has zero strain rate ([](#sec-strain-rate)).
+
+### Exercise 15: Volume flux in a stream
+
+A broad, shallow stream is 8 m wide and 0.5 m deep, with a mean speed of 1 m s$^{-1}$.
+
+a) What is its volume flux, in m$^3$ s$^{-1}$?
+
+b) It enters a pool 3 m deep and 6 m wide. What is its mean speed there?
+
+c) It leaves the pool over a waterfall as a single column of water, falling at 10 m s$^{-1}$ at the base. What is the
+diameter of the column at the base?
+
+d) Is the column wider or narrower at the top of the fall than at the base? Why?
 

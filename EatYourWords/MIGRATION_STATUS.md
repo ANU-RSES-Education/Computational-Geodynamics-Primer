@@ -25,6 +25,8 @@ Ready to migrate with minimal restyling.
 
 ### Part 2: Python Tutorials
 
+**Not migrated (decided 2026-12-09):** the tutorials are general Python material and are left out of the book.
+
 **Introduction to Python**:
 - 0-StartHere.md
 - Introduction2Python/1-IntroductionToJupyterNotebooks.md
@@ -80,6 +82,16 @@ Ready to migrate with minimal restyling.
 ## EatYourWords/latex_originals/ICFM/ (Multi-author Incompressible Fluid Mechanics)
 
 More complex material, requires significant rework due to multiple authors and LaTeX format.
+
+**Approach (decided 2026-12-09):** merged into the existing chapters rather than added as separate chapters. Text is
+redrafted and figures redrawn in the house style.
+
+- Ch 1 (kinematics, continuity) `[MERGED]` → incompressible flow and stream tubes in `Part1-Fundamentals/conservation-laws.md`; strain rate and vorticity, streamlines/particle paths/streaklines and the chapter's exercises in `Part2-FluidDynamics/navier-stokes.md`
+- Ch 2 (equation of motion) `[MERGED]` → pressure, hydrostatics, Archimedes, Euler's equation, dynamic pressure in `conservation-laws.md`; boundary conditions and cylindrical polars in `navier-stokes.md` (its exercises were already in `navier-stokes.md`)
+- Ch 3 (steady inviscid flows) → `Part2-FluidDynamics/inviscid-flows.md`
+- Ch 4 (vortex motion): not yet merged
+- Ch 5 (one-dimensional viscous flows) → `Part5-Computational/Benchmarks/analytical-solutions.md`
+- Ch 6 (boundary layers), Ch 7 (flow past a cylinder): not yet merged
 
 ### Chapter 1: Fluid Flow and Conservation of Mass
 - **Section 1.1**: Description of fluid flow
