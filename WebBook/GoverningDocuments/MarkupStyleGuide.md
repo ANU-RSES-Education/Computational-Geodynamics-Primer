@@ -8,16 +8,16 @@ This guide covers the **technical aspects of formatting content** using MyST mar
 - Use descriptive, lowercase filenames with hyphens
 - Examples: `heat-conduction.md`, `stokes-equation.md`
 - Avoid: `HeatConduction.md`, `heat_conduction.md`, `chapter1.md`
-- **File names must be unique across the whole book.** MyST takes a page's URL from its file name, not its folder: `Part4-NumericalMethods/fem-introduction.md` is published at `/fem-introduction`.
+- **File names must be unique across the whole book.** MyST takes a page's URL from its file name, not its folder: `Part5-NumericalMethods/fem-introduction.md` is published at `/fem-introduction`.
 - Do not rename a published page without checking who links to it; the Part IV pages are cited from outside the book.
 
 ### File Location
 - Place chapter files in appropriate subdirectories:
   - `Part1-Fundamentals/` - Mathematical foundations
-  - `Part2-FluidDynamics/` - Fluid dynamics theory
-  - `Part3-Geodynamics/` - Geodynamic applications
-  - `Part4-NumericalMethods/` - Numerical methods
-  - `Part5-Computational/` - Computational exercises
+  - `Part3-FluidDynamics/` - Fluid dynamics theory
+  - `Part4-Geodynamics/` - Geodynamic applications
+  - `Part5-NumericalMethods/` - Numerical methods
+  - `Part6-Computational/` - Computational exercises
   - `DraftMaterial/` - Work in progress (temporary)
 - A page appears in the book only once it is listed under `toc` in `WebBook/myst.yml`.
 

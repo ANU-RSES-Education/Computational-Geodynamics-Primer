@@ -38,11 +38,12 @@ WebBook/
   myst.yml                  table of contents, maths macros, site options
   static/primer.css         site styling (adapted from UWTN's uwtn.css)
   index.md                  landing page
-  Part1-Fundamentals/       Part I    (placeholder)
-  Part2-FluidDynamics/      Part II
-  Part3-Geodynamics/        Part III  (placeholder; tectonics + convection planned)
-  Part4-NumericalMethods/   Part IV   numerics and finite elements
-  Part5-Computational/      Part V    benchmarks
+  Part1-Fundamentals/       Part I    conservation laws
+  Part2-SolidMechanics/     Part II   (placeholder)
+  Part3-FluidDynamics/      Part III
+  Part4-Geodynamics/        Part IV   tectonics + convection
+  Part5-NumericalMethods/   Part V    numerics and finite elements
+  Part6-Computational/      Part VI   benchmarks
   DraftMaterial/            migrated drafts waiting to be placed
   Images/Diagrams/          figures; sources in Images/Diagrams/src/
   GoverningDocuments/       writing, markup and accessibility guides (not built)
@@ -53,11 +54,11 @@ jupyterlite/                JupyterLite site (separate workflow)
 
 ## URLs come from file names
 
-MyST publishes `Part4-NumericalMethods/fem-introduction.md` at
+MyST publishes `Part5-NumericalMethods/fem-introduction.md` at
 `/fem-introduction`: the directory is ignored. Consequences:
 
 - File names must be unique across the book.
-- Part IV pages (`numerical-methods`, `time-integration`, `survey-of-methods`,
+- Part V pages (`numerical-methods`, `time-integration`, `survey-of-methods`,
   `fem-introduction`, `fem-practice`, `solvers`) are cited from outside the
   book. Do not rename them.
 - A new page is invisible until it is added to `toc` in `WebBook/myst.yml`.
@@ -124,7 +125,7 @@ announcing phrases, stop when the question is answered. The UWTN phrase
 checker runs on any file, given a path relative to the current directory:
 
 ```bash
-pixi run python -I ~/+Underworld/underworld-technical-notes/scripts/check_style.py WebBook/Part4-NumericalMethods/fem-introduction.md
+pixi run python -I ~/+Underworld/underworld-technical-notes/scripts/check_style.py WebBook/Part5-NumericalMethods/fem-introduction.md
 ```
 
 ## Source material and copyright

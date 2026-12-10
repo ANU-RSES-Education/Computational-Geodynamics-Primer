@@ -325,7 +325,7 @@ down at the speed $V$ and widens as $T^{1/2}$.
 
 The exact solutions above are benchmarks for a numerical solver. Underworld3 has solvers for the steady Darcy
 equation [](#eq-groundwater-steady), the transient equation [](#eq-groundwater-transient) and the Richards equation
-[](#eq-richards), all built on the same finite-element machinery as its Stokes solver ([](../Part4-NumericalMethods/fem-practice.md)).
+[](#eq-richards), all built on the same finite-element machinery as its Stokes solver ([](../Part5-NumericalMethods/fem-practice.md)).
 The notebook below runs three of the problems of this chapter:
 
 1. the two-layer saturated column of [](#fig-darcy-layers);

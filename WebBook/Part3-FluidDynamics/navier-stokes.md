@@ -3,7 +3,7 @@ authors: [lm]
 numbering: {enumerator: "3.%s", title: {enabled: true, enumerator: "3"}}
 ---
 
-# Navier-Stokes Equation
+# Equations of Motion: Euler and Navier–Stokes
 
 In the previous section ([](../Part1-Fundamentals/conservation-laws.md)), we looked a very general way use conservation principles to construct equations describing how sources, fluxes and material transport of varous quantities balance one another through time. This approach can also be used to generate conservation equations for additional physical variables
 (for example, angular momentum, electric current). 
@@ -11,14 +11,175 @@ In the previous section ([](../Part1-Fundamentals/conservation-laws.md)), we loo
 One thing is still missing, though, and that is how we express the flux term for a quantity in terms of gradients in the quantity itself. We did this without any comment in the conservation of heat energy because we used Fourier's law  $\mathbf{F} = -k \nabla T$ to express the heat flux as a linear function of the temperature gradient. This is an empirical relationship that contains a physical constant that we are not able to derive from first principles.
 This missing relationship is known as a **constitutive law**.
 
-## Viscosity
+Conservation of momentum ([](#eq-momcons3)) gives the acceleration of an element of material in terms of the forces
+on it,
+
+$$
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
+    \nabla \cdot \boldsymbol{\sigma} - \rho g \hat{\mathbf{z}}
+$$
+
+and conservation of mass, for an incompressible fluid ([](#eq-incompressible)), constrains the velocity,
+
+$$
+\nabla \cdot \mathbf{v} = 0
+$$
+
+These hold for any material. What makes them equations for a fluid is the constitutive law that gives the stress
+$\boldsymbol{\sigma}$ in terms of the motion. This chapter builds it up in three steps: a fluid at rest, which carries
+only a pressure; a moving fluid without friction, which gives Euler's equation; and a viscous fluid, which gives the
+Navier–Stokes equation.
+
+(sec-pressure)=
+## A fluid at rest: pressure
+
+What distinguishes a fluid from a solid? A solid at rest can carry a shear stress: a drawn bow holds its shape. A
+fluid at rest cannot. However small a shear stress is applied, the fluid flows, and it flows until the stress is
+removed. The frictional stresses that resist this flow appear only once the fluid is moving; they are described by
+the viscosity ([](#sec-viscosity)). In a fluid at rest, then, the traction on every
+surface is normal to it, and the same in every direction about a point (as we find by balancing the forces on a small
+tetrahedron with three faces normal to the axes and one slanting face). The stress is isotropic,
+
+$$
+\sigma_{ij} = -p \, \delta_{ij}
+$$
+
+where $p$ is the **pressure**. The minus sign makes the pressure positive when the fluid is in compression: the
+pressure pushes inward on any surface, while a positive (tensile) stress pulls outward.
+
+::::{figure}
+:label: fig-pressure-gradient
+```{image} ../Images/Diagrams/pressure-gradient-force.svg
+:alt: A thin cylinder of fluid lying along a direction s, of length delta s and cross-sectional area A. A force arrow pA pushes on the left end, and a force arrow (p plus delta p) A pushes back on the right end.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/pressure-gradient-force-dark.svg
+:alt: A thin cylinder of fluid lying along a direction s, of length delta s and cross-sectional area A. A force arrow pA pushes on the left end, and a force arrow (p plus delta p) A pushes back on the right end.
+:class: hidden dark:block
+```
+The force on a thin cylinder of fluid lying along $s$. Pressure acts normal to every surface, so the curved wall
+contributes nothing along $s$, and the net force is the difference between the pressures on the two ends.
+::::
+
+A uniform pressure exerts no net force on an element of fluid: it pushes equally on every side. Only a change in
+pressure from place to place does. Take a thin cylinder of fluid of length $\delta s$ and cross-section $A$
+([](#fig-pressure-gradient)). The pressure on the curved wall has no component along $s$, and the net force along $s$
+from the two ends is
+
+$$
+p A - (p + \delta p) A = -\frac{\partial p}{\partial s} \, A \, \delta s = -\frac{\partial p}{\partial s} \, \delta V
+$$
+
+The pressure therefore exerts a force $-\nabla p$ per unit volume, directed from high pressure to low pressure; this
+is what $\nabla \cdot \boldsymbol{\sigma}$ becomes when $\sigma_{ij} = -p \delta_{ij}$.
+
+In a fluid at rest this force must balance the weight of the fluid, $-\rho g \hat{\mathbf{z}}$ per unit volume, with
+$z$ pointing upward. The horizontal components give $\partial p / \partial x = \partial p / \partial y = 0$, so the
+surfaces of equal pressure are horizontal, and the vertical component is the **hydrostatic equation**,
+
+```{math}
+:label: eq-hydrostatic
+\frac{d p}{d z} = -\rho g
+```
+
+For a fluid of constant density, the pressure increases linearly with depth $d$ below a surface where $p = p_0$,
+
+$$
+p = p_0 + \rho g d
+$$
+
+In the Earth the same balance gives the **lithostatic pressure**: about 3 GPa at a depth of 100 km in rock with a
+density of 3300 kg m$^{-3}$.
+
+Summing the pressure over the surface of a body immersed in a fluid at rest gives **Archimedes' principle**: the net
+force is upward and equal to the weight of the fluid the body displaces. A body lighter than the fluid it displaces
+rises, and one that is heavier sinks. Buoyancy drives both thermal convection and the rise of diapirs (see
+[](./stokes-flow-applications.md)), and the same balance, applied to blocks of lithosphere
+floating on the mantle, is isostasy.
+
+(sec-euler-equation)=
+## A fluid without friction: Euler's equation
+
+A moving fluid resists deformation by friction, but the simplest model of a moving fluid ignores friction
+altogether and keeps only the pressure, $\sigma_{ij} = -p \delta_{ij}$, even when the fluid moves. Then
+$\nabla \cdot \boldsymbol{\sigma} = -\nabla p$, and [](#eq-momcons3) becomes **Euler's equation**,
+
+```{math}
+:label: eq-euler
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
+    -\nabla p - \rho g \hat{\mathbf{z}}
+```
+
+These are three equations for four unknowns, the three components of velocity and the pressure. The fourth equation
+is conservation of mass, which for an incompressible fluid is [](#eq-incompressible). Euler's equation is the starting
+point for flows in which friction does not matter, such as the inviscid flows of
+[](./inviscid-flows.md). It is difficult to solve because of the term
+$(\mathbf{v} \cdot \nabla) \mathbf{v}$, which is non-linear in the velocity: if $\mathbf{v}_1$ and $\mathbf{v}_2$ are
+two solutions, $\mathbf{v}_1 + \mathbf{v}_2$ is in general not a solution, and the methods that build solutions by
+adding simple ones together do not apply.
+
+:::{note} Worked example: a rotating tank of water
+:class: dropdown
+
+A tank of water turns at a constant rate $\Omega$ about a vertical axis, and the water turns with it, so that
+$\mathbf{v} = (-\Omega y, \Omega x, 0)$. What is the pressure in the water, and what shape is its surface?
+
+The flow is kinematically possible, because
+$\nabla \cdot \mathbf{v} = \partial(-\Omega y)/\partial x + \partial(\Omega x)/\partial y = 0$. It is steady, so
+Euler's equation is $\rho (\mathbf{v} \cdot \nabla) \mathbf{v} = -\nabla p - \rho g \hat{\mathbf{z}}$. Here
+$(\mathbf{v} \cdot \nabla) \mathbf{v} = (-\Omega^2 x, -\Omega^2 y, 0)$, the centripetal acceleration, and the three
+components are
+
+$$
+\frac{\partial p}{\partial x} = \rho \Omega^2 x, \qquad
+\frac{\partial p}{\partial y} = \rho \Omega^2 y, \qquad
+\frac{\partial p}{\partial z} = -\rho g
+$$
+
+Integrating the first gives $p = \tfrac{1}{2} \rho \Omega^2 x^2$ plus an arbitrary function of $y$ and $z$, and
+likewise for the others. The only function consistent with all three is
+
+$$
+p = p_0 + \tfrac{1}{2} \rho \Omega^2 (x^2 + y^2) - \rho g z
+$$
+
+where $p_0$ is the pressure at the origin. If the origin is on the free surface at the axis, the surface is where
+$p = p_0$, which is the paraboloid
+
+$$
+z = \frac{\Omega^2}{2 g} r^2, \qquad r^2 = x^2 + y^2
+$$
+
+The pressure gradient pushes each element of water toward the axis and supplies the centripetal force that keeps it
+turning in a circle.
+:::
+
+(sec-dynamic-pressure)=
+### Dynamic pressure
+
+When the fluid is at rest, Euler's equation reduces to the hydrostatic balance $0 = -\nabla p_0 - \rho g \hat{\mathbf{z}}$,
+which defines the hydrostatic pressure $p_0$. If the density is uniform, we can subtract this balance from
+[](#eq-euler):
+
+$$
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) = -\nabla (p - p_0) = -\nabla p_d
+$$
+
+The **dynamic pressure** $p_d = p - p_0$ is the part of the pressure associated with the motion; gravity has
+disappeared from the equation along with the hydrostatic part. In the mantle the hydrostatic (lithostatic) part is
+gigapascals and the dynamic part is far smaller, but only the dynamic part drives the flow. Where the density varies,
+as it does in thermal convection, gravity cannot be removed completely: what remains is the buoyancy of the density
+differences ([](#sec-boussinesq)).
+
+(sec-viscosity)=
+## A viscous fluid: the Navier–Stokes equation
 
 When one block slides over another, friction resists the motion, and there is a threshold: below a limiting
 tangential force, the block does not move at all. Layers of fluid sliding over one another also feel friction, but
 with no threshold. A fluid cannot carry a shear stress at rest ([](#sec-pressure)), so the frictional stress in a
 fluid depends on how fast it is deforming, not on how far it has deformed. Some materials do have a threshold, a yield
 stress, below which they do not flow; paint and wet concrete are examples, and so is rock near the Earth's surface,
-which fails on faults ([](../Part3-Geodynamics/stress-and-faulting.md)).
+which fails on faults ([](../Part4-Geodynamics/stress-and-faulting.md)).
 
 (sec-strain-rate)=
 ### Strain rate and vorticity
@@ -138,7 +299,7 @@ walls ([](#sec-boundary-layers)); in the mantle it is everything, and the accele
 
 Exact solutions of [](#eq-navstokes) are rare. The simplest are flows in which the velocity has one component and
 varies in one direction, such as shear between moving plates and pressure-driven flow in a channel. The non-linear
-term vanishes in these flows, and the solutions are collected in [](../Part5-Computational/Benchmarks/analytical-solutions.md),
+term vanishes in these flows, and the solutions are collected in [](../Part6-Computational/Benchmarks/analytical-solutions.md),
 where they serve as tests for numerical codes.
 
 (sec-boundary-conditions)=
@@ -379,7 +540,7 @@ $$
 $$
 
 from a given starting point, which needs the velocity field at all times along the way. In a calculation this is
-usually the hard part: the velocity field is the main unknown. The particle methods of [](../Part4-NumericalMethods/survey-of-methods.md)
+usually the hard part: the velocity field is the main unknown. The particle methods of [](../Part5-NumericalMethods/survey-of-methods.md)
 integrate exactly these equations for many points at once.
 
 ::::{figure}

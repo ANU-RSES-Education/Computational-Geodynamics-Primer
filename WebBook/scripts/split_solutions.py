@@ -14,12 +14,12 @@ import pathlib
 import re
 
 CHAPTERS = [  # book order
-    ("Part2-FluidDynamics/navier-stokes.md", "navier-stokes"),
-    ("Part2-FluidDynamics/inviscid-flows.md", "inviscid-flows"),
-    ("Part2-FluidDynamics/nondimensional-equations.md", "nondimensional-equations"),
-    ("Part3-Geodynamics/stress-and-faulting.md", "stress-and-faulting"),
-    ("Part3-Geodynamics/rayleigh-benard-convection.md", "rayleigh-benard-convection"),
-    ("Part5-Computational/Benchmarks/analytical-solutions.md", "analytical-solutions"),
+    ("Part3-FluidDynamics/navier-stokes.md", "navier-stokes"),
+    ("Part3-FluidDynamics/inviscid-flows.md", "inviscid-flows"),
+    ("Part3-FluidDynamics/nondimensional-equations.md", "nondimensional-equations"),
+    ("Part4-Geodynamics/stress-and-faulting.md", "stress-and-faulting"),
+    ("Part4-Geodynamics/rayleigh-benard-convection.md", "rayleigh-benard-convection"),
+    ("Part6-Computational/Benchmarks/analytical-solutions.md", "analytical-solutions"),
 ]
 OPEN = re.compile(r"^(:{3,})\{")
 SOL = re.compile(r"^(:{3,})\{tip\}\s*Solution to Exercise\s+(\d+)\s*:?\s*(.*)$")

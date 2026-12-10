@@ -317,7 +317,7 @@ Each chapter includes:
 ### High Priority (Implement Now):
 
 1. **Extract ALL Exercises from Chapter 5**
-   - Add to `Part5-Computational/`
+   - Add to `Part6-Computational/`
    - Create Jupyter notebooks for each
    - These are perfect benchmark problems
 
@@ -412,7 +412,7 @@ Calculate the deviatoric stress tensor for...
 
 ### Immediate (This Session):
 
-- [ ] Create `Benchmarks/` directory under `Part5-Computational/`
+- [ ] Create `Benchmarks/` directory under `Part6-Computational/`
 - [ ] Extract exercises from ICFM Chapter 5
 - [ ] Create template for exercise sections
 - [ ] Add exercises to 2-3 existing chapters as examples
