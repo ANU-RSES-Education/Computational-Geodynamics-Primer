@@ -8,6 +8,80 @@ authors: [lm]
 Worked solutions to the exercises marked {sup}`★` in each chapter, in the order
 the chapters appear in the book. Try the exercise before reading the solution.
 
+(sol-elasticity)=
+## Stress, Strain and Elasticity
+
+Exercises: [](#sec-elasticity-exercises).
+
+### Exercise 1: Rotation without Strain
+
+The only non-zero components of the displacement gradient are $\partial u_x / \partial y = -\theta$ and
+$\partial u_y / \partial x = \theta$. The strain is the symmetric part,
+$\varepsilon_{xy} = \tfrac{1}{2}(-\theta + \theta) = 0$, and the diagonal components are zero too, so
+$\boldsymbol{\varepsilon} = 0$. The rotation tensor has $\omega_{yx} = \tfrac{1}{2}(\theta + \theta) = \theta$ and
+$\omega_{xy} = -\theta$: the whole displacement gradient is rotation. This is why the stress, which must not change when
+a solid is turned without being deformed, can depend only on the strain.
+
+### Exercise 2: Moduli from the Uniaxial Test
+
+By symmetry $\varepsilon_{xx} = \varepsilon_{yy}$, so $\varepsilon_{kk} = 2\varepsilon_{xx} + \varepsilon_{zz}$. The
+sides are free, so
+
+$$
+\sigma_{xx} = \lambda (2\varepsilon_{xx} + \varepsilon_{zz}) + 2\mu \varepsilon_{xx} = 0
+\quad \Rightarrow \quad
+\varepsilon_{xx} = -\frac{\lambda}{2(\lambda + \mu)} \varepsilon_{zz}
+$$
+
+which gives $\nu = -\varepsilon_{xx}/\varepsilon_{zz} = \lambda / 2(\lambda + \mu)$. The axial stress is
+
+$$
+\sigma_{zz} = \lambda (2\varepsilon_{xx} + \varepsilon_{zz}) + 2\mu \varepsilon_{zz}
+    = \left( \frac{\lambda \mu}{\lambda + \mu} + 2\mu \right) \varepsilon_{zz}
+    = \frac{\mu (3\lambda + 2\mu)}{\lambda + \mu} \, \varepsilon_{zz}
+$$
+
+so $E = \mu (3\lambda + 2\mu)/(\lambda + \mu)$. With $\nu = \tfrac{1}{4}$, $4\lambda = 2(\lambda + \mu)$ and
+$\lambda = \mu$.
+
+### Exercise 3: Stress in a Sedimentary Basin
+
+a) $\sigma_{zz} = -\rho g z = -2400 \times 9.81 \times 4000 = -94$ MPa. With $\nu = 0.2$,
+$\nu / (1 - \nu) = 0.25$, so $\sigma_{xx} = \sigma_{yy} = -24$ MPa. The differential stress is 71 MPa.
+
+b) Both stresses increase linearly with depth, the horizontal one at a quarter of the rate of the vertical one; in a
+lithostatic state the two lines would coincide. With $\nu = 0.4$, $\nu / (1 - \nu) = 2/3$: the horizontal stress at
+4 km rises to $-63$ MPa and the differential stress falls to 31 MPa. A rock with a Poisson's ratio closer to
+$\tfrac{1}{2}$ resists changes of volume more strongly relative to changes of shape, and its stress state is closer to
+lithostatic.
+
+### Exercise 4: Columnar Joints
+
+The flow cracks when $E \alpha \Delta T / (1 - \nu) = 10$ MPa, that is when
+
+$$
+\Delta T = \frac{(1 - \nu) \times 10^7}{E \alpha} = \frac{0.75 \times 10^7}{7 \times 10^{10} \times 3 \times 10^{-5}}
+    \approx 4 \text{ K}
+$$
+
+A few degrees of cooling is enough. The thermal tension acts parallel to the cooling surface, and a crack opens
+perpendicular to the greatest tension, so the cracks are perpendicular to the surface. As the cooling front moves into
+the flow, the cracks grow with it, and the flow is divided into long columns perpendicular to its upper and lower
+surfaces.
+
+### Exercise 5: Moduli of the Upper Mantle
+
+$$
+\mu = \rho V_S^2 = 3380 \times (4450)^2 = 67 \text{ GPa}, \qquad
+\lambda + 2\mu = \rho V_P^2 = 3380 \times (8000)^2 = 216 \text{ GPa}
+$$
+
+so $\lambda = 82$ GPa and $K = \lambda + \tfrac{2}{3}\mu = 127$ GPa. Then
+$\nu = \lambda / 2(\lambda + \mu) = 0.28$ and $E = 2\mu (1 + \nu) = 171$ GPa, as in the table. These are dynamic
+moduli at a pressure of about 3 GPa and a temperature above 1000 °C. Olivine at room temperature and pressure has
+$\mu \approx 78$ GPa and $K \approx 129$ GPa: at 100 km the softening by temperature outweighs the stiffening by
+pressure, most of all in shear.
+
 (sol-navier-stokes)=
 ## Navier-Stokes Equation
 

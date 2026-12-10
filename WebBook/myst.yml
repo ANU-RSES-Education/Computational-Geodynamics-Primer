@@ -17,6 +17,10 @@ project:
       orcid: 0000-0002-1846-0254
       affiliations:
         - Washington State University
+    - id: ij
+      name: Ian Jackson
+      affiliations:
+        - The Australian National University
   github: https://github.com/ANU-RSES-Education/Computational-Geodynamics-Primer
   license: CC0-1.0   # matches LICENSE at the repository root
   bibliography:
@@ -34,6 +38,8 @@ project:
     - file: Part2-SolidMechanics/solid-mechanics.md
       children:
         - file: Part2-SolidMechanics/elasticity.md
+        - file: Part2-SolidMechanics/lithospheric-flexure.md
+        - file: Part2-SolidMechanics/faults-and-cracks.md
     - file: Part3-FluidDynamics/fluid-dynamics.md
       children:
         - file: Part3-FluidDynamics/navier-stokes.md
@@ -42,6 +48,7 @@ project:
         - file: Part3-FluidDynamics/stokes-flow-applications.md
         - file: Part3-FluidDynamics/porous-flow.md
         - file: Part3-FluidDynamics/viscoelastic-flow.md
+        - file: Part3-FluidDynamics/earth-materials.md
     - file: Part4-Geodynamics/geodynamics.md
       children:
         - file: Part4-Geodynamics/stress-and-faulting.md

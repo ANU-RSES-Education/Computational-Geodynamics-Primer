@@ -28,3 +28,7 @@ then specialises them to the slow, viscous flows that matter for the Earth.
   unsaturated soils, with benchmarks for Underworld3.
 - [Viscoelastic flow](viscoelastic-flow.md) (coming soon) combines
   elastic and viscous behaviour in a Maxwell material.
+- [Earth materials](earth-materials.md) (coming soon, by Ian Jackson) describes
+  how rocks actually deform: elasticity and the equation of state,
+  anelasticity and seismic attenuation, creep, and the brittle–ductile
+  transition.

@@ -142,9 +142,18 @@ for a specific source. Documents elsewhere are often co-authored.
 - `EatYourWords/latex_originals/ICFM/` — multi-author Monash fluid mechanics
   notes, substantially rewritten by Louis. Usable, but text must be redrafted
   and every figure redrawn. Overlap analysis in `ICFM-Review.md`.
-- Granted exceptions: the Mohr-circle derivation in Louis's EMSC3002 lecture
-  notes (his text only; embedded third-party figures excluded); `.svg` files in
-  EMSC3002 are © Romain Beucher, CC BY 4.0, usable with credit.
+- EMSC-3002 (github.com/ANU-RSES-Education/EMSC-3002, local clone
+  `~/+Github/EMSC3002`) and PHYS-3070 course notes are public and usable;
+  embedded third-party figures (Fossen, Billen, journal figures) are not, so
+  redraw. `.svg` files in EMSC3002 are © Romain Beucher, CC BY 4.0, usable
+  with credit.
+- `EatYourWords/IanJackson/` — Ian Jackson's EMSC4019/8019 rock-physics
+  slides (git-ignored: large, with third-party figures). Usable for chapters
+  that Ian authors (`authors: [ij]`); redraw every figure.
+
+Chapters carry their own authors in the frontmatter (`authors: [...]`, ids
+in `myst.yml`). The Moresi/Cooper names on the front page are the editors; a
+chapter drafted from a contributor's notes is authored by that contributor.
 
 ## Git and deployment
 
