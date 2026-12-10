@@ -221,8 +221,9 @@ $$
     \eta \left( \frac{\partial v_i}{\partial x_j} + \frac{\partial v_j}{\partial x_i}\right) - p\delta_{ij}
 $$
 
-(An expanded derivation for
-this is in Landau & Lifschitz[REF] and they also talk extensively about rate of volume change effects). 
+Landau and Lifshitz derive this law in more detail [@landau1987, §15], starting from the requirement that a fluid
+turning as a rigid body feels no friction. They also treat the second (bulk) viscosity, which resists changes of
+volume and which we have dropped by assuming the fluid is incompressible.
 
 If the viscosity is constant, then we can substitute the constitutive
 law into the stress-divergence term of the momentum conservation
@@ -641,7 +642,7 @@ Earth*. W. H. Freeman & Co, 5 edition, 2006. URL
 <http://bcs.whfreeman.com/understandingearth5e/>.
 
 L. D. Landau and E. M. Lifshitz. *Fluid Mechanics*, volume 6 of *Course
-of Theoretical Physics*. Pergamon Press, 1959.
+of Theoretical Physics*, 2nd edition. Pergamon Press, 1987.
 
 G. Schubert, D. L. Turcotte, and P. Olson. *Mantle Convection in Earth
 and Planets*. Cambridge University Press, UK, 2001.
