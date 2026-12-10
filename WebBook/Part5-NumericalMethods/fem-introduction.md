@@ -352,7 +352,7 @@ The Galerkin method can be extended to include a term which minimizes the violat
 \int_\Omega N_i R d\Omega  + \int_\Gamma N_i R_B d\Gamma = 0     \;\;\; i = 1,2,\ldots
 ```
 
-However, it does not now necessarily produce a symmetric matrix even for a symmetric operator. However, if the equation ([](#eq-galerk1) ) is integrated once by parts, it yields a symmetric form and also reduces the order of derivatives inside the integral. This means that the trial functions need be of lower order, and it makes the Galerkin formulation equivalent to the Ritz formulation.
+However, it does not now necessarily produce a symmetric matrix even for a symmetric operator. However, if the equation [](#eq-galerk1) is integrated once by parts, it yields a symmetric form and also reduces the order of derivatives inside the integral. This means that the trial functions need be of lower order, and it makes the Galerkin formulation equivalent to the Ritz formulation.
 
 Weighted residual formulations have one advantage: they can be used whether or not there exists a functional corresponding to the particular problem.  As a result is used this method is used extensively in constructing finite element methods.
 

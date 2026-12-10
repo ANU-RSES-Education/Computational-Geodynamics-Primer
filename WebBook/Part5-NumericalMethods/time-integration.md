@@ -75,7 +75,7 @@ $$
     \end{split}
 $$
 
-This is a first order difference expression for the derivative which we substitute into the original differential equation ([](#eq-ode_decay)) at the current timestep
+This is a first order difference expression for the derivative which we substitute into the original differential equation [](#eq-ode_decay) at the current timestep
 
 $$
 \frac{\theta_{n+1} - \theta_n}{\Delta t} = - k \theta_n

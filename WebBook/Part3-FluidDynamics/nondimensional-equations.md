@@ -74,9 +74,9 @@ $$
 where $\nabla p_0 = - g \rho_0$
 
 Substituting for all the existing terms in the Navier-Stokes equation
-([](#eq-navstokes)) using the equation of state for thermally
+[](#eq-navstokes) using the equation of state for thermally
 induced variation in density
-([](#eq-boussinesq-state))
+[](#eq-boussinesq-state)
 gives:
 
 $$
@@ -186,14 +186,14 @@ tells us that $\psi$ does not change due to advection -- in other words,
 contours of constant $\psi$ are streamlines of the fluid.
 
 Provided we limit ourselves to the xy plane, it is possible to think of
-equation ([](#eq-strmfn)) as
+equation [](#eq-strmfn) as
 
 $$
 \mathbf{v} = \nabla \times (\psi \hat{\mathbf{k}})
 $$
 
 This form can be used to write down the 2D axisymetric version of
-equation ([](#eq-strmfn))
+equation [](#eq-strmfn)
 
 $$
 \begin{aligned}
@@ -285,8 +285,8 @@ $$
 The latter form being the representation in Cartesian coordinates.
 
 Using this form, it is easy to show that equations
-([](#eq-vorteqn)) and
-([](#eq-psivort)) can be combined to give
+[](#eq-vorteqn) and
+[](#eq-psivort) can be combined to give
 
 ```{math}
 :label: eq-biharm
@@ -326,7 +326,7 @@ Where the first term on the right is the
 **toroidal** part of the flow, and the second
 term is the **poloidal** part. Why is this
 useful ? Let's substitute
-([](#eq-poltor)) into the Stokes' equation for a constant
+[](#eq-poltor) into the Stokes' equation for a constant
 viscosity fluid
 
 ```{math}
@@ -356,7 +356,7 @@ is a gradient operator limited to the plane perpendicular to the special
 direction, $\hat{\mathbf{z}}$.
 
 If we first take the curl of
-([](#eq-cvstokes)), and look at the $\hat{\mathbf{z}}$ direction,
+[](#eq-cvstokes), and look at the $\hat{\mathbf{z}}$ direction,
 
 $$
 \hat{\mathbf{z}} \cdot \eta \nabla \times \nabla^2 \mathbf{u} =

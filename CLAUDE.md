@@ -74,7 +74,9 @@ MyST publishes `Part5-NumericalMethods/fem-introduction.md` at
 - Equations to be referenced: a `` ```{math} `` block with `:label: eq-name`.
   Unlabelled display maths uses `$$ … $$`.
 - Cross-references: `[](#fig-name)`, `[](#eq-name)`, `[](#tbl-name)`; section
-  targets are `(sec-name)=` on the line above the heading.
+  targets are `(sec-name)=` on the line above the heading. Equation references
+  render with their own parentheses, so write `[](#eq-name)`, never
+  `([](#eq-name))`.
 - Citations: `@key` or `[@key]`, keys in `WebBook/references.bib` or
   `geodynamics-references.bib`.
 - Admonitions: `:::{note} Title`; add `:class: dropdown` to collapse (used for

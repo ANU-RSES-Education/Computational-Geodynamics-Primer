@@ -71,7 +71,7 @@ $$
 
 is dominated by the $\partial \psi / \partial x_1$ since all others are
 the product of small terms. (Since we also know that $\psi \sim \theta$
-from equation ([](#eq-biharm))). Therefore the energy conservation equation
+from equation [](#eq-biharm)). Therefore the energy conservation equation
 becomes
 
 $$
@@ -145,8 +145,8 @@ the form $\phi(x,z) = \Phi(z).\sin kx$ -- more generally, this is the
 fourier transform of the Laplacian operator.
 
 Eliminating $\Psi$ between
-([](#eq-psitheta1)) and
-([](#eq-psitheta2)) gives
+[](#eq-psitheta1) and
+[](#eq-psitheta2) gives
 
 $$
 \sigma \left(\frac{d^2}{d {x_2}^2 } - k^2 \right)^2 -{\rm Ra} k^2 \Theta = 
@@ -399,7 +399,7 @@ $$
 $$ 
         
 to transform
-([](#eq-difftheta)) into
+[](#eq-difftheta) into
 
 ```{math}
 :label: eq-diffode
@@ -416,7 +416,7 @@ $$
 $$
 
 Write $\phi = d\theta / d\eta$ (for convenience only) to rewrite
-([](#eq-diffode)) as 
+[](#eq-diffode) as 
 
 $$
 \begin{aligned}

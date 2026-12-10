@@ -168,7 +168,7 @@ $$
 
 which includes an extra basis function to allow the boundary condition ($u(1)={\curly g}$) to be satisfied.
 
-Substituting into ([](#eq-FEabst)) gives 
+Substituting into [](#eq-FEabst) gives 
 
 $$
 a\left( \sum_{A=1}^n c_A N_A , \sum_{B=1}^n d_B N_B \right) = 
@@ -208,7 +208,7 @@ If we simply write
     \end{split}
 ```
 
-then we have a matrix formulation immediately since ([](#eq-gal2)) now becomes
+then we have a matrix formulation immediately since [](#eq-gal2) now becomes
 
 $$
 \sum_{B=1}^n  K_{AB} d_B = F_A  \;\;\;\;\;\; A=1,2,3,\ldots
@@ -393,7 +393,7 @@ $$
 
 This allows us to define a matrix $\mathbf{B_A}$ which comes directly from the operators contained in the constitutive law.
 
-Compare this with equation ( [](#eq-FEstdform)) and, the more concrete example ([](#eq-festokes)) and we see that the stiffness matrix coefficients can be obtained from
+Compare this with equation [](#eq-FEstdform) and, the more concrete example [](#eq-festokes) and we see that the stiffness matrix coefficients can be obtained from
 
 $$
 K_{AB} = a(N_A,N_B) = \int_{\Omega} \mathbf{B}_A^T \mathbf{D} \mathbf{B}_B d\Omega

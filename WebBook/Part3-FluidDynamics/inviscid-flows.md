@@ -566,7 +566,7 @@ Superposition of these elementary solutions can model complex flows around obsta
 
 What is the flow of a uniform stream $U$ past a circular cylinder of radius $a$, and what force does the stream exert
 on the cylinder? Every element of fluid arrives from far upstream, where the stream is uniform and has no vorticity. In
-two dimensions the vorticity of each element is conserved ([](#eq-helmholtz-vorticity) has no stretching or turning
+two dimensions the vorticity of each element is conserved (the Helmholtz equation [](#eq-helmholtz-vorticity) has no stretching or turning
 term when $\boldsymbol{\omega}$ is normal to the plane of the flow), so the flow is irrotational everywhere and the
 stream function satisfies Laplace's equation outside the cylinder. In polar coordinates $(r, \theta)$ centred on the
 cylinder, with $v_r = r^{-1} \partial \psi / \partial \theta$ and $v_\theta = -\partial \psi / \partial r$ (Exercise 18),
@@ -602,7 +602,7 @@ moves at twice the stream speed over the top and bottom. These are the streamlin
 We found the velocity without the pressure, and without the non-linear momentum equation. The vorticity equation does
 not contain the pressure (the curl of a gradient is zero), and it told us the flow was irrotational; continuity, built
 into $\psi$, did the rest. The pressure follows afterwards from Bernoulli's equation, which holds everywhere in an
-irrotational flow ([](#eq-steady-irrotational-bernoulli)). On the surface,
+irrotational flow [](#eq-steady-irrotational-bernoulli). On the surface,
 
 $$
 p = p_0 + \frac{1}{2} \rho U^2 \left( 1 - 4 \sin^2\theta \right)

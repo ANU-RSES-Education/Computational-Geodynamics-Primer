@@ -53,12 +53,12 @@ flux is driven by the part of the pressure gradient that is not balanced by the 
 
 where $\eta_f$ and $\rho_f$ are the viscosity and density of the fluid. The permeability $k$ has the units of area,
 m$^2$, and belongs to the matrix alone; the fluid enters only through $\eta_f$. In a fluid at rest,
-$\GRAD p = \rho_f \mathbf{g}$ ([](#eq-hydrostatic)) and there is no flux.
+$\GRAD p = \rho_f \mathbf{g}$ [](#eq-hydrostatic) and there is no flux.
 
 [](#eq-darcy) is the Stokes equation averaged over the pores. Inertia is negligible, so the pressure gradient that
 drives the fluid is balanced by viscous resistance, which is proportional to the velocity and to the viscosity. The
 geometry of the pores fixes the constant of proportionality, $k$. For a bundle of parallel tubes of radius $a$, the
-Poiseuille solution ([](#eq-pipe-flow-solution)) gives $k = \phi a^2 / 8$ (Exercise 2): permeability scales as the
+Poiseuille solution [](#eq-pipe-flow-solution) gives $k = \phi a^2 / 8$ (Exercise 2): permeability scales as the
 square of the pore size. Real pore space is tortuous and its throats are narrower than its pores, and the
 **Kozeny–Carman** relation for a pack of grains of diameter $d$,
 
@@ -112,7 +112,7 @@ leave it, $\DIV \mathbf{q} = 0$, and with [](#eq-darcy-head)
 ```
 
 Where $K$ is uniform this is Laplace's equation, $\nabla^2 h = 0$, the equation of potential flow
-([](#eq-laplace)) with the head as the potential. Steady groundwater flow in a uniform aquifer has the same
+[](#eq-laplace) with the head as the potential. Steady groundwater flow in a uniform aquifer has the same
 streamlines as an irrotational flow. Darcy's law has no inertia, only the viscous drag of the pore walls balancing
 the pressure gradient, so there is no boundary layer and no separation.
 
@@ -168,7 +168,7 @@ which for uniform $K$ is a diffusion equation for the head, with the **hydraulic
 of pore pressure spread through rock in the same way that heat spreads by conduction, and over a distance $\ell$ they
 take a time of order $\ell^2 / D_h$. Values of $D_h$ between about $0.01$ and $10$ m$^2$ s$^{-1}$ are typical of crustal
 rocks, so a change in pressure made at a well reaches a fault a kilometre away within days to years (Exercise 4). Since
-pore pressure reduces the effective normal stress on a fault ([](#eq-effective-stress)), this is the time scale on which
+pore pressure reduces the effective normal stress on a fault [](#eq-effective-stress), this is the time scale on which
 fluid injection can trigger earthquakes away from the well.
 
 (sec-richards)=
@@ -380,7 +380,7 @@ $Ra_D > 4\pi^2$ [@horton1945; @lapwood1948] (Exercise 8). Crust with $k \gtrsim 
 of depth is above this threshold, and in the oceanic crust such circulation carries about a third of the heat lost
 through the sea floor.
 
-**Pore pressure and faulting.** Fluid pressure reduces the effective normal stress on faults ([](#eq-effective-stress)),
+**Pore pressure and faulting.** Fluid pressure reduces the effective normal stress on faults [](#eq-effective-stress),
 and its diffusion, governed by [](#eq-groundwater-transient), sets the time scale of aftershock sequences driven by
 fluids, of earthquakes induced by injection, and of the valve-like behaviour of faults that seal and then rupture as
 pressure builds beneath them.
@@ -408,7 +408,7 @@ conductivity, the Darcy flux and the average velocity of the water in the pores.
 ### Exercise 2: A bundle of tubes {sup}`★`
 
 Model a porous medium as $N$ parallel cylindrical tubes of radius $a$ per unit cross-sectional area. Use the Poiseuille
-solution for flow in a pipe ([](#eq-pipe-flow-solution)) to find the Darcy flux driven by a pressure gradient along
+solution for flow in a pipe [](#eq-pipe-flow-solution) to find the Darcy flux driven by a pressure gradient along
 the tubes, and show that the permeability is $k = \phi a^2 / 8$. Would you expect a real rock of the same porosity and
 pore size to be more or less permeable, and why?
 

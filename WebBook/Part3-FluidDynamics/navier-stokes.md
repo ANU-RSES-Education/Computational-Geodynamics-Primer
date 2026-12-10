@@ -11,7 +11,7 @@ In the previous section ([](../Part1-Fundamentals/conservation-laws.md)), we loo
 One thing is still missing, though, and that is how we express the flux term for a quantity in terms of gradients in the quantity itself. We did this without any comment in the conservation of heat energy because we used Fourier's law  $\mathbf{F} = -k \nabla T$ to express the heat flux as a linear function of the temperature gradient. This is an empirical relationship that contains a physical constant that we are not able to derive from first principles.
 This missing relationship is known as a **constitutive law**.
 
-Conservation of momentum ([](#eq-momcons3)) gives the acceleration of an element of material in terms of the forces
+Conservation of momentum [](#eq-momcons3) gives the acceleration of an element of material in terms of the forces
 on it,
 
 $$
@@ -19,7 +19,7 @@ $$
     \nabla \cdot \boldsymbol{\sigma} - \rho g \hat{\mathbf{z}}
 $$
 
-and conservation of mass, for an incompressible fluid ([](#eq-incompressible)), constrains the velocity,
+and conservation of mass, for an incompressible fluid [](#eq-incompressible), constrains the velocity,
 
 $$
 \nabla \cdot \mathbf{v} = 0
