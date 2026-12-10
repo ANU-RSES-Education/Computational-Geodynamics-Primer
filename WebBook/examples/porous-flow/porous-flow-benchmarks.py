@@ -228,12 +228,15 @@ q_B = uw.discretisation.MeshVariable("q", mesh_B, mesh_B.dim, degree=1)
 
 richards_B = uw.systems.Richards(mesh_B, psi_B, q_B, order=1, theta=1.0, degree=2)
 richards_B.petsc_options["snes_rtol"] = 1.0e-6
-richards_B.petsc_options["snes_max_it"] = 100   # Newton converges slowly here; allow more iterations
+richards_B.petsc_options["snes_max_it"] = 100
 richards_B.constitutive_model = uw.constitutive_models.DarcyFlowModel
 richards_B.constitutive_model.Parameters.permeability = gardner_K(psi_B.sym[0], Ks=Ks, alpha=alpha_B)
 richards_B.constitutive_model.Parameters.s = sympy.Matrix([0, -1]).T   # gravity
 richards_B.water_content = gardner_theta(psi_B.sym[0], theta_r=theta_r, theta_s=theta_s, alpha=alpha_B)
 richards_B.f = 0.0
+# Full Newton tangent: the default in releases after 3.2.0, where the
+# frozen (Picard) tangent converges only linearly (underworld3 #1386).
+richards_B.consistent_jacobian = True
 richards_B.add_dirichlet_bc([psi_base_B], "Bottom")
 richards_B.add_dirichlet_bc([psi_top_B], "Top")
 richards_B._v_projector.petsc_options["snes_rtol"] = 1.0e-8
@@ -337,6 +340,9 @@ richards_C.constitutive_model.Parameters.permeability = gardner_K(psi_C.sym[0], 
 richards_C.constitutive_model.Parameters.s = sympy.Matrix([0, -1]).T
 richards_C.water_content = gardner_theta(psi_C.sym[0], theta_r=theta_r, theta_s=theta_s, alpha=alpha_C)
 richards_C.f = 0.0
+# Full Newton tangent: the default in releases after 3.2.0, where the
+# frozen (Picard) tangent converges only linearly (underworld3 #1386).
+richards_C.consistent_jacobian = True
 richards_C.add_dirichlet_bc([psi_wet], "Top")
 richards_C.add_dirichlet_bc([psi_dry], "Bottom")
 richards_C._v_projector.smoothing = 1.0e-3
