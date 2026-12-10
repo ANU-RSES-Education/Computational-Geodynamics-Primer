@@ -121,7 +121,9 @@ in underworld3), including its light/blueprint pair for dark mode. Tokens are in
 ## Writing
 
 Louis rewrites all prose; drafts should get the structure and the technical
-content right so he can edit locally without restructuring. Follow
+content right so he can edit locally without restructuring. Structure and
+placement follow `WebBook/GoverningDocuments/ChapterStructureGuide.md` (stand-alone
+chapters, one home per derivation, observation first). Follow
 `WebBook/GoverningDocuments/WritingStyleGuide.md` and the voice rules in UWTN's
 `CONTRIBUTING.md` ("How the notes read"): start from the question, "we" for
 shared reasoning, describe objects literally, no rhetorical contrasts or
