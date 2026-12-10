@@ -12,5 +12,8 @@ written in terms of strain instead of strain rate.
 - [Stress, strain and elasticity](elasticity.md) (coming soon) sets out the stress and strain tensors, the elastic
   constitutive law and the equations of equilibrium.
 
+Plasticity and friction, which decide when a solid yields or slips and which govern granular materials, are planned
+for this part.
+
 The stress analysis that decides when rock breaks, and Anderson's classes of faults, are in
 [](../Part4-Geodynamics/stress-and-faulting.md).

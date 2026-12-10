@@ -27,18 +27,20 @@ $$
 
 These hold for any material. What makes them equations for a fluid is the constitutive law that gives the stress
 $\boldsymbol{\sigma}$ in terms of the motion. This chapter builds it up in three steps: a fluid at rest, which carries
-only a pressure; a moving fluid without friction, which gives Euler's equation; and a viscous fluid, which gives the
-Navier–Stokes equation.
+only a pressure; a moving fluid with no viscosity, which gives Euler's equation; and a viscous fluid, which gives
+the Navier–Stokes equation.
 
 (sec-pressure)=
 ## A fluid at rest: pressure
 
 What distinguishes a fluid from a solid? A solid at rest can carry a shear stress: a drawn bow holds its shape. A
 fluid at rest cannot. However small a shear stress is applied, the fluid flows, and it flows until the stress is
-removed. The frictional stresses that resist this flow appear only once the fluid is moving; they are described by
-the viscosity ([](#sec-viscosity)). In a fluid at rest, then, the traction on every
-surface is normal to it, and the same in every direction about a point (as we find by balancing the forces on a small
-tetrahedron with three faces normal to the axes and one slanting face). The stress is isotropic,
+removed. Once it is moving, the fluid resists the motion: layers sliding past one another exert shear stresses on
+each other, and these stresses depend on how fast the fluid is deforming. The property of the fluid that sets them is
+its **viscosity**, made precise in [](#sec-viscosity). A fluid at rest is not deforming and carries no viscous stress,
+so the traction on every surface is normal to it, and the same in every direction about a point (as we find by
+balancing the forces on a small tetrahedron with three faces normal to the axes and one slanting face). The stress is
+isotropic,
 
 $$
 \sigma_{ij} = -p \, \delta_{ij}
@@ -98,10 +100,10 @@ rises, and one that is heavier sinks. Buoyancy drives both thermal convection an
 floating on the mantle, is isostasy.
 
 (sec-euler-equation)=
-## A fluid without friction: Euler's equation
+## An inviscid fluid: Euler's equation
 
-A moving fluid resists deformation by friction, but the simplest model of a moving fluid ignores friction
-altogether and keeps only the pressure, $\sigma_{ij} = -p \delta_{ij}$, even when the fluid moves. Then
+The simplest model of a moving fluid ignores viscosity altogether: an **inviscid** fluid keeps only the
+pressure, $\sigma_{ij} = -p \delta_{ij}$, even when the fluid moves. Then
 $\nabla \cdot \boldsymbol{\sigma} = -\nabla p$, and [](#eq-momcons3) becomes **Euler's equation**,
 
 ```{math}
@@ -112,7 +114,7 @@ $\nabla \cdot \boldsymbol{\sigma} = -\nabla p$, and [](#eq-momcons3) becomes **E
 
 These are three equations for four unknowns, the three components of velocity and the pressure. The fourth equation
 is conservation of mass, which for an incompressible fluid is [](#eq-incompressible). Euler's equation is the starting
-point for flows in which friction does not matter, such as the inviscid flows of
+point for flows in which viscosity does not matter, such as the inviscid flows of
 [](./inviscid-flows.md). It is difficult to solve because of the term
 $(\mathbf{v} \cdot \nabla) \mathbf{v}$, which is non-linear in the velocity: if $\mathbf{v}_1$ and $\mathbf{v}_2$ are
 two solutions, $\mathbf{v}_1 + \mathbf{v}_2$ is in general not a solution, and the methods that build solutions by
@@ -174,12 +176,17 @@ differences ([](#sec-boussinesq)).
 (sec-viscosity)=
 ## A viscous fluid: the Navier–Stokes equation
 
-When one block slides over another, friction resists the motion, and there is a threshold: below a limiting
-tangential force, the block does not move at all. Layers of fluid sliding over one another also feel friction, but
-with no threshold. A fluid cannot carry a shear stress at rest ([](#sec-pressure)), so the frictional stress in a
-fluid depends on how fast it is deforming, not on how far it has deformed. Some materials do have a threshold, a yield
-stress, below which they do not flow; paint and wet concrete are examples, and so is rock near the Earth's surface,
-which fails on faults ([](../Part4-Geodynamics/stress-and-faulting.md)).
+Viscous resistance and friction both oppose sliding, but they behave differently. When one block slides over another,
+**friction** resists the motion with a stress proportional to the normal stress pressing the blocks together. Below
+that limit the block does not move at all, and once it slides the resisting stress hardly depends on how fast it
+goes. Layers of fluid sliding over one another have no such threshold. A fluid cannot carry a shear stress at rest
+([](#sec-pressure)), and the viscous stress depends on how fast the fluid is deforming, not on how far it has
+deformed or on how hard it is pressed.
+
+Friction in this strict sense governs granular materials, and rock near the Earth's surface, which fails and slips on
+faults ([](../Part4-Geodynamics/stress-and-faulting.md)); with plasticity, it belongs to solid mechanics
+([](#sec-solid-mechanics)). Some materials combine the two behaviours: paint, wet concrete and the cold lithosphere
+have a yield stress below which they do not flow, and flow above it.
 
 (sec-strain-rate)=
 ### Strain rate and vorticity
@@ -196,8 +203,8 @@ $$
 The symmetric part, $\mathbf{D}$, is the **strain rate** tensor. The antisymmetric part, $\mathbf{W}$, is a rate of
 rotation: its three independent components are those of half the **vorticity**, $\boldsymbol{\omega} = \nabla \times
 \mathbf{v}$, which reappears in [](./inviscid-flows.md) and [](./nondimensional-equations.md). An element of fluid
-turning as a rigid body has a velocity gradient but no strain rate, and it should feel no friction, so the friction
-can depend only on $\mathbf{D}$.
+turning as a rigid body has a velocity gradient but no strain rate, and it should carry no viscous stress, so the
+viscous stress can depend only on $\mathbf{D}$.
 
 The trace of the strain rate, $D_{kk} = \nabla \cdot \mathbf{v}$, is the rate at which an element changes its volume.
 What is left, the **deviatoric** strain rate,
@@ -222,7 +229,7 @@ $$
 $$
 
 Landau and Lifshitz derive this law in more detail [@landau1987, §15], starting from the requirement that a fluid
-turning as a rigid body feels no friction. They also treat the second (bulk) viscosity, which resists changes of
+turning as a rigid body carries no viscous stress. They also treat the second (bulk) viscosity, which resists changes of
 volume and which we have dropped by assuming the fluid is incompressible.
 
 If the viscosity is constant, then we can substitute the constitutive

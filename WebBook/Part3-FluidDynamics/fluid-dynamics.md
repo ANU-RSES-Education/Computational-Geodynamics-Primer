@@ -10,7 +10,7 @@ then specialises them to the slow, viscous flows that matter for the Earth.
 
 - [Equations of motion: Euler and Navier–Stokes](navier-stokes.md) completes
   the momentum balance for a fluid in three steps: a fluid at rest
-  (pressure and hydrostatics), a moving fluid without friction (Euler's
+  (pressure and hydrostatics), a moving fluid without viscosity (Euler's
   equation) and a viscous fluid (the Navier–Stokes equation), with boundary
   conditions and the description of fluid motion.
 - [Inviscid flows and vorticity](inviscid-flows.md) treats the limit where

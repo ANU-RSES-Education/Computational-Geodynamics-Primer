@@ -113,8 +113,8 @@ leave it, $\DIV \mathbf{q} = 0$, and with [](#eq-darcy-head)
 
 Where $K$ is uniform this is Laplace's equation, $\nabla^2 h = 0$, the equation of potential flow
 ([](#eq-laplace)) with the head as the potential. Steady groundwater flow in a uniform aquifer has the same
-streamlines as an irrotational flow: Darcy friction removes inertia from the problem altogether, so there is no
-boundary layer and no separation.
+streamlines as an irrotational flow. Darcy's law has no inertia, only the viscous drag of the pore walls balancing
+the pressure gradient, so there is no boundary layer and no separation.
 
 Where $K$ varies, the flux is continuous and the head gradient is not. Consider a column of height $L$ with a layer of
 conductivity $K_1$ and thickness $L_1$ above a layer of $K_2$ and thickness $L_2$, with the head fixed at $h_1$ at the top

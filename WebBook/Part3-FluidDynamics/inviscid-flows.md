@@ -173,7 +173,7 @@ $$
 u_{\text{exit}} \sim \sqrt{2 \times 10 \times 0.1 \times 5000} \sim 30 \text{ m/s}
 $$
 
-This provides a rough estimate for effusive eruption velocities (actual values modified by viscosity, conduit friction, and gas content).
+This provides a rough estimate for effusive eruption velocities (actual values are reduced by viscous drag on the conduit walls and modified by gas content).
 
 ### Stagnation Pressure and the Pitot Tube
 
@@ -400,7 +400,7 @@ Kelvin's theorem has two consequences.
 ### Where vorticity comes from
 
 If neither the Helmholtz equation nor Kelvin's theorem can create vorticity in a fluid of uniform density, where does
-it come from? From the boundaries. A fluid set in motion suddenly from rest, by an impulse, has no time for friction
+it come from? From the boundaries. A fluid set in motion suddenly from rest, by an impulse, has no time for viscosity
 to act: integrating the Euler equation over a short interval $\delta t$ gives $\uv = -\GRAD P / \rho$, where
 $P = \int_0^{\delta t} p \, dt$ is the impulsive pressure, and this velocity has no curl. Vorticity appears first at
 the walls, where a viscous fluid must match the wall's velocity and an inviscid one slips past it.
@@ -1030,7 +1030,7 @@ $$
 provided $f$ satisfies the Blasius equation [](#eq-blasius), and that the conditions on the wall and far from it become
 $f(0) = f'(0) = 0$ and $f'(\infty) = 1$. What becomes of the condition $u = U$ at the leading edge, $x = 0$?
 
-### Exercise 22: Friction on a plate
+### Exercise 22: Viscous drag on a plate
 
 Use the stress on a flat plate in a laminar boundary layer to show that the drag on one side of a plate of length $L$,
 per unit width, is
