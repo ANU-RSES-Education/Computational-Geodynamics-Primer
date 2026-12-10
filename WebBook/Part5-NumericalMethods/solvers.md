@@ -201,7 +201,7 @@ where the first term is zero due to the incompressibility condition. Then the eq
 
 :::{note} Conjugate Gradient, Schur Complement
 
-1.  $\quad$ $\Red{ k = 0; {\bf p}_0 = {\bf 0}; {\bf r}_0 = \hat{\bf f}}$  
+1.  $\quad$ $k = 0; {\bf p}_0 = {\bf 0}; {\bf r}_0 = \hat{\bf f}$  
  2.  $\quad$ while $({\bf r}_k \not= {\bf 0})$  
  3.  $\quad$ $\quad$  $ k = k + 1 $ 
  4.  $\quad$ $\quad$  if $(k=1)$  
@@ -210,7 +210,7 @@ where the first term is zero due to the incompressibility condition. Then the eq
  7.  $\quad$ $\quad$  $\quad$  $\beta = ({\bf r}_{k-1},{\bf r}_{k-1})/({\bf r}_{k-2},{\bf r}_{k-2})$ 
  8.  $\quad$ $\quad$  $\quad$  ${\bf s}_k = {\bf r}_{k-1} + \beta {\bf s}_{k-1}$ 
  9.  $\quad$ $\quad$  end
- 10. $\quad$ $\quad$  $\Red{{\bf w} = \hat{\bf K} {\bf s}}$  
+ 10. $\quad$ $\quad$  ${\bf w} = \hat{\bf K} {\bf s}$  
  11. $\quad$ $\quad$  $\alpha = ({\bf r}_{k},{\bf r}_{k})/({\bf s}_{k},{\bf w})$ 
  12. $\quad$ $\quad$  ${\bf p}_k = {\bf p}_{k-1} + \alpha {\bf s}_{k}$ 
  13. $\quad$ $\quad$  ${\bf r}_k = {\bf r}_{k-1} - \alpha {\bf w}$ 
@@ -219,14 +219,16 @@ where the first term is zero due to the incompressibility condition. Then the eq
 :::
 
 However, it is not possible to obtain $\hat{\bf K}$ or $\hat{\bf f}$ directly because the form of ${\bf K}^{-1}$ is not known. This means we are stuck on steps 1 and 10 in this algorithm. Luckily, we can still take these steps because we
-are only interested in the *effect* of the operation of the matrix on a given vector. The modification of the algorithm
-looks like this:
+are only interested in the *effect* of the operation of the matrix on a given vector. In the modified algorithm only
+steps 1 and 10 change: each becomes a solve with ${\bf K}$ followed by a product with ${\bf G}$.
+
+The modified algorithm looks like this:
 
 :::{note} Conjugate Gradient Algorithm (No Matrix Construction)
 
-1.   $\quad$ $\Green{{\bf r}_0 = {\bf G K}^{-1} {\bf f}}$: 
- 1.   $\quad$ $\Green{\mathrm{solve:} \;\; {\bf K d} = {\bf f} \;\; \mathrm{for} \;\; \bf d}$
- 1.   $\quad$ $\Green{\mathrm{set:} \;\; {\bf r}_0 = {\bf G d} = {\bf G K}^{-1} {\bf f}}$
+1.   $\quad$ ${\bf r}_0 = {\bf G K}^{-1} {\bf f}$:
+     - solve ${\bf K d} = {\bf f}$ for ${\bf d}$
+     - set ${\bf r}_0 = {\bf G d}$
  2.   $\quad$ while $({\bf r}_k \not= {\bf 0})$  
  3.   $\quad$ $\quad$  $ k = k + 1 $ 
  4.   $\quad$ $\quad$  if $(k=1)$  
@@ -235,9 +237,9 @@ looks like this:
  7.   $\quad$ $\quad$  $\quad$  $\beta = ({\bf r}_{k-1},{\bf r}_{k-1})/({\bf r}_{k-2},{\bf r}_{k-2})$ 
  8.   $\quad$ $\quad$  $\quad$  ${\bf s}_k = {\bf r}_{k-1} + \beta {\bf s}_{k-1}$ 
  9.   $\quad$ $\quad$  end
- 10.  $\quad$ $\quad$  $\Green{{\bf w} = \hat{\bf G K}^{-1}{\bf G}^T {\bf s}}$:
- 10.  $\quad$ $\quad$  $\Green{\textrm{solve:} \;\; {\bf K d} = {\bf G}^T {\bf s} \;\; \textrm{for} \;\; \bf d}$
- 10.  $\quad$ $\quad$  $\Green{ \textrm{set:} \;\; {\bf w} = {\bf K d} = {\bf G K}^{-1}{\bf G}^T {\bf s}}$
+ 10.  $\quad$ $\quad$  ${\bf w} = {\bf G K}^{-1}{\bf G}^T {\bf s}$:
+      - solve ${\bf K d} = {\bf G}^T {\bf s}$ for ${\bf d}$
+      - set ${\bf w} = {\bf G d}$
  11.  $\quad$ $\quad$  $\alpha = ({\bf r}_{k},{\bf r}_{k})/({\bf s}_{k},{\bf w})$ 
  12.  $\quad$ $\quad$  ${\bf p}_k = {\bf p}_{k-1} + \alpha {\bf s}_{k}$ 
  13.  $\quad$ $\quad$  ${\bf r}_k = {\bf r}_{k-1} - \alpha {\bf w}$ 

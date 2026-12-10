@@ -80,10 +80,6 @@ project:
     '\avg': '\langle #1 \rangle'
     '\jump': '[\![ #1 ]\!]'
     '\curly': '\sf'
-    '\Red': '\textcolor{firebrick}{#1}'
-    '\Green': '\textcolor{green}{#1}'
-    '\Blue': '\textcolor{mediumblue}{#1}'
-    '\Emerald': '\textcolor{teal}{#1}'
 
 site:
   # Pinned, as in the Underworld Technical Notes: an unpinned theme broke their

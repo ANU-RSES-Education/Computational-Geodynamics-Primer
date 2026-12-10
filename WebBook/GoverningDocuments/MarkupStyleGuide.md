@@ -79,10 +79,18 @@ The following macros are defined in `WebBook/myst.yml`:
 - `\GRAD` → $\nabla$ (gradient)
 - `\CURL` → $\nabla\times$ (curl)
 
-**Colored text (use sparingly for emphasis):**
-- `\Red{text}` → red text
-- `\Blue{text}` → blue text
-- `\Green{text}` → green text
+**No coloured maths.** Coloured equations are unreadable in dark mode.
+- To pick out a term, label it with an underbrace:
+  `\underbrace{\nabla (\nabla \cdot \mathbf{v})}_{=\,0}` or `\underbrace{…}_{\text{toroidal}}`.
+- To highlight a key equation, put it in a titled callout:
+  ````markdown
+  :::{important} Conservation of mass
+  ```{math}
+  :label: eq-maxxcons
+  \frac{\partial \rho}{\partial t} + \nabla \cdot \rho \mathbf{v} = 0
+  ```
+  :::
+  ````
 
 ### Display Equations
 
@@ -120,7 +128,7 @@ Use `aligned` environment for multiple equations:
 ```
 ````
 
-KaTeX does not support `eqnarray`, `\intertext` or `\textcolor[rgb]{…}`. Use `aligned` or `array`, a `\text{…}` row, and named colours (`\textcolor{firebrick}{…}`) instead.
+KaTeX does not support `eqnarray`, `\intertext` or `\textcolor[rgb]{…}`. Use `aligned` or `array`, a `\text{…}` row, and no colour (see above) instead.
 
 ### Inline Math
 Use single dollar signs for inline math:

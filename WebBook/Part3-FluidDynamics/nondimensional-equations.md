@@ -318,13 +318,13 @@ to be physically favoured in the solutions, we can rewrite
 
 ```{math}
 :label: eq-poltor
-\mathbf{u} = \textcolor{firebrick}{\nabla \times(\Psi \hat{\mathbf{z}})} +
-                 \textcolor{mediumblue}{ \nabla \times\nabla \times(\Phi \hat{\mathbf{z}})}
+\mathbf{u} = \underbrace{\nabla \times (\Psi \hat{\mathbf{z}})}_{\text{toroidal}} +
+             \underbrace{\nabla \times \nabla \times (\Phi \hat{\mathbf{z}})}_{\text{poloidal}}
 ```
 
 Where the first term on the right is the
-[Toroidal]{style="color: 0.7,0.0,0.0"} part of the flow, and the second
-term is the [ Poloidal]{style="color: 0.0,0.0,0.7"} part. Why is this
+**toroidal** part of the flow, and the second
+term is the **poloidal** part. Why is this
 useful ? Let's substitute
 ([](#eq-poltor)) into the Stokes' equation for a constant
 viscosity fluid

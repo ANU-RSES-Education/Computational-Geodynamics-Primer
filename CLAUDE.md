@@ -81,8 +81,10 @@ MyST publishes `Part5-NumericalMethods/fem-introduction.md` at
   worked solutions).
 - Maths is rendered by KaTeX. Macros (`\uv`, `\DIV`, `\GRAD`, `\curly`, …) are
   defined once in `WebBook/myst.yml`; do not define them per page. KaTeX has no
-  `eqnarray`, `\intertext` or `\textcolor[rgb]`: use `aligned`/`array`,
-  `\text{…}` and named colours.
+  `eqnarray` or `\intertext`: use `aligned`/`array` and `\text{…}`.
+- No coloured maths: it is unreadable in dark mode. Label a term with
+  `\underbrace{…}_{\text{label}}`; highlight a key equation by putting its
+  `{math}` block in a titled callout (`:::{important} Conservation of mass`).
 
 ## Slides
 

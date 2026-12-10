@@ -246,20 +246,20 @@ $$
                             \eta \frac{\partial^2 v_j}{\partial x_i \partial x_j} -
                                 \frac{\partial p}{\partial x_i}\\
                 & = \eta \nabla^2 \mathbf{v} +
-                             \eta \textcolor{green}{ \nabla (\nabla \cdot \mathbf{v})} - \nabla p       
+                             \eta \underbrace{\nabla (\nabla \cdot \mathbf{v})}_{=\,0} - \nabla p
 \end{split}
 $$
 
-the second (green) term in this final form must vanish because of the
-incompressibility assumption, so the momentum conservation equation
-becomes
+the second term in this final form vanishes in an incompressible fluid, where $\nabla \cdot \mathbf{v} = 0$, so the
+momentum conservation equation becomes
 
+:::{important} The Navier–Stokes equation
 ```{math}
 :label: eq-navstokes
-\textcolor{firebrick}{\rho \left( \frac{\partial \mathbf{v}}{\partial t}
-    + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
-    \eta \nabla^2 \mathbf{v} - \nabla p - g\rho\hat{\mathbf{z}}}
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
+    \eta \nabla^2 \mathbf{v} - \nabla p - g \rho \hat{\mathbf{z}}
 ```
+:::
 
 This is the Navier-Stokes equation. Once again some new notation has
 shown up uninvited. The Laplacian operator $\nabla^2$ is defined (in a

@@ -106,11 +106,12 @@ $$\int_\Omega \rho d\Omega \rightarrow \mbox{mass}$$
 Of course, we also know that we cant diffuse or create mass which means $\mathbf{F} = H = 0$ and
 equation [](#eq-cons2) simplifies to give
 
+:::{important} Conservation of mass
 ```{math}
 :label: eq-maxxcons
-\Red{\frac{\partial \rho}{\partial t} + 
-                \nabla \cdot \rho \mathbf{v} = 0}
+\frac{\partial \rho}{\partial t} + \nabla \cdot \rho \mathbf{v} = 0
 ```
+:::
 
 (sec-incompressible-flow)=
 ### Incompressible flow
@@ -204,11 +205,12 @@ conservation and we know immediately that this is zero.
 If the heat capacity, $C_p$ and thermal conductivity, $k$ are constants,
 then the conservation equation becomes
 
+:::{important} Conservation of heat energy
 ```{math}
 :label: eq-energycons
-\Red{ \left( \frac{\partial T}{\partial t} + \mathbf{v} \cdot \nabla T \right)=
-                        \kappa \nabla^2 T + \frac{H}{C_p} }
+\frac{\partial T}{\partial t} + \mathbf{v} \cdot \nabla T = \kappa \nabla^2 T + \frac{H}{C_p}
 ```
+:::
 where $\kappa$ is the thermal diffusivity, $\kappa = k/\rho C_p$.
 
 It probably did not go unnoticed that we assumed $\rho$ to be constant to get to 
@@ -288,9 +290,9 @@ Equation [](#eq-momcons2) is equivalent to this:
 
 ```{math}
 :label: eq-momindx
-\Green{ \frac{\partial \rho v_i}{\partial t}} + \rho g \delta_{i3} - 
-            \frac{\partial \sigma_{ij}}{\partial x_j} +
-            \textcolor{mediumblue}{ \frac{\partial(\rho v_i v_j)}{\partial x_j}} = 0
+\underbrace{\frac{\partial (\rho v_i)}{\partial t}}_{\text{rate of change}} + \rho g \delta_{i3} -
+    \frac{\partial \sigma_{ij}}{\partial x_j} +
+    \underbrace{\frac{\partial (\rho v_i v_j)}{\partial x_j}}_{\text{momentum carried by the flow}} = 0
 ```
 
 where that peculiar final term on the left hand side is unambiguous. Repeated indeces in
@@ -302,24 +304,33 @@ $$\delta_{ij} = \begin{cases}
                 1 & \text{if $i = j$}.
             \end{cases}$$
 
-If we expand the derivatives of products of two terms
-and recombine them in the right way:
+Expanding the derivatives of the two products,
 
-$$v_i \left[\Green{ \frac{\partial \rho}{\partial t}} +
-             \Blue{  \frac{\partial \rho v_j}{\partial x_j}} \right]
-            + \Green{ \rho \frac{\partial v_i}{\partial t}} + \Blue{ \rho v_j \frac{\partial v_i}{\partial x_j}} =
-            \frac{\partial \sigma_{ij}}{\partial x_j} -\rho g \delta_{i3}$$
+$$
+\frac{\partial (\rho v_i)}{\partial t} = v_i \frac{\partial \rho}{\partial t} + \rho \frac{\partial v_i}{\partial t},
+\qquad
+\frac{\partial (\rho v_i v_j)}{\partial x_j} = v_i \frac{\partial (\rho v_j)}{\partial x_j} + \rho v_j \frac{\partial v_i}{\partial x_j}
+$$
+
+and collecting the two terms multiplied by $v_i$ gives
+
+$$
+\underbrace{v_i \left[ \frac{\partial \rho}{\partial t} + \frac{\partial (\rho v_j)}{\partial x_j} \right]}_{\text{conservation of mass}}
++ \underbrace{\rho \frac{\partial v_i}{\partial t} + \rho v_j \frac{\partial v_i}{\partial x_j}}_{\text{density} \times \text{acceleration}}
+= \frac{\partial \sigma_{ij}}{\partial x_j} - \rho g \delta_{i3}
+$$
 
 The term in square brackets is, in fact, a restatement of the
 conservation of mass derived above and must vanish. The remaining terms
 can now be written out in vector notation as
 
+:::{important} Conservation of momentum
 ```{math}
 :label: eq-momcons3
-\Red{   \rho \left( \frac{\partial \mathbf{v}}{\partial t}
-                            + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
-                         \nabla \cdot \boldsymbol{\sigma} - g\rho\hat{\mathbf{z}}      }
+\rho \left( \frac{\partial \mathbf{v}}{\partial t} + (\mathbf{v} \cdot \nabla) \mathbf{v} \right) =
+    \nabla \cdot \boldsymbol{\sigma} - g \rho \hat{\mathbf{z}}
 ```
+:::
 
 Note: The $\mathbf{v} \cdot \nabla$ notation we introduced earlier is
 now an operator on a vector.  Written out it looks like this: 
