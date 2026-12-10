@@ -29,12 +29,13 @@
   line(..top, ..bot, close: true, fill: fluid-tint, stroke: none)
   line(..top, stroke: s-boundary)
   line(..xs.map(x => (x, C(x) - R(x))), stroke: s-boundary)
-  // open ends
-  for x in (0.0, 70.0) {
-    let r = R(x)
-    arc((x, C(x)), start: 90deg, stop: 270deg, radius: (0.35 * r, r), anchor: "origin", stroke: s-boundary)
-    arc((x, C(x)), start: -90deg, stop: 90deg, radius: (0.35 * r, r), anchor: "origin", stroke: s-hidden)
-  }
+  // open ends: the near (left) rim is seen whole; the far (right) rim's inner
+  // half is behind the wall of the tube
+  let xe = 70.0
+  circle((xe, C(xe)), radius: (0.35 * R(xe), R(xe)), stroke: none, fill: fluid-tint)
+  circle((0, C(0)), radius: (0.35 * R(0), R(0)), stroke: s-boundary, fill: paper)
+  arc((xe, C(xe)), start: 90deg, stop: 270deg, radius: (0.35 * R(xe), R(xe)), anchor: "origin", stroke: s-hidden)
+  arc((xe, C(xe)), start: -90deg, stop: 90deg, radius: (0.35 * R(xe), R(xe)), anchor: "origin", stroke: s-boundary)
 
   // vortex lines inside the tube, with the direction of the vorticity
   for f in (-0.5, 0.0, 0.5) {
