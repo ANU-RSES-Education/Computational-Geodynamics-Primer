@@ -20,6 +20,17 @@ Outlines the core vision and implementation strategy for the book:
 - Deciding how to structure new content
 - Evaluating progress
 
+### [ChapterStructureGuide.md](ChapterStructureGuide.md)
+**How a chapter is built and where material goes** (draft, December 2026)
+
+- Each chapter reads on its own; each derivation has one home (with a registry)
+- Placement rule, and worked examples vs "in the Earth" sections vs syntheses
+- Observation first for flow chapters
+- The chapter skeleton and cross-chapter conventions (notation, end matter)
+
+[StructuralReview-2026-12.md](StructuralReview-2026-12.md) applies it to the book
+as of December 2026, with a list of proposed changes.
+
 ### [WritingStyleGuide.md](WritingStyleGuide.md)
 **Content organization and pedagogical approach**
 

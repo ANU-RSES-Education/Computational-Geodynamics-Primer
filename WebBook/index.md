@@ -51,21 +51,24 @@ Python is a very flexible language which is constantly improving. The flexibilit
 
 ## Book Structure
 
-This book is organized into five main parts:
+This book is organized into six main parts:
 
 ### Part I: Mathematical Fundamentals
-The mathematical tools you need to understand geodynamics, including vector and tensor notation.
+The mathematical tools you need to understand geodynamics, including vector and tensor notation, and the conservation laws.
 
-### Part II: Fluid Dynamics
+### Part II: Solid Mechanics
+Stress, strain and elasticity: how rock deforms over short times and at low temperatures.
+
+### Part III: Fluid Dynamics
 The foundations of fluid mechanics and flow dynamics that govern mantle and planetary fluid motion.
 
-### Part III: Geodynamics
+### Part IV: Geodynamics
 Applications of fluid dynamics to planetary processes including mantle convection, plate tectonics, and lithospheric dynamics.
 
-### Part IV: Numerical Methods
+### Part V: Numerical Methods
 The computational techniques needed to solve the mathematical equations describing geodynamic processes.
 
-### Part V: Computational Exercises
+### Part VI: Computational Exercises
 Practical examples and benchmarks demonstrating the concepts throughout the book.
 
 ## Contributors

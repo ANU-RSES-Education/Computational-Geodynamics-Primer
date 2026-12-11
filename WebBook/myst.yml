@@ -17,42 +17,52 @@ project:
       orcid: 0000-0002-1846-0254
       affiliations:
         - Washington State University
+    - id: ij
+      name: Ian Jackson
+      affiliations:
+        - The Australian National University
   github: https://github.com/ANU-RSES-Education/Computational-Geodynamics-Primer
   license: CC0-1.0   # matches LICENSE at the repository root
   bibliography:
     - references.bib
     - geodynamics-references.bib
 
-  # MyST takes a page's URL from its FILENAME, not its path: Part4-NumericalMethods/
-  # fem-introduction.md publishes at /fem-introduction. Pages in Part IV are cited
+  # MyST takes a page's URL from its FILENAME, not its path: Part5-NumericalMethods/
+  # fem-introduction.md publishes at /fem-introduction. Pages in Part V are cited
   # from outside the book, so do not rename them.
   toc:
     - file: index.md
     - file: Part1-Fundamentals/fundamentals.md
       children:
         - file: Part1-Fundamentals/conservation-laws.md
-        - file: Part1-Fundamentals/solid-mechanics.md
-    - file: Part2-FluidDynamics/fluid-dynamics.md
+    - file: Part2-SolidMechanics/solid-mechanics.md
       children:
-        - file: Part2-FluidDynamics/navier-stokes.md
-        - file: Part2-FluidDynamics/inviscid-flows.md
-        - file: Part2-FluidDynamics/nondimensional-equations.md
-        - file: Part2-FluidDynamics/stokes-flow-applications.md
-        - file: Part2-FluidDynamics/viscoelastic-flow.md
-    - file: Part3-Geodynamics/geodynamics.md
+        - file: Part2-SolidMechanics/elasticity.md
+        - file: Part2-SolidMechanics/lithospheric-flexure.md
+        - file: Part2-SolidMechanics/faults-and-cracks.md
+    - file: Part3-FluidDynamics/fluid-dynamics.md
       children:
-        - file: Part3-Geodynamics/stress-and-faulting.md
-        - file: Part3-Geodynamics/rayleigh-benard-convection.md
-    - file: Part4-NumericalMethods/numerical-methods.md
+        - file: Part3-FluidDynamics/navier-stokes.md
+        - file: Part3-FluidDynamics/inviscid-flows.md
+        - file: Part3-FluidDynamics/nondimensional-equations.md
+        - file: Part3-FluidDynamics/stokes-flow-applications.md
+        - file: Part3-FluidDynamics/porous-flow.md
+        - file: Part3-FluidDynamics/viscoelastic-flow.md
+        - file: Part3-FluidDynamics/earth-materials.md
+    - file: Part4-Geodynamics/geodynamics.md
       children:
-        - file: Part4-NumericalMethods/time-integration.md
-        - file: Part4-NumericalMethods/survey-of-methods.md
-        - file: Part4-NumericalMethods/fem-introduction.md
-        - file: Part4-NumericalMethods/fem-practice.md
-        - file: Part4-NumericalMethods/solvers.md
-    - file: Part5-Computational/computational-exercises.md
+        - file: Part4-Geodynamics/stress-and-faulting.md
+        - file: Part4-Geodynamics/rayleigh-benard-convection.md
+    - file: Part5-NumericalMethods/numerical-methods.md
       children:
-        - file: Part5-Computational/Benchmarks/analytical-solutions.md
+        - file: Part5-NumericalMethods/time-integration.md
+        - file: Part5-NumericalMethods/survey-of-methods.md
+        - file: Part5-NumericalMethods/fem-introduction.md
+        - file: Part5-NumericalMethods/fem-practice.md
+        - file: Part5-NumericalMethods/solvers.md
+    - file: Part6-Computational/computational-exercises.md
+      children:
+        - file: Part6-Computational/Benchmarks/analytical-solutions.md
     - file: Solutions/solutions.md
     - title: Draft material (being reorganised)
       children:
@@ -77,10 +87,6 @@ project:
     '\avg': '\langle #1 \rangle'
     '\jump': '[\![ #1 ]\!]'
     '\curly': '\sf'
-    '\Red': '\textcolor{firebrick}{#1}'
-    '\Green': '\textcolor{green}{#1}'
-    '\Blue': '\textcolor{mediumblue}{#1}'
-    '\Emerald': '\textcolor{teal}{#1}'
 
 site:
   # Pinned, as in the Underworld Technical Notes: an unpinned theme broke their

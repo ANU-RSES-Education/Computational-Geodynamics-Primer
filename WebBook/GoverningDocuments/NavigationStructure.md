@@ -32,25 +32,25 @@ To support modular organization, implement a three-level hierarchy:
 ```yaml
 - title: "Part III: Geodynamics"
   children:
-    - file: Part3-Geodynamics/intro.md
+    - file: Part4-Geodynamics/intro.md
 
     - title: "Theme 1: Heat Conduction"
       children:
-        - file: Part3-Geodynamics/HeatConduction/fundamentals.md
-        - file: Part3-Geodynamics/HeatConduction/analytical-solutions.md
-        - file: Part3-Geodynamics/HeatConduction/applications.md
+        - file: Part4-Geodynamics/HeatConduction/fundamentals.md
+        - file: Part4-Geodynamics/HeatConduction/analytical-solutions.md
+        - file: Part4-Geodynamics/HeatConduction/applications.md
 
     - title: "Theme 2: Mantle Convection"
       children:
-        - file: Part3-Geodynamics/MantleConvection/physical-setup.md
-        - file: Part3-Geodynamics/MantleConvection/simple-convection.md
-        - file: Part3-Geodynamics/MantleConvection/earth-applications.md
+        - file: Part4-Geodynamics/MantleConvection/physical-setup.md
+        - file: Part4-Geodynamics/MantleConvection/simple-convection.md
+        - file: Part4-Geodynamics/MantleConvection/earth-applications.md
 
     - title: "Theme 3: Stokes Flow"
       children:
-        - file: Part3-Geodynamics/StokesFlow/derivation.md
-        - file: Part3-Geodynamics/StokesFlow/solution-methods.md
-        - file: Part3-Geodynamics/StokesFlow/applications.md
+        - file: Part4-Geodynamics/StokesFlow/derivation.md
+        - file: Part4-Geodynamics/StokesFlow/solution-methods.md
+        - file: Part4-Geodynamics/StokesFlow/applications.md
 ```
 
 ## Sidebar Configuration
@@ -65,7 +65,7 @@ project:
     - file: index.md
     - title: "Part III: Geodynamics"
       children:
-        - file: Part3-Geodynamics/geodynamics.md
+        - file: Part4-Geodynamics/geodynamics.md
 site:
   options:
     logo: Images/ANU-logo.jpg
@@ -117,24 +117,24 @@ For complete parts with multiple topics:
 ```yaml
 - title: "**Part II: Fluid Dynamics**"
   children:
-    - file: Part2-FluidDynamics/introduction.md
+    - file: Part3-FluidDynamics/introduction.md
 
     - title: "Inviscid Flow"
       children:
-        - file: Part2-FluidDynamics/Inviscid/potential-flow.md
-        - file: Part2-FluidDynamics/Inviscid/bernoulli.md
-        - file: Part2-FluidDynamics/Inviscid/vorticity.md
+        - file: Part3-FluidDynamics/Inviscid/potential-flow.md
+        - file: Part3-FluidDynamics/Inviscid/bernoulli.md
+        - file: Part3-FluidDynamics/Inviscid/vorticity.md
 
     - title: "Viscous Flow"
       children:
-        - file: Part2-FluidDynamics/Viscous/navier-stokes.md
-        - file: Part2-FluidDynamics/Viscous/boundary-layers.md
-        - file: Part2-FluidDynamics/Viscous/pipe-flow.md
+        - file: Part3-FluidDynamics/Viscous/navier-stokes.md
+        - file: Part3-FluidDynamics/Viscous/boundary-layers.md
+        - file: Part3-FluidDynamics/Viscous/pipe-flow.md
 
     - title: "Advanced Topics"
       children:
-        - file: Part2-FluidDynamics/Advanced/turbulence.md
-        - file: Part2-FluidDynamics/Advanced/multiphase.md
+        - file: Part3-FluidDynamics/Advanced/turbulence.md
+        - file: Part3-FluidDynamics/Advanced/multiphase.md
 ```
 
 ### Example 3: Computational Exercises
@@ -144,25 +144,25 @@ Organizing by skill level or topic:
 ```yaml
 - title: "**Part V: Computational Exercises**"
   children:
-    - file: Part5-Computational/introduction.md
+    - file: Part6-Computational/introduction.md
 
     - title: "Basic Programming"
       children:
-        - file: Part5-Computational/Basic/python-intro.md
-        - file: Part5-Computational/Basic/numpy-arrays.md
-        - file: Part5-Computational/Basic/visualization.md
+        - file: Part6-Computational/Basic/python-intro.md
+        - file: Part6-Computational/Basic/numpy-arrays.md
+        - file: Part6-Computational/Basic/visualization.md
 
     - title: "Numerical Methods"
       children:
-        - file: Part5-Computational/Numerical/finite-difference.md
-        - file: Part5-Computational/Numerical/integration.md
-        - file: Part5-Computational/Numerical/linear-systems.md
+        - file: Part6-Computational/Numerical/finite-difference.md
+        - file: Part6-Computational/Numerical/integration.md
+        - file: Part6-Computational/Numerical/linear-systems.md
 
     - title: "Applications"
       children:
-        - file: Part5-Computational/Applications/cooling-models.md
-        - file: Part5-Computational/Applications/convection-sim.md
-        - file: Part5-Computational/Applications/benchmarks.md
+        - file: Part6-Computational/Applications/cooling-models.md
+        - file: Part6-Computational/Applications/convection-sim.md
+        - file: Part6-Computational/Applications/benchmarks.md
 ```
 
 ## Directory Structure
@@ -187,7 +187,7 @@ WebBook/
 │       ├── module2-methods.md
 │       └── module3-applications.md
 │
-├── Part2-FluidDynamics/
+├── Part3-FluidDynamics/
 │   ├── introduction.md
 │   ├── Inviscid/
 │   │   ├── potential-flow.md
@@ -220,8 +220,8 @@ WebBook/
 
 **Modules/Chapters:** Use descriptive filenames, avoid numbers in files
 ```yaml
-- file: Part3-Geodynamics/HeatConduction/fundamentals.md  # Good
-- file: Part3-Geodynamics/HeatConduction/module1.md       # Avoid
+- file: Part4-Geodynamics/HeatConduction/fundamentals.md  # Good
+- file: Part4-Geodynamics/HeatConduction/module1.md       # Avoid
 ```
 
 ### Grouping Strategy
@@ -305,13 +305,13 @@ Move from flat draft structure to themed sections:
   children:
     - title: "Fundamentals"
       children:
-        - file: Part3-Geodynamics/Fundamentals/continuum-mechanics.md
-        - file: Part3-Geodynamics/Fundamentals/conservation-laws.md
+        - file: Part4-Geodynamics/Fundamentals/continuum-mechanics.md
+        - file: Part4-Geodynamics/Fundamentals/conservation-laws.md
 
     - title: "Flow Equations"
       children:
-        - file: Part3-Geodynamics/Flow/navier-stokes.md
-        - file: Part3-Geodynamics/Flow/stokes-approximation.md
+        - file: Part4-Geodynamics/Flow/navier-stokes.md
+        - file: Part4-Geodynamics/Flow/stokes-approximation.md
 ```
 
 ### Phase 3: Expand Horizontally
@@ -321,8 +321,8 @@ Add new themes using established structure:
 ```yaml
 - title: "Theme 4: Elastic Deformation"
   children:
-    - file: Part3-Geodynamics/Elasticity/module1-fundamentals.md
-    - file: Part3-Geodynamics/Elasticity/module2-applications.md
+    - file: Part4-Geodynamics/Elasticity/module1-fundamentals.md
+    - file: Part4-Geodynamics/Elasticity/module2-applications.md
 ```
 
 ## Testing Navigation

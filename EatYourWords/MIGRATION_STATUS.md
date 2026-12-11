@@ -18,12 +18,14 @@ Ready to migrate with minimal restyling.
 
 ### Part 1: Fluid Dynamics
 - ~~**ContinuumMechanics.md**~~ → `WebBook/Part1-Fundamentals/conservation-laws.md`
-- ~~**NavierStokes.md**~~ → `WebBook/Part2-FluidDynamics/navier-stokes.md` (Navier–Stokes and Laplacian equations restored 2026-11-27; the Quarto migration had dropped them)
-- ~~**MantleDynamics.md**~~ → split into `WebBook/Part2-FluidDynamics/nondimensional-equations.md` and `stokes-flow-applications.md`
+- ~~**NavierStokes.md**~~ → `WebBook/Part3-FluidDynamics/navier-stokes.md` (Navier–Stokes and Laplacian equations restored 2026-11-27; the Quarto migration had dropped them)
+- ~~**MantleDynamics.md**~~ → split into `WebBook/Part3-FluidDynamics/nondimensional-equations.md` and `stokes-flow-applications.md`
 - **ThermalConvection.md** `[PARTIAL]` → `WebBook/DraftMaterial/ThermalConvection.md` (basis for the Rayleigh–Bénard chapter in Part III)
 - **LithosphericDynamics.md** (empty stub) → `WebBook/DraftMaterial/LithosphericDynamics.md`
 
 ### Part 2: Python Tutorials
+
+**Not migrated (decided 2026-12-09):** the tutorials are general Python material and are left out of the book.
 
 **Introduction to Python**:
 - 0-StartHere.md
@@ -69,17 +71,27 @@ Ready to migrate with minimal restyling.
 - SphericalMeshing/0-Stripy.md
 
 ### Part 3: Numerical Methods
-- ~~**NumericalMethods1.md**~~ → `WebBook/Part4-NumericalMethods/time-integration.md`
-- ~~**NumericalMethods2.md**~~ → `WebBook/Part4-NumericalMethods/survey-of-methods.md`
-- ~~**NumericalMethods3.md**~~ → `WebBook/Part4-NumericalMethods/fem-introduction.md`
-- ~~**NumericalMethods4.md**~~ → `WebBook/Part4-NumericalMethods/fem-practice.md`
-- ~~**NumericalMethods5.md**~~ → `WebBook/Part4-NumericalMethods/solvers.md`
+- ~~**NumericalMethods1.md**~~ → `WebBook/Part5-NumericalMethods/time-integration.md`
+- ~~**NumericalMethods2.md**~~ → `WebBook/Part5-NumericalMethods/survey-of-methods.md`
+- ~~**NumericalMethods3.md**~~ → `WebBook/Part5-NumericalMethods/fem-introduction.md`
+- ~~**NumericalMethods4.md**~~ → `WebBook/Part5-NumericalMethods/fem-practice.md`
+- ~~**NumericalMethods5.md**~~ → `WebBook/Part5-NumericalMethods/solvers.md`
 
 ---
 
 ## EatYourWords/latex_originals/ICFM/ (Multi-author Incompressible Fluid Mechanics)
 
 More complex material, requires significant rework due to multiple authors and LaTeX format.
+
+**Approach (decided 2026-12-09):** merged into the existing chapters rather than added as separate chapters. Text is
+redrafted and figures redrawn in the house style.
+
+- Ch 1 (kinematics, continuity) `[MERGED]` → incompressible flow and stream tubes in `Part1-Fundamentals/conservation-laws.md`; strain rate and vorticity, streamlines/particle paths/streaklines and the chapter's exercises in `Part3-FluidDynamics/navier-stokes.md`
+- Ch 2 (equation of motion) `[MERGED]` → pressure, hydrostatics, Archimedes, Euler's equation, dynamic pressure in `conservation-laws.md`; boundary conditions and cylindrical polars in `navier-stokes.md` (its exercises were already in `navier-stokes.md`)
+- Ch 3 (steady inviscid flows) → `Part3-FluidDynamics/inviscid-flows.md`
+- Ch 4 (vortex motion) `[MERGED]` → vorticity, circulation, Helmholtz equation, Kelvin's theorem, generation at boundaries and line vortices in `inviscid-flows.md` (retitled *Inviscid Flows and Vorticity*), with the chapter's exercises
+- Ch 5 (one-dimensional viscous flows) → `Part6-Computational/Benchmarks/analytical-solutions.md`
+- Ch 6 (boundary layers) `[MERGED]`, Ch 7 (flow past a cylinder) `[MERGED]` → `inviscid-flows.md`: *Flow past a cylinder* (potential flow, d'Alembert, circulation and Kutta–Joukowski lift, starting vortex) and *Boundary layers* (Prandtl scaling, boundary-layer equations, Blasius, separation, cylinder wake regimes), with exercises 17–22. The ICFM photographs and figures reproduced from Curle & Davies, Lighthill and Acheson are not used; the cylinder-wake sequence is a table
 
 ### Chapter 1: Fluid Flow and Conservation of Mass
 - **Section 1.1**: Description of fluid flow

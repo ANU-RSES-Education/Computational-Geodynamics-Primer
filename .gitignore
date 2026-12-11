@@ -20,3 +20,6 @@ CLAUDE
 node_modules/
 package.json
 package-lock.json
+
+# Third-party lecture slides (large; contain copyrighted figures)
+EatYourWords/IanJackson/

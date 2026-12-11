@@ -11,7 +11,7 @@ slides:
 
 Louis Moresi
 
-<p class="aside">Computational Geodynamics Primer, chapters 10–14 ·
+<p class="aside">Computational Geodynamics Primer, Part V: Numerical Methods ·
 press <b>S</b> for speaker notes, <b>O</b> for an overview, <b>↓</b> for optional detail</p>
 
 Note:
@@ -215,7 +215,7 @@ $$
 <p class="moral"><b>Numerical alchemy:</b> a method may work perfectly under one set of
 conditions and blow up catastrophically under small changes to the settings.</p>
 
-<p class="aside">Chapter 10: time integration</p>
+<p class="aside">Primer: Numerical Modeling in Solid Earth Dynamics (time integration)</p>
 
 Note:
 Each step multiplies N by the same factor, 1 − λΔt. For a small step the
@@ -287,7 +287,7 @@ This **weak form** is equivalent to the heat equation, but it has only first
 derivatives, so $u$ can be built from straight pieces, and the insulated end
 is built in.
 
-<p class="aside">Chapter 12: the calculus of variations · down arrow: where the idea comes from</p>
+<p class="aside">Primer: Introduction to the Finite Element Method (the calculus of variations) · down arrow: where the idea comes from</p>
 
 Note:
 The idea comes from the calculus of variations: which curve between two
@@ -323,7 +323,7 @@ kind of statement.
 </div>
 </div>
 
-<p class="aside">Chapter 12: the calculus of variations</p>
+<p class="aside">Primer: Introduction to the Finite Element Method (the calculus of variations)</p>
 
 Note:
 The calculus of variations compares whole curves by a single number, here the
@@ -412,8 +412,8 @@ For a network of springs, each spring relates the forces at its two ends to
 the displacements of its two ends, and equilibrium of every cart is the sum
 over the springs attached to it. The element matrix of a linear element has
 exactly the same form, with 1/h in place of the spring constant. Building K by
-adding up element matrices is called assembly. Chapter 12 does the spring
-network in full.
+adding up element matrices is called assembly. The chapter introducing the
+finite element method does the spring network in full.
 
 <--o-->
 
@@ -442,7 +442,7 @@ in between.
 </div>
 </div>
 
-<p class="aside">Chapter 14: solvers</p>
+<p class="aside">Primer: Methods for Solving Numerical Problems</p>
 
 Note:
 For four unknowns we factorise the matrix directly, as in school algebra.
@@ -476,7 +476,7 @@ system; in 1D, for this equation, the nodal values are exact.
 </div>
 </div>
 
-<p class="aside">Chapter 11: a survey of methods · Chapter 13: practical finite elements</p>
+<p class="aside">Primer: Survey of Numerical Methods · Practical Finite Elements</p>
 
 Note:
 Finite differences are quick to write and efficient on regular grids, and
@@ -673,7 +673,7 @@ conductivity tensor; an anisotropic conductivity fills in the off-diagonal
 terms. For Stokes, B turns the nodal velocities (u_B, v_B) into the strain
 rate written as a vector (ε̇xx, ε̇yy, 2ε̇xy), and D turns that into the
 deviatoric stress, τ = 2ηε̇. The pressure is a second unknown with its own
-matrices; chapter 14 has the mixed formulation. Every element matrix in the
+matrices; the solvers chapter has the mixed formulation. Every element matrix in the
 course has this shape, and only B and D change.
 
 <--o-->

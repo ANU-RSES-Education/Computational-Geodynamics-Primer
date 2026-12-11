@@ -107,24 +107,22 @@ We can reference equations: The momentum equation [](#eq-stokes-momentum) combin
 
 The thermal convection system [](#eq-thermal-system) couples temperature and velocity.
 
-## Colored Math (for emphasis)
+## Labelling terms in an equation
+
+Colour does not survive dark mode, so terms are picked out with underbraces.
 
 ### Source Markup
 
 ```markdown
-The $\Red{red}$ terms represent heating, while $\Blue{blue}$ terms represent cooling:
-
 $$
-\frac{\partial T}{\partial t} + \uv \cdot \GRAD T = \kappa \nabla^2 T + \Red{H} - \Blue{L}
+\frac{\partial T}{\partial t} + \uv \cdot \GRAD T = \kappa \nabla^2 T + \underbrace{H}_{\text{heating}} - \underbrace{L}_{\text{cooling}}
 $$
 ```
 
 ### Rendered Output
 
-The $\Red{red}$ terms represent heating, while $\Blue{blue}$ terms represent cooling:
-
 $$
-\frac{\partial T}{\partial t} + \uv \cdot \GRAD T = \kappa \nabla^2 T + \Red{H} - \Blue{L}
+\frac{\partial T}{\partial t} + \uv \cdot \GRAD T = \kappa \nabla^2 T + \underbrace{H}_{\text{heating}} - \underbrace{L}_{\text{cooling}}
 $$
 
 ## Figures

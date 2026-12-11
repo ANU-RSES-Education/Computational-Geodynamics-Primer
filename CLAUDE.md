@@ -38,11 +38,12 @@ WebBook/
   myst.yml                  table of contents, maths macros, site options
   static/primer.css         site styling (adapted from UWTN's uwtn.css)
   index.md                  landing page
-  Part1-Fundamentals/       Part I    (placeholder)
-  Part2-FluidDynamics/      Part II
-  Part3-Geodynamics/        Part III  (placeholder; tectonics + convection planned)
-  Part4-NumericalMethods/   Part IV   numerics and finite elements
-  Part5-Computational/      Part V    benchmarks
+  Part1-Fundamentals/       Part I    conservation laws
+  Part2-SolidMechanics/     Part II   (placeholder)
+  Part3-FluidDynamics/      Part III
+  Part4-Geodynamics/        Part IV   tectonics + convection
+  Part5-NumericalMethods/   Part V    numerics and finite elements
+  Part6-Computational/      Part VI   benchmarks
   DraftMaterial/            migrated drafts waiting to be placed
   Images/Diagrams/          figures; sources in Images/Diagrams/src/
   GoverningDocuments/       writing, markup and accessibility guides (not built)
@@ -53,11 +54,11 @@ jupyterlite/                JupyterLite site (separate workflow)
 
 ## URLs come from file names
 
-MyST publishes `Part4-NumericalMethods/fem-introduction.md` at
+MyST publishes `Part5-NumericalMethods/fem-introduction.md` at
 `/fem-introduction`: the directory is ignored. Consequences:
 
 - File names must be unique across the book.
-- Part IV pages (`numerical-methods`, `time-integration`, `survey-of-methods`,
+- Part V pages (`numerical-methods`, `time-integration`, `survey-of-methods`,
   `fem-introduction`, `fem-practice`, `solvers`) are cited from outside the
   book. Do not rename them.
 - A new page is invisible until it is added to `toc` in `WebBook/myst.yml`.
@@ -73,15 +74,19 @@ MyST publishes `Part4-NumericalMethods/fem-introduction.md` at
 - Equations to be referenced: a `` ```{math} `` block with `:label: eq-name`.
   Unlabelled display maths uses `$$ … $$`.
 - Cross-references: `[](#fig-name)`, `[](#eq-name)`, `[](#tbl-name)`; section
-  targets are `(sec-name)=` on the line above the heading.
+  targets are `(sec-name)=` on the line above the heading. Equation references
+  render with their own parentheses, so write `[](#eq-name)`, never
+  `([](#eq-name))`.
 - Citations: `@key` or `[@key]`, keys in `WebBook/references.bib` or
   `geodynamics-references.bib`.
 - Admonitions: `:::{note} Title`; add `:class: dropdown` to collapse (used for
   worked solutions).
 - Maths is rendered by KaTeX. Macros (`\uv`, `\DIV`, `\GRAD`, `\curly`, …) are
   defined once in `WebBook/myst.yml`; do not define them per page. KaTeX has no
-  `eqnarray`, `\intertext` or `\textcolor[rgb]`: use `aligned`/`array`,
-  `\text{…}` and named colours.
+  `eqnarray` or `\intertext`: use `aligned`/`array` and `\text{…}`.
+- No coloured maths: it is unreadable in dark mode. Label a term with
+  `\underbrace{…}_{\text{label}}`; highlight a key equation by putting its
+  `{math}` block in a titled callout (`:::{important} Conservation of mass`).
 
 ## Slides
 
@@ -116,7 +121,9 @@ in underworld3), including its light/blueprint pair for dark mode. Tokens are in
 ## Writing
 
 Louis rewrites all prose; drafts should get the structure and the technical
-content right so he can edit locally without restructuring. Follow
+content right so he can edit locally without restructuring. Structure and
+placement follow `WebBook/GoverningDocuments/ChapterStructureGuide.md` (stand-alone
+chapters, one home per derivation, observation first). Follow
 `WebBook/GoverningDocuments/WritingStyleGuide.md` and the voice rules in UWTN's
 `CONTRIBUTING.md` ("How the notes read"): start from the question, "we" for
 shared reasoning, describe objects literally, no rhetorical contrasts or
@@ -124,7 +131,7 @@ announcing phrases, stop when the question is answered. The UWTN phrase
 checker runs on any file, given a path relative to the current directory:
 
 ```bash
-pixi run python -I ~/+Underworld/underworld-technical-notes/scripts/check_style.py WebBook/Part4-NumericalMethods/fem-introduction.md
+pixi run python -I ~/+Underworld/underworld-technical-notes/scripts/check_style.py WebBook/Part5-NumericalMethods/fem-introduction.md
 ```
 
 ## Source material and copyright
@@ -137,9 +144,18 @@ for a specific source. Documents elsewhere are often co-authored.
 - `EatYourWords/latex_originals/ICFM/` — multi-author Monash fluid mechanics
   notes, substantially rewritten by Louis. Usable, but text must be redrafted
   and every figure redrawn. Overlap analysis in `ICFM-Review.md`.
-- Granted exceptions: the Mohr-circle derivation in Louis's EMSC3002 lecture
-  notes (his text only; embedded third-party figures excluded); `.svg` files in
-  EMSC3002 are © Romain Beucher, CC BY 4.0, usable with credit.
+- EMSC-3002 (github.com/ANU-RSES-Education/EMSC-3002, local clone
+  `~/+Github/EMSC3002`) and PHYS-3070 course notes are public and usable;
+  embedded third-party figures (Fossen, Billen, journal figures) are not, so
+  redraw. `.svg` files in EMSC3002 are © Romain Beucher, CC BY 4.0, usable
+  with credit.
+- `EatYourWords/IanJackson/` — Ian Jackson's EMSC4019/8019 rock-physics
+  slides (git-ignored: large, with third-party figures). Usable for chapters
+  that Ian authors (`authors: [ij]`); redraw every figure.
+
+Chapters carry their own authors in the frontmatter (`authors: [...]`, ids
+in `myst.yml`). The Moresi/Cooper names on the front page are the editors; a
+chapter drafted from a contributor's notes is authored by that contributor.
 
 ## Git and deployment
 

@@ -8,16 +8,16 @@ This guide covers the **technical aspects of formatting content** using MyST mar
 - Use descriptive, lowercase filenames with hyphens
 - Examples: `heat-conduction.md`, `stokes-equation.md`
 - Avoid: `HeatConduction.md`, `heat_conduction.md`, `chapter1.md`
-- **File names must be unique across the whole book.** MyST takes a page's URL from its file name, not its folder: `Part4-NumericalMethods/fem-introduction.md` is published at `/fem-introduction`.
+- **File names must be unique across the whole book.** MyST takes a page's URL from its file name, not its folder: `Part5-NumericalMethods/fem-introduction.md` is published at `/fem-introduction`.
 - Do not rename a published page without checking who links to it; the Part IV pages are cited from outside the book.
 
 ### File Location
 - Place chapter files in appropriate subdirectories:
   - `Part1-Fundamentals/` - Mathematical foundations
-  - `Part2-FluidDynamics/` - Fluid dynamics theory
-  - `Part3-Geodynamics/` - Geodynamic applications
-  - `Part4-NumericalMethods/` - Numerical methods
-  - `Part5-Computational/` - Computational exercises
+  - `Part3-FluidDynamics/` - Fluid dynamics theory
+  - `Part4-Geodynamics/` - Geodynamic applications
+  - `Part5-NumericalMethods/` - Numerical methods
+  - `Part6-Computational/` - Computational exercises
   - `DraftMaterial/` - Work in progress (temporary)
 - A page appears in the book only once it is listed under `toc` in `WebBook/myst.yml`.
 
@@ -79,10 +79,18 @@ The following macros are defined in `WebBook/myst.yml`:
 - `\GRAD` → $\nabla$ (gradient)
 - `\CURL` → $\nabla\times$ (curl)
 
-**Colored text (use sparingly for emphasis):**
-- `\Red{text}` → red text
-- `\Blue{text}` → blue text
-- `\Green{text}` → green text
+**No coloured maths.** Coloured equations are unreadable in dark mode.
+- To pick out a term, label it with an underbrace:
+  `\underbrace{\nabla (\nabla \cdot \mathbf{v})}_{=\,0}` or `\underbrace{…}_{\text{toroidal}}`.
+- To highlight a key equation, put it in a titled callout:
+  ````markdown
+  :::{important} Conservation of mass
+  ```{math}
+  :label: eq-maxxcons
+  \frac{\partial \rho}{\partial t} + \nabla \cdot \rho \mathbf{v} = 0
+  ```
+  :::
+  ````
 
 ### Display Equations
 
@@ -120,7 +128,7 @@ Use `aligned` environment for multiple equations:
 ```
 ````
 
-KaTeX does not support `eqnarray`, `\intertext` or `\textcolor[rgb]{…}`. Use `aligned` or `array`, a `\text{…}` row, and named colours (`\textcolor{firebrick}{…}`) instead.
+KaTeX does not support `eqnarray`, `\intertext` or `\textcolor[rgb]{…}`. Use `aligned` or `array`, a `\text{…}` row, and no colour (see above) instead.
 
 ### Inline Math
 Use single dollar signs for inline math:

@@ -8,6 +8,80 @@ authors: [lm]
 Worked solutions to the exercises marked {sup}`★` in each chapter, in the order
 the chapters appear in the book. Try the exercise before reading the solution.
 
+(sol-elasticity)=
+## Stress, Strain and Elasticity
+
+Exercises: [](#sec-elasticity-exercises).
+
+### Exercise 1: Rotation without Strain
+
+The only non-zero components of the displacement gradient are $\partial u_x / \partial y = -\theta$ and
+$\partial u_y / \partial x = \theta$. The strain is the symmetric part,
+$\varepsilon_{xy} = \tfrac{1}{2}(-\theta + \theta) = 0$, and the diagonal components are zero too, so
+$\boldsymbol{\varepsilon} = 0$. The rotation tensor has $\omega_{yx} = \tfrac{1}{2}(\theta + \theta) = \theta$ and
+$\omega_{xy} = -\theta$: the whole displacement gradient is rotation. This is why the stress, which must not change when
+a solid is turned without being deformed, can depend only on the strain.
+
+### Exercise 2: Moduli from the Uniaxial Test
+
+By symmetry $\varepsilon_{xx} = \varepsilon_{yy}$, so $\varepsilon_{kk} = 2\varepsilon_{xx} + \varepsilon_{zz}$. The
+sides are free, so
+
+$$
+\sigma_{xx} = \lambda (2\varepsilon_{xx} + \varepsilon_{zz}) + 2\mu \varepsilon_{xx} = 0
+\quad \Rightarrow \quad
+\varepsilon_{xx} = -\frac{\lambda}{2(\lambda + \mu)} \varepsilon_{zz}
+$$
+
+which gives $\nu = -\varepsilon_{xx}/\varepsilon_{zz} = \lambda / 2(\lambda + \mu)$. The axial stress is
+
+$$
+\sigma_{zz} = \lambda (2\varepsilon_{xx} + \varepsilon_{zz}) + 2\mu \varepsilon_{zz}
+    = \left( \frac{\lambda \mu}{\lambda + \mu} + 2\mu \right) \varepsilon_{zz}
+    = \frac{\mu (3\lambda + 2\mu)}{\lambda + \mu} \, \varepsilon_{zz}
+$$
+
+so $E = \mu (3\lambda + 2\mu)/(\lambda + \mu)$. With $\nu = \tfrac{1}{4}$, $4\lambda = 2(\lambda + \mu)$ and
+$\lambda = \mu$.
+
+### Exercise 3: Stress in a Sedimentary Basin
+
+a) $\sigma_{zz} = -\rho g z = -2400 \times 9.81 \times 4000 = -94$ MPa. With $\nu = 0.2$,
+$\nu / (1 - \nu) = 0.25$, so $\sigma_{xx} = \sigma_{yy} = -24$ MPa. The differential stress is 71 MPa.
+
+b) Both stresses increase linearly with depth, the horizontal one at a quarter of the rate of the vertical one; in a
+lithostatic state the two lines would coincide. With $\nu = 0.4$, $\nu / (1 - \nu) = 2/3$: the horizontal stress at
+4 km rises to $-63$ MPa and the differential stress falls to 31 MPa. A rock with a Poisson's ratio closer to
+$\tfrac{1}{2}$ resists changes of volume more strongly relative to changes of shape, and its stress state is closer to
+lithostatic.
+
+### Exercise 4: Columnar Joints
+
+The flow cracks when $E \alpha \Delta T / (1 - \nu) = 10$ MPa, that is when
+
+$$
+\Delta T = \frac{(1 - \nu) \times 10^7}{E \alpha} = \frac{0.75 \times 10^7}{7 \times 10^{10} \times 3 \times 10^{-5}}
+    \approx 4 \text{ K}
+$$
+
+A few degrees of cooling is enough. The thermal tension acts parallel to the cooling surface, and a crack opens
+perpendicular to the greatest tension, so the cracks are perpendicular to the surface. As the cooling front moves into
+the flow, the cracks grow with it, and the flow is divided into long columns perpendicular to its upper and lower
+surfaces.
+
+### Exercise 5: Moduli of the Upper Mantle
+
+$$
+\mu = \rho V_S^2 = 3380 \times (4450)^2 = 67 \text{ GPa}, \qquad
+\lambda + 2\mu = \rho V_P^2 = 3380 \times (8000)^2 = 216 \text{ GPa}
+$$
+
+so $\lambda = 82$ GPa and $K = \lambda + \tfrac{2}{3}\mu = 127$ GPa. Then
+$\nu = \lambda / 2(\lambda + \mu) = 0.28$ and $E = 2\mu (1 + \nu) = 171$ GPa, as in the table. These are dynamic
+moduli at a pressure of about 3 GPa and a temperature above 1000 °C. Olivine at room temperature and pressure has
+$\mu \approx 78$ GPa and $K \approx 129$ GPa: at 100 km the softening by temperature outweighs the stiffening by
+pressure, most of all in shear.
+
 (sol-navier-stokes)=
 ## Navier-Stokes Equation
 
@@ -204,8 +278,62 @@ $$
 \frac{1}{r}\frac{\partial(ru_r)}{\partial r} + \frac{1}{r}\frac{\partial u_\theta}{\partial \theta} + \frac{\partial u_z}{\partial z} = 0
 $$
 
+### Exercise 11: Stagnation-Point Streamlines
+
+With $\uv = (\alpha x, -\alpha y, 0)$, the streamline equations $dx/u = dy/v = dz/w$ give
+
+$$
+\frac{dy}{dx} = -\frac{y}{x}, \qquad \frac{dz}{dx} = 0
+$$
+
+so $z$ is constant and $\ln|y| = -\ln|x| + \text{const}$, that is,
+
+$$
+x y = c
+$$
+
+The streamlines are rectangular hyperbolae with the axes as asymptotes. For $\alpha > 0$ fluid arrives along the $y$
+axis, toward the origin, and leaves along the $x$ axis. The origin, where the velocity is zero, is a stagnation
+point. In the mantle, a flow of this shape is found where a downwelling reaches the base of the mantle, or a plume
+reaches the base of the lithosphere, and spreads sideways.
+
+### Exercise 12: Particle Paths
+
+Integrate $d\mathbf{x}/dt = \uv$ from $\mathbf{x}(0) = (x_0, y_0, z_0)$:
+
+$$
+\frac{dx}{dt} = e^{-t} z, \qquad \frac{dy}{dt} = 0, \qquad \frac{dz}{dt} = 0
+$$
+
+so $y = y_0$, $z = z_0$, and $dx/dt = z_0 e^{-t}$, which gives
+
+$$
+x = x_0 + z_0 \left( 1 - e^{-t} \right)
+$$
+
+Each element moves in a straight line parallel to the $x$ axis and comes to rest after travelling a distance $z_0$.
+
+### Exercise 13: Unsteady Flow
+
+a) At a fixed time $t$, $dy/dx = v/u = kt/u_0$, so the streamlines are the straight lines
+
+$$
+y = \frac{k t}{u_0} x + c
+$$
+
+whose slope increases with time: horizontal at $t = 0$ and steeper later.
+
+b) Integrating $d\mathbf{x}/dt = \uv$ from $(x_0, y_0)$ gives $x = x_0 + u_0 t$ and $y = y_0 + \tfrac{1}{2} k t^2$.
+Eliminating $t$,
+
+$$
+y - y_0 = \frac{k}{2 u_0^2} (x - x_0)^2
+$$
+
+a parabola. The particle path is curved although every streamline is straight, because the flow is unsteady.
+
 (sol-inviscid-flows)=
-## Steady Inviscid Flows
+## Inviscid Flows and Vorticity
 
 Exercises: [](#sec-inviscid-flows-exercises).
 
@@ -405,6 +533,174 @@ $$
 
 This is easily observable!
 
+### Exercise 11: Circulation in a Shear Flow
+
+An element starting at $(x_0, z_0)$ moves to $x = x_0 + \Lambda z_0 t$, $z = z_0$. Take the circle
+$x_0 = R \cos\theta$, $z_0 = -R \sin\theta$, which is traversed clockwise in the $x$-$z$ plane drawn with $x$ to the right
+and $z$ up; this is the positive sense about the $y$ axis. At time $t$ it is
+
+$$
+\mathbf{x}(\theta, t) = R \left( \cos\theta - \Lambda t \sin\theta, \; -\sin\theta \right)
+$$
+
+which is an ellipse, sheared more as time goes on. The circulation is
+
+$$
+\Gamma = \int_0^{2\pi} \uv \cdot \frac{\partial \mathbf{x}}{\partial \theta} \, d\theta
+       = \int_0^{2\pi} \Lambda (-R \sin\theta) \, R \left( -\sin\theta - \Lambda t \cos\theta \right) d\theta
+       = \Lambda R^2 \int_0^{2\pi} \left( \sin^2\theta + \Lambda t \sin\theta \cos\theta \right) d\theta
+       = \pi \Lambda R^2
+$$
+
+since the integral of $\sin\theta\cos\theta$ over a period is zero. The circulation does not change. The flow is
+two-dimensional and incompressible, so the area enclosed by the circuit stays $\pi R^2$, and the circulation per unit
+area is $\Lambda$ at all times, which is the $y$ component of $\CURL \uv = (0, \Lambda, 0)$.
+
+For the unit square $0 \le x_0, z_0 \le 1$, only the top edge (at $z = 1$, where the speed is $\Lambda$) contributes
+at $t = 0$, giving $\Gamma = \Lambda$. Later the square becomes a parallelogram of the same area; the slanting sides
+make equal and opposite contributions, and $\Gamma$ stays equal to $\Lambda$.
+
+### Exercise 12: A Tornado
+
+For a line vortex $v_\theta = \kappa / 2 \pi r$, so the circulation is
+
+$$
+\kappa = 2 \pi r v_\theta = 2 \pi \times 2000 \times 20 \approx 2.5 \times 10^5 \text{ m}^2 \text{ s}^{-1}
+$$
+
+At $r = 500$ m, one quarter of the radius, the speed is four times larger: 80 m s$^{-1}$.
+
+### Exercise 14: An Advected Circuit
+
+The flow is steady and horizontal, and each element keeps its value of $y$, so the element with label $s$ is at
+
+$$
+\mathbf{x}(s, t) = \left( a \cos s + \alpha t \, a \sin s, \; a \sin s, \; 0 \right)
+$$
+
+Then $\partial \mathbf{x} / \partial s = (-a \sin s + \alpha t a \cos s, \; a \cos s, \; 0)$, and with
+$\uv = (\alpha a \sin s, 0, 0)$ on the circuit,
+
+$$
+\Gamma = \int_0^{2\pi} \alpha a^2 \left( -\sin^2 s + \alpha t \sin s \cos s \right) ds = -\pi \alpha a^2
+$$
+
+independent of $t$. This is the vorticity, $\partial v / \partial x - \partial u / \partial y = -\alpha$, times the
+area of the circle, which the flow preserves.
+
+### Exercise 15: Vorticity in Cylindrical Polar Coordinates
+
+With $x = r \cos\theta$, $y = r \sin\theta$, the chain rule gives
+
+$$
+\frac{\partial}{\partial x} = \cos\theta \frac{\partial}{\partial r} - \frac{\sin\theta}{r} \frac{\partial}{\partial \theta},
+\qquad
+\frac{\partial}{\partial y} = \sin\theta \frac{\partial}{\partial r} + \frac{\cos\theta}{r} \frac{\partial}{\partial \theta}
+$$
+
+and the Cartesian components of velocity are $u = v_r \cos\theta - v_\theta \sin\theta$,
+$v = v_r \sin\theta + v_\theta \cos\theta$. Substituting into $\omega_z = \partial v / \partial x - \partial u / \partial y$
+and collecting terms (the derivatives of $\cos\theta$ and $\sin\theta$ supply the extra $v_\theta / r$),
+
+$$
+\omega_z = \frac{\partial v_\theta}{\partial r} + \frac{v_\theta}{r} - \frac{1}{r} \frac{\partial v_r}{\partial \theta}
+         = \frac{1}{r} \frac{\partial (r v_\theta)}{\partial r} - \frac{1}{r} \frac{\partial v_r}{\partial \theta}
+$$
+
+For the line vortex, $v_r = 0$ and $r v_\theta = \kappa / 2\pi$ is constant, so $\omega_z = 0$ wherever $r \neq 0$.
+
+### Exercise 17: Reynolds Number of a Ball
+
+Taking the radius as the length scale, $Re = U L / \nu = 15 \times 0.1 / 1.5 \times 10^{-5} = 10^5$: inertia dominates,
+and viscosity matters only in the boundary layer. Water has a kinematic viscosity 15 times smaller, so the same
+Reynolds number is reached at $15 / 15 = 1$ m s$^{-1}$. A model tested in water at low speed behaves like the full-size
+object in air at high speed; this is the basis of testing models in water tanks.
+
+### Exercise 18: Properties of the Stream Function
+
+a) $(\uv \cdot \GRAD) \psi = u \, \partial_x \psi + v \, \partial_y \psi = \partial_y \psi \, \partial_x \psi - \partial_x \psi \, \partial_y \psi = 0$.
+The rate of change of $\psi$ along the velocity is zero, so $\psi$ is constant along a streamline.
+
+b) $\CURL (\psi \hat{\mathbf{k}}) = (\partial_y \psi, \; -\partial_x \psi, \; 0) = (u, v, 0)$.
+
+c) The chain rule gives
+
+$$
+\frac{\partial \psi}{\partial x} = \cos\theta \frac{\partial \psi}{\partial r} - \frac{\sin\theta}{r} \frac{\partial \psi}{\partial \theta},
+\qquad
+\frac{\partial \psi}{\partial y} = \sin\theta \frac{\partial \psi}{\partial r} + \frac{\cos\theta}{r} \frac{\partial \psi}{\partial \theta}
+$$
+
+and the polar components of velocity are $v_r = u \cos\theta + v \sin\theta$ and $v_\theta = -u \sin\theta + v \cos\theta$.
+Substituting $u = \partial_y \psi$, $v = -\partial_x \psi$, the terms in $\partial_r \psi$ cancel in $v_r$ and those in
+$\partial_\theta \psi$ cancel in $v_\theta$, leaving
+
+$$
+v_r = \frac{1}{r} \frac{\partial \psi}{\partial \theta}, \qquad v_\theta = -\frac{\partial \psi}{\partial r}
+$$
+
+### Exercise 20: Drag and Lift on a Cylinder
+
+On $r = a$, $v_r = 0$ and $v_\theta = -2U \sin\theta - \kappa / 2\pi a$. The flow is irrotational, so
+$p + \frac{1}{2} \rho |\uv|^2$ is the same everywhere, and on the surface
+
+$$
+p = C - \frac{1}{2} \rho v_\theta^2 = C' - \rho \left( 2 U^2 \sin^2\theta + \frac{U \kappa}{\pi a} \sin\theta \right)
+$$
+
+where $C$ and $C'$ are constants. The pressure acts along the inward normal, so the force per unit length is
+$\mathbf{F} = -\int_0^{2\pi} p \, (\cos\theta, \sin\theta) \, a \, d\theta$. The constant contributes nothing, since
+$\cos\theta$ and $\sin\theta$ integrate to zero over a period. The drag is
+
+$$
+F_x = \rho a \int_0^{2\pi} \left( 2 U^2 \sin^2\theta \cos\theta + \frac{U \kappa}{\pi a} \sin\theta \cos\theta \right) d\theta = 0
+$$
+
+because both integrands change sign between $\theta$ and $\pi - \theta$: the pressure on the front of the cylinder
+balances the pressure on the back. The lift is
+
+$$
+F_y = \rho a \int_0^{2\pi} \left( 2 U^2 \sin^3\theta + \frac{U \kappa}{\pi a} \sin^2\theta \right) d\theta
+    = \rho a \, \frac{U \kappa}{\pi a} \, \pi = \rho U \kappa
+$$
+
+since $\sin^3\theta$ integrates to zero and $\sin^2\theta$ to $\pi$. With the stream from left to right and the
+circulation clockwise, the lift is upward, toward the side where the fluid moves faster.
+
+### Exercise 21: The Blasius Similarity Solution
+
+With $\partial \chi / \partial x = -\chi / 2x$ and $\partial \chi / \partial y = (U / 2 \nu x)^{1/2}$,
+
+$$
+u = \frac{\partial \psi}{\partial y} = U f', \qquad
+v = -\frac{\partial \psi}{\partial x} = \left( \frac{\nu U}{2 x} \right)^{1/2} \left( \chi f' - f \right)
+$$
+
+and
+
+$$
+\frac{\partial u}{\partial x} = -\frac{U \chi}{2 x} f'', \qquad
+\frac{\partial u}{\partial y} = U \left( \frac{U}{2 \nu x} \right)^{1/2} f'', \qquad
+\frac{\partial^2 u}{\partial y^2} = \frac{U^2}{2 \nu x} f'''
+$$
+
+Then
+
+$$
+u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y}
+= -\frac{U^2}{2x} \chi f' f'' + \frac{U^2}{2x} (\chi f' - f) f''
+= -\frac{U^2}{2x} f f''
+$$
+
+and $\nu \, \partial^2 u / \partial y^2 = (U^2 / 2x) f'''$, so the momentum equation becomes $f''' + f f'' = 0$.
+Continuity is satisfied by the stream function. On the wall, $u = 0$ requires $f'(0) = 0$, and then $v = 0$ requires
+$f(0) = 0$. Far from the wall, $u \to U$ requires $f'(\infty) = 1$.
+
+At the leading edge, $x \to 0$ with $y > 0$ fixed, $\chi \to \infty$ and $u \to U$: the condition at $x = 0$ is the same
+as the condition far from the wall. This is why a similarity solution exists. Three conditions on $u(x, y)$ reduce to
+the three conditions on $f$, and the solution at one distance from the leading edge is the solution at any other,
+stretched across the layer by $x^{1/2}$.
+
 (sol-nondimensional-equations)=
 ## Non-dimensional equations & dimensionless numbers
 
@@ -448,6 +744,98 @@ Q = \psi_B - \psi_A
 $$
 
 The volume flux between streamlines is simply the difference in their $\psi$ values.
+
+(sol-porous-flow)=
+## Flow in Porous Media
+
+### Exercise 1: From Permeability to Flux
+
+$$
+K = \frac{k \rho_f g}{\eta_f} = \frac{10^{-12} \times 1000 \times 9.81}{10^{-3}} \approx 10^{-5} \text{ m s}^{-1}
+$$
+
+With a head gradient of $10^{-2}$, the Darcy flux is $q = K \times 10^{-2} = 10^{-7}$ m s$^{-1}$, about 3 m per year.
+The water moves through the pores faster, at $q / \phi = 5 \times 10^{-7}$ m s$^{-1}$, about 15 m per year, and takes
+about 650 years to travel 10 km.
+
+### Exercise 2: A Bundle of Tubes
+
+In a pipe of radius $a$, the Poiseuille solution gives a mean velocity $a^2 (-dp/dx) / 8\eta_f$, so each tube carries a
+volume flux $\pi a^4 (-dp/dx) / 8 \eta_f$. With $N$ tubes per unit area, the porosity is $\phi = N \pi a^2$ and the Darcy
+flux is
+
+$$
+q = N \frac{\pi a^4}{8 \eta_f} \left( -\frac{dp}{dx} \right) = \frac{\phi a^2}{8 \eta_f} \left( -\frac{dp}{dx} \right)
+$$
+
+Comparing with Darcy's law, $q = (k / \eta_f)(-dp/dx)$, gives $k = \phi a^2 / 8$. A real rock of the same porosity is
+less permeable: its pore channels are not aligned with the gradient (in an isotropic medium only about a third of them
+would be), they wind through the rock so that the path is longer than the sample, they narrow at the throats between
+pores, and some pores are dead ends that hold fluid without passing it on.
+
+### Exercise 3: Layered Aquifers
+
+For flow across layers of equal thickness, the resistances add,
+
+$$
+K_\perp = \frac{2}{1/K_1 + 1/K_2} \approx 2 K_2 = 2 \times 10^{-8} \text{ m s}^{-1}
+$$
+
+and for flow along them the layers carry flux side by side,
+
+$$
+K_\parallel = \frac{K_1 + K_2}{2} \approx \frac{K_1}{2} = 5 \times 10^{-5} \text{ m s}^{-1}
+$$
+
+The ratio is about 2500. Flow across the sequence is controlled by the clay and flow along it by the sand.
+
+### Exercise 4: Pore-Pressure Diffusion
+
+The hydraulic diffusivity is $D_h = K / S_s = 10^{-7} / 10^{-6} = 0.1$ m$^2$ s$^{-1}$. A pressure change spreads over a
+distance $\ell$ in a time of order $\ell^2 / D_h$: $10^7$ s, about four months, for 1 km, and $2.5 \times 10^8$ s, about
+eight years, for 5 km. The time grows as the square of the distance, so earthquakes triggered by the injection should
+migrate away from the well along a front that slows down with time.
+
+### Exercise 6: The Steady Gardner Column
+
+With $K = K_s u$ and $d\psi/dy = u' / \alpha u$, the upward flux is
+
+$$
+q = -K \left( \frac{d\psi}{dy} + 1 \right) = -\frac{K_s}{\alpha} \frac{du}{dy} - K_s u
+$$
+
+In steady flow $q$ is constant, so with $q^* = -q / K_s$, $u' + \alpha u = \alpha q^*$. The general solution is
+$u = A e^{-\alpha y} + q^*$; $u(0) = u_0$ gives $A = u_0 - q^*$, and $u(L) = u_L$ gives
+
+$$
+q^* = \frac{u_L - u_0 e^{-\alpha L}}{1 - e^{-\alpha L}}
+$$
+
+Then $\psi = \ln u / \alpha$ is [](#eq-gardner-steady). If $u_0 = u_L$, then $q^* = u_0$ and $u$ is uniform: the pressure
+head is the same at every height, there is no suction gradient, and water drains downwards under gravity alone with
+flux $K$, a unit hydraulic gradient.
+
+### Exercise 7: The Wetting Front
+
+With $\theta = \theta_r + (\theta_s - \theta_r) u$, the storage term is $(\theta_s - \theta_r) \, \partial u / \partial t$.
+The flux term is $\partial_y [ (K_s / \alpha) \partial_y u + K_s u ]$, and with $z = L - y$, $\partial_y = -\partial_z$,
+it becomes $(K_s / \alpha) \, \partial_z^2 u - K_s \, \partial_z u$. Dividing by $\theta_s - \theta_r$ gives
+[](#eq-gardner-transient).
+
+The speed $V = K_s / (\theta_s - \theta_r)$ is a mass balance: behind the front the soil is saturated and gravity drives
+a flux $K_s$ through it, which must fill the pore space $\theta_s - \theta_r$ of each new layer the front reaches. Nothing
+in this depends on how the conductivity falls off with suction. The width of the front, of order $(Dt)^{1/2}$ with
+$D \propto 1/\alpha$, depends on the capillary length $1/\alpha$: a soil that dries gradually ($\alpha$ small) draws water
+ahead of the front over a greater distance than one that drains abruptly.
+
+### Exercise 8: Hydrothermal Convection
+
+$$
+Ra_D = \frac{1000 \times 10^{-3} \times 100 \times 9.81 \times 10^{-14} \times 1000}{10^{-4} \times 10^{-6}} \approx 98
+$$
+
+This exceeds the critical value $4\pi^2 \approx 39.5$, so the layer convects. $Ra_D$ is proportional to $k$, so the
+threshold is reached at $k \approx 10^{-14} \times 39.5 / 98 \approx 4 \times 10^{-15}$ m$^2$.
 
 (sol-stress-and-faulting)=
 ## Stress, Faults and the Mohr Circle
