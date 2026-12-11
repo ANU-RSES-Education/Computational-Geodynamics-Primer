@@ -55,7 +55,7 @@ where $\eta_f$ and $\rho_f$ are the viscosity and density of the fluid. The perm
 m$^2$, and belongs to the matrix alone; the fluid enters only through $\eta_f$. In a fluid at rest,
 $\GRAD p = \rho_f \mathbf{g}$ [](#eq-hydrostatic) and there is no flux.
 
-[](#eq-darcy) is the Stokes equation averaged over the pores. Inertia is negligible, so the pressure gradient that
+[](#eq-darcy) is the Stokes equation averaged over the pores ([](#sec-pore-scale-darcy)). Inertia is negligible, so the pressure gradient that
 drives the fluid is balanced by viscous resistance, which is proportional to the velocity and to the viscosity. The
 geometry of the pores fixes the constant of proportionality, $k$. For a bundle of parallel tubes of radius $a$, the
 Poiseuille solution [](#eq-pipe-flow-solution) gives $k = \phi a^2 / 8$ (Exercise 2): permeability scales as the
@@ -100,6 +100,68 @@ physical property of rocks ([](#tbl-permeability)).
 | Fractured crystalline rock | $10^{-16}$ to $10^{-11}$ |
 | Unfractured granite, shale | $10^{-21}$ to $10^{-17}$ |
 :::
+
+(sec-pore-scale-darcy)=
+### Darcy's law from the pore scale
+
+Is Darcy's law really the Stokes equation averaged over the pores? We can check by solving the Stokes equations in the
+pore space of a pack of grains and averaging the solution ([](#fig-pore-scale-darcy)). The pack fills a channel four
+times as long as it is high, with 75 circular grains of different sizes in five staggered rows. The fluid sticks to
+every grain, enters on the left with a uniform velocity $U_0$, and leaves on the right; the top and bottom of the
+channel are free-slip, so that the channel behaves like a strip cut from a wider pack.
+
+::::{figure}
+:label: fig-pore-scale-darcy
+```{image} ../Images/Diagrams/pore-scale-darcy.svg
+:alt: (a) A long channel packed with circular grains of different sizes, with streamlines entering uniformly on the left, winding between the grains and leaving on the right; one streamline is drawn bold. (b) Pressure against distance along the channel. The pressure averaged across the channel falls along a straight line through the grain pack; the pressure along the bold streamline stays close to that line, with a sharp drop where the streamline passes through a narrow gap between grains.
+:class: dark:hidden
+```
+```{image} ../Images/Diagrams/pore-scale-darcy-dark.svg
+:alt: (a) A long channel packed with circular grains of different sizes, with streamlines entering uniformly on the left, winding between the grains and leaving on the right; one streamline is drawn bold. (b) Pressure against distance along the channel. The pressure averaged across the channel falls along a straight line through the grain pack; the pressure along the bold streamline stays close to that line, with a sharp drop where the streamline passes through a narrow gap between grains.
+:class: hidden dark:block
+```
+Stokes flow through a pack of grains, computed with Underworld3. (a) Streamlines. (b) The pressure averaged across
+the channel (thick line) is a straight line through the pack; its slope gives the permeability. The pressure along
+the bold streamline in (a) (thin line) stays near the mean, lagging in open pore space and dropping quickly through
+narrow throats.
+::::
+
+The streamlines wind between the grains. Following one of them, the pressure stays close to the mean, but not on it:
+it lags behind where the streamline runs through open pore space, and drops quickly where it squeezes through a narrow
+throat between grains, where the fluid moves fastest and the velocity gradients are steepest (near $x = 0.9$ for the
+bold streamline). The streamlines also crowd together along the top and bottom of the channel, where the grains cannot
+pack as closely against the wall. Laboratory columns show the same wall effect, which makes the permeability measured
+in a narrow column larger than that of the material itself. Averaged across the channel, the steps blur into a straight line. The mean pressure gradient is
+uniform through the pack, as it must be if the flux is the same everywhere, and its slope gives the permeability,
+$k = \eta_f q / (-d\bar{p}/dx)$, with $q = U_0$. For this pack, with porosity 0.59 and a mean grain diameter $d$ of
+0.14 times the channel height, $k \approx d^2 / 53$.
+
+The Stokes equations are linear, so doubling the inflow doubles every pressure difference in the pores. The
+proportionality between flux and pressure gradient in Darcy's law is this linearity, carried through the average,
+and it fails for the same reason the Stokes equations fail: when the Reynolds number of the pore flow is no longer
+small.
+
+Shrinking every grain about its centre opens the pores ([](#tbl-pore-scale-k)). The permeability rises much faster
+than the porosity: from the first pack to the third, $k / d^2$ increases twelvefold while the porosity rises from
+0.59 to 0.84. The Kozeny–Carman form accounts for most of this, and the constant that multiplies
+$d^2 \phi^3 / (1 - \phi)^2$ changes by a factor of only 1.6. It is not $1/180$: that value was fitted to
+three-dimensional packs of sand, and the drift of the constant with porosity shows that Kozeny–Carman is a description
+and not a law. Calculations of this kind, on pore geometries measured by X-ray tomography of real rocks, are how such
+relations are tested.
+
+:::{table} Permeability of three grain packs computed from Stokes flow in the pores, in units of the channel height $H$. Doubling and tripling the mesh resolution changes these values by less than 3%.
+:label: tbl-pore-scale-k
+| Grain radii | Porosity $\phi$ | Mean diameter $d / H$ | $k / H^2$ | $k / d^2$ | $k (1 - \phi)^2 / \phi^3 d^2$ |
+| --- | --- | --- | --- | --- | --- |
+| as drawn | 0.59 | 0.142 | $3.8 \times 10^{-4}$ | 0.019 | 0.016 |
+| $\times 0.8$ | 0.73 | 0.113 | $8.7 \times 10^{-4}$ | 0.068 | 0.013 |
+| $\times 0.6$ | 0.84 | 0.085 | $1.7 \times 10^{-3}$ | 0.23 | 0.010 |
+:::
+
+The model is adapted from an example in the Underworld3 documentation (*Stokes flow through explicit grain pack*).
+The notebook runs the three packs in a few minutes:
+
+[![Launch the notebook on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/underworldcode/uw3-binder-launcher/v3.2.0?urlpath=git-pull%3Frepo%3Dhttps%25253A%25252F%25252Fgithub.com%25252FANU-RSES-Education%25252FComputational-Geodynamics-Primer%26branch%3Dmain%26urlpath%3Dlab%25252Ftree%25252FComputational-Geodynamics-Primer%25252FWebBook%25252Fexamples%25252Fporous-flow%25252Fpore-scale-darcy.ipynb)
 
 ## Steady flow in a saturated medium
 
@@ -449,6 +511,13 @@ Estimate the Rayleigh–Darcy number of a 1 km thick layer of fractured crust wi
 $\Delta T = 100$ K across it. Take $\rho_f = 1000$ kg m$^{-3}$, $\alpha_f = 10^{-3}$ K$^{-1}$,
 $\eta_f = 10^{-4}$ Pa s (hot water) and $\kappa_m = 10^{-6}$ m$^2$ s$^{-1}$. Does the layer convect? What permeability
 is needed for convection to start?
+
+### Exercise 9: Permeability of a grain pack
+
+Run the pore-scale notebook of [](#sec-pore-scale-darcy). (a) Double the inflow velocity and confirm that the
+permeability does not change. (b) Change the random seed that sets the grain sizes, keeping the mean radius, and see
+how much the permeability varies between packs of the same porosity. (c) Make the grains all the same size. Is the
+pack more or less permeable than one with the same porosity and a range of sizes, and why?
 
 ## Summary
 
